@@ -29,6 +29,7 @@ def _norm(t):
 
 
 def download_lowres(vod_url, out_mp4):
+    print("  descargando el vídeo para leer la pantalla…")
     subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "best[height<=720]/best", "-o", out_mp4, vod_url],
                    check=True, timeout=7200)
 
@@ -37,9 +38,13 @@ def ocr_timeline(video, tmp):
     """[(second, normalised text)] every STEP seconds."""
     d = os.path.join(tmp, "frames")
     os.makedirs(d, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-vf", f"fps=1/{STEP},scale=1024:-2",
+    print("  leyendo la pantalla del juego…")
+    # only keyframes are decoded (Twitch puts one every ~2 s): far faster than decoding the whole stream
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-skip_frame", "nokey", "-i", video,
+                    "-vf", f"fps=1/{STEP},scale=1024:-2",
                     "-q:v", "4", os.path.join(d, "f%06d.jpg")], check=True)
     files = sorted(glob.glob(os.path.join(d, "*.jpg")))
+    print(f"  {len(files)} pantallas para leer")
 
     def read(f):
         r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True, text=True)
