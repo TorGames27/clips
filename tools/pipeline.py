@@ -7,7 +7,7 @@
 import datetime as dt, json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import highlights, meta, render  # noqa: E402
+import highlights, meta, moments, render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -97,9 +97,21 @@ def process():
                                   end.isoformat().replace("+00:00", "Z"))
         offsets = [c["vod_offset"] for c in vclips if c.get("video_id") == vod["id"] and c.get("vod_offset") is not None]
         print(f"Chat: {len(chat)} mensajes · clips de viewers: {len(offsets)}")
-        score = highlights.score_timeline(secs, chat, loud, offsets)
-        wins = highlights.pick(score, CFG["clips_per_stream"], CFG["clip_before_s"], CFG["clip_after_s"],
-                               CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        segments = moments.transcribe_stream(audio, CFG["language"], CFG.get("scan_model", "base"))
+        print(f"Transcripción rápida: {len(segments)} frases")
+        voice_pts, talk = moments.voice_signal(segments, secs)
+        score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))
+        k = CFG["clips_per_stream"]
+        cands = highlights.pick(score, k * 3, CFG["clip_before_s"], CFG["clip_after_s"],
+                                CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        peaks = moments.claude_pick(segments, [c["peak"] for c in cands], k, lambda t: twitch.game_at(games, t))
+        if peaks:
+            by_peak = {c["peak"]: c for c in cands}
+            wins = [{**by_peak.get(p, {"score": 0.0}), "peak": p} for p in peaks]
+        else:
+            wins = cands[:k]
+        for w in wins:
+            print(f"  momento {w['peak']}s (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
                           f"{start:%Y-%m-%d}-{vod['id']}", tmp)

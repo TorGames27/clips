@@ -22,5 +22,6 @@
   ],
   "language": "es",
   "whisper_model": "medium",
+  "scan_model": "base",
   "keep_videos_days": 21
 }

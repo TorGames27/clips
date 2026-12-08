@@ -5,7 +5,7 @@ Saca solos los mejores momentos de los directos de Twitch de **TorGames27**, los
 Cada 3 horas GitHub Actions:
 
 1. Comprueba si hay un directo nuevo **terminado** (si estás en directo, espera).
-2. Descarga solo el audio del VOD y el chat, y puntúa cada segundo: picos de chat y risas ("jaja", "xd", "clip"…), picos de volumen y los clips que hayan hecho tus viewers.
+2. Descarga el audio del VOD y el chat, transcribe rápido todo lo que dices y puntúa cada segundo: lo que dices (kills, muertes, victorias, risas, sustos: "le he matado", "me han matado", "jajaja", "madre mía"…), que haya conversación alrededor (para que el clip tenga sentido), picos de volumen, el chat y los clips de tus viewers. Con `ANTHROPIC_API_KEY`, Claude lee la transcripción de los mejores candidatos y elige los que se entienden solos.
 3. Descarga en 1080p unos 80 s alrededor de cada momento (8 por directo).
 4. Separa tu voz del sonido del juego (Demucs) y lo vuelve a mezclar con el juego más bajo, que además se aparta cuando hablas.
 5. Elige dónde cortar para no partir una frase, una kill o una muerte: empieza en una pausa antes de una frase y acaba cuando la acción se ha calmado y has terminado de hablar (máx. 58 s).
