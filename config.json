@@ -4,11 +4,17 @@
   "clip_before_s": 28,
   "clip_after_s": 14,
   "min_gap_s": 90,
-  "skip_start_s": 120,
+  "skip_start_s": 240,
+  "skip_end_s": 240,
   "max_queued_per_channel": 8,
   "youtube_category_id": "20",
-  "base_hashtags": ["#TorGames27", "#gaming", "#twitch", "#clips"],
+  "base_hashtags": [
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+  ],
   "language": "es",
-  "whisper_model": "small",
+  "whisper_model": "medium",
   "keep_videos_days": 21
 }

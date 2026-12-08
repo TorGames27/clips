@@ -53,3 +53,13 @@ def create_video_post(channel, text, video_url, title, category_id):
     if "message" in res and not res.get("post"):
         raise RuntimeError(f"Buffer ({channel['service']}): {res['message']}")
     return res["post"]
+
+
+def scheduled_posts(org_id, channel_ids):
+    q = ("query($o: OrganizationId!, $c: [ChannelId!]) { posts(first: 100, input: {organizationId: $o, "
+         "filter: {channelIds: $c, status: [scheduled]}}) { edges { node { id text channelId } } } }")
+    return [e["node"] for e in gql(q, {"o": org_id, "c": channel_ids})["posts"]["edges"]]
+
+
+def delete_post(post_id):
+    return gql("mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename } }", {"i": {"id": post_id}})

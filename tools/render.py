@@ -10,19 +10,39 @@ YELLOW_ASS = "&H3FD2FF&"  # #FFD23F in ASS (BGR)
 _MODEL = None
 
 
-def transcribe(media, language="es", model_name="small"):
+def normalize(src, out):
+    """Re-time the segment so it starts at 0 s, keeping audio and video in sync.
+    Twitch segments often start at 1-2 s (or audio and video at different times); without this the
+    subtitles, timed on the audio, drift from the picture."""
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,start_time",
+                            "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().replace("\n", " | ")
+    print("    tiempos de inicio del tramo:", probe)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src,
+                    "-vf", "fps=30", "-af", "aresample=async=1:first_pts=0",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", out], check=True)
+
+
+GAMING_PROMPT = ("Directo de videojuegos en español de TorGames27 en Twitch. Fortnite, Minecraft, Rocket League, "
+                 "Pokémon, Resident Evil. Chat, GG, clip, bro, tío, madre mía, vamos.")
+
+
+def transcribe(media, language="es", model_name="medium"):
     """Word timestamps [(start, end, word)] with faster-whisper; [] if it is not available."""
     global _MODEL
     try:
         from faster_whisper import WhisperModel
         if _MODEL is None:
             _MODEL = WhisperModel(model_name, device="cpu", compute_type="int8")
-        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=True)
+        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=True,
+                                    beam_size=5, condition_on_previous_text=False,
+                                    initial_prompt=GAMING_PROMPT,
+                                    vad_parameters={"min_silence_duration_ms": 300})
         words = []
         for s in segs:
             for w in (s.words or []):
                 t = w.word.strip()
-                if t:
+                if t and (w.probability is None or w.probability >= 0.35):
                     words.append((float(w.start), float(w.end), t))
         return words
     except Exception as e:

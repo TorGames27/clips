@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
+    inputs:
+      rehacer:
+        description: "ID de un VOD para volver a sacar sus clips (borra los anteriores de Buffer)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-small-v1
+          key: whisper-medium-v1
 
       - name: Dependencias
         env:
@@ -43,6 +48,12 @@ jobs:
             && unzip -q -o /tmp/tdl/*.zip -d /tmp/tdl \
             && sudo install -m 755 /tmp/tdl/TwitchDownloaderCLI /usr/local/bin/ \
             || echo "TwitchDownloaderCLI no disponible"
+
+      - name: Rehacer un VOD (opcional)
+        if: inputs.rehacer != ''
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
 
       - name: Sacar clips del último directo
         env:

@@ -43,7 +43,7 @@ Al ritmo de **2 clips al día**, 6 clips por directo dan para 3 días.
 | `skip_start_s` | Ignora los primeros 2 min (pantalla de inicio) |
 | `max_queued_per_channel` | Máximo de posts programados por canal en Buffer |
 | `base_hashtags` | Hashtags que van siempre |
-| `whisper_model` | `small` (bueno y rápido) o `medium` (mejor y más lento) |
+| `whisper_model` | `medium` (más preciso, por defecto) o `small` (más rápido) |
 
 Para probarlo en local con un vídeo tuyo, sin publicar nada:
 

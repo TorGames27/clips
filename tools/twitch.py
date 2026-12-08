@@ -54,6 +54,40 @@ class Helix:
         return self.get("clips", broadcaster_id=user_id, started_at=started_at, ended_at=ended_at, first=50)
 
 
+def vod_games(vod_id):
+    """[(start_s, end_s, game)] for the VOD: its chapters, or the one game of the whole stream."""
+    out = []
+    try:
+        info = json.loads(subprocess.run(["yt-dlp", "-J", "--skip-download", "--no-warnings",
+                                          f"https://www.twitch.tv/videos/{vod_id}"],
+                                         capture_output=True, text=True, timeout=300).stdout or "{}")
+        for c in info.get("chapters") or []:
+            if c.get("title"):
+                out.append((float(c.get("start_time") or 0), float(c.get("end_time") or 1e9), c["title"]))
+    except Exception as e:
+        print("Sin capítulos:", e)
+    if out:
+        return out
+    try:  # public web query that twitch.tv itself uses for the video page
+        body = json.dumps({"query": 'query{video(id:"%s"){game{displayName}}}' % vod_id}).encode()
+        req = urllib.request.Request("https://gql.twitch.tv/gql", body, headers={
+            "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            g = ((json.load(r).get("data") or {}).get("video") or {}).get("game") or {}
+        if g.get("displayName"):
+            return [(0.0, 1e9, g["displayName"])]
+    except Exception as e:
+        print("Sin juego del VOD:", e)
+    return []
+
+
+def game_at(games, t):
+    for s, e, g in games:
+        if s <= t < e:
+            return g
+    return ""
+
+
 def duration_s(twitch_duration):
     """'3h12m5s' -> seconds."""
     t = 0

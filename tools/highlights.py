@@ -55,11 +55,11 @@ def score_timeline(n_seconds, chat, loud_db, viewer_clip_offsets):
     return score
 
 
-def pick(score, k, before, after, min_gap, skip_start):
+def pick(score, k, before, after, min_gap, skip_start, skip_end=0):
     n = len(score)
     s = score.copy()
     s[: min(skip_start, n)] = -np.inf
-    s[max(0, n - after):] = -np.inf
+    s[max(0, n - after - skip_end):] = -np.inf
     picks = []
     while len(picks) < k:
         i = int(np.argmax(s))

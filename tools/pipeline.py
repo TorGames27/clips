@@ -28,20 +28,24 @@ def now():
 
 
 def make_clips(windows, get_segment, game, prefix, tmp):
+    """game: a name, or a function peak_seconds -> name."""
     """Render each window; returns the list of pending entries."""
     made = []
     for n, w in enumerate(windows, 1):
         seg = os.path.join(tmp, f"seg{n}.mp4")
+        g = game(w["peak"]) if callable(game) else game
         try:
-            get_segment(w["start"], w["end"], seg)
+            raw = os.path.join(tmp, f"raw{n}.mp4")
+            get_segment(w["start"], w["end"], raw)
+            render.normalize(raw, seg)
             words = render.transcribe(seg, CFG["language"], CFG["whisper_model"])
             ass = os.path.join(tmp, f"seg{n}.ass")
             render.write_ass(words, ass)
             name = f"{prefix}-{n:02d}.mp4"
-            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), game, ass)
-            m = meta.make(" ".join(x[2] for x in words), game, CFG["base_hashtags"], n)
+            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass)
+            m = meta.make(" ".join(x[2] for x in words), g, CFG["base_hashtags"], n, prefix)
             made.append({"file": name, "score": round(w["score"], 2), "start": w["start"], "end": w["end"],
-                         "game": game, **m, "created_at": now().isoformat()})
+                         "game": g, **m, "created_at": now().isoformat()})
             print(f"  ✔ {name}  [{w['start']}s-{w['end']}s]  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
@@ -63,7 +67,8 @@ def process():
     vod = todo[-1]  # the oldest pending one; the next run takes the following one
     secs = twitch.duration_s(vod["duration"])
     print(f"VOD {vod['id']} «{vod['title']}» ({secs // 60} min)")
-    game = hx.game_name(user["id"])
+    games = twitch.vod_games(vod["id"])
+    print("Juegos:", ", ".join(sorted({x[2] for x in games})) or "desconocido")
     with tempfile.TemporaryDirectory() as tmp:
         audio = os.path.join(tmp, "audio.m4a")
         twitch.download_audio(vod["url"], audio)
@@ -77,8 +82,9 @@ def process():
         print(f"Chat: {len(chat)} mensajes · clips de viewers: {len(offsets)}")
         score = highlights.score_timeline(secs, chat, loud, offsets)
         wins = highlights.pick(score, CFG["clips_per_stream"], CFG["clip_before_s"], CFG["clip_after_s"],
-                               CFG["min_gap_s"], CFG["skip_start_s"])
-        made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o), game,
+                               CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
+                          lambda t: twitch.game_at(games, t),
                           f"{start:%Y-%m-%d}-{vod['id']}", tmp)
     state["pending"].extend(made)
     state["processed_vods"].append(vod["id"])
@@ -118,6 +124,27 @@ def queue():
     save_state(state)
 
 
+def redo(vod_id):
+    """Throw away the clips of one VOD (files, state and their scheduled Buffer posts) so it is processed again."""
+    import buffer
+    state = load_state()
+    files = {c["file"] for c in state["queued"] + state["pending"] if vod_id in c["file"]}
+    org = buffer.organization_id()
+    chans = [c["id"] for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")]
+    for p in buffer.scheduled_posts(org, chans):
+        if "Clip del directo en Twitch (TorGames27)" in p["text"] or "Momentazo del directo" in p["text"]:
+            buffer.delete_post(p["id"])
+            print("  borrado de Buffer:", p["id"])
+    for f in files:
+        if os.path.exists(os.path.join(CLIPS_DIR, f)):
+            os.remove(os.path.join(CLIPS_DIR, f))
+    state["queued"] = [c for c in state["queued"] if c["file"] not in files]
+    state["pending"] = [c for c in state["pending"] if c["file"] not in files]
+    state["processed_vods"] = [v for v in state["processed_vods"] if v != vod_id]
+    save_state(state)
+    print(f"VOD {vod_id}: {len(files)} clips descartados; se rehará en este mismo paso.")
+
+
 def cleanup(state):
     """Delete clip files that were queued long ago (Buffer already published them)."""
     limit = now() - dt.timedelta(days=CFG["keep_videos_days"])
@@ -155,6 +182,8 @@ if __name__ == "__main__":
         process()
     elif cmd == "queue":
         queue()
+    elif cmd == "redo" and len(sys.argv) > 2:
+        redo(sys.argv[2])
     elif cmd == "local" and len(sys.argv) > 2:
         local(sys.argv[2])
     else:

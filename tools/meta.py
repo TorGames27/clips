@@ -9,17 +9,23 @@ def _tag(s):
     return f"#{s}" if s else ""
 
 
-def _fallback(game, base_tags, n):
-    title = f"{game} | Momentazo del directo 🔥" if game else "Momentazo del directo 🔥"
+HOOKS = ["No me esperaba esto 😱", "Esto pasó en directo 🔥", "La jugada del día", "Casi me da algo 😂",
+         "¿Qué acaba de pasar? 💀", "Momentazo en directo", "No te lo vas a creer", "Así acabó la partida 😅",
+         "Esto no estaba en el plan", "El chat no se lo creía", "Cuando todo sale mal 😂", "Jugada de manual 🎯"]
+
+
+def _fallback(game, base_tags, n, seed=""):
+    hook = HOOKS[sum(map(ord, seed + str(n))) % len(HOOKS)]
+    title = f"{hook} | {game}" if game else hook
     tags = [t for t in [_tag(game)] + base_tags if t][:6]
     return {"title": title[:95], "caption": f"Clip del directo en Twitch (TorGames27) {' '.join(tags)}",
             "hashtags": tags}
 
 
-def make(transcript, game, base_tags, n=1):
+def make(transcript, game, base_tags, n=1, seed=""):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key or not transcript.strip():
-        return _fallback(game, base_tags, n)
+        return _fallback(game, base_tags, n, seed)
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
@@ -41,4 +47,4 @@ def make(transcript, game, base_tags, n=1):
                 "hashtags": tags}
     except Exception as e:
         print("Claude no disponible, uso plantilla:", e)
-        return _fallback(game, base_tags, n)
+        return _fallback(game, base_tags, n, seed)
