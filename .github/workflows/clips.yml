@@ -34,8 +34,10 @@ jobs:
       - name: Caché del modelo de subtítulos
         uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
-          key: whisper-medium-v1
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: whisper-medium-demucs-v1
 
       - name: Dependencias
         env:
@@ -43,6 +45,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip > /dev/null
           pip install -q -r requirements.txt
+          # Demucs: separa tu voz del sonido del juego (si falla, se usa un filtro de voz)
+          pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu \
+            && pip install -q demucs soundfile "numpy<2" || echo "Demucs no instalado"
           # TwitchDownloaderCLI: descarga el chat del directo (si falla, se usa solo el audio)
           gh release download -R lay295/TwitchDownloader -p "*CLI*Linux-x64.zip" -D /tmp/tdl \
             && unzip -q -o /tmp/tdl/*.zip -d /tmp/tdl \

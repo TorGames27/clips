@@ -28,25 +28,41 @@ def now():
 
 
 def make_clips(windows, get_segment, game, prefix, tmp):
-    """game: a name, or a function peak_seconds -> name."""
-    """Render each window; returns the list of pending entries."""
+    """Render each window; returns the list of pending entries. game: a name or a function peak -> name."""
+    import audio, cuts
     made = []
+    yt_n = max(1, round(len(windows) * CFG.get("youtube_share", 0.5)))
     for n, w in enumerate(windows, 1):
-        seg = os.path.join(tmp, f"seg{n}.mp4")
         g = game(w["peak"]) if callable(game) else game
         try:
-            raw = os.path.join(tmp, f"raw{n}.mp4")
-            get_segment(w["start"], w["end"], raw)
+            # 1. a wide window around the peak, so we can choose good cut points afterwards
+            w0 = max(0, w["peak"] - CFG["window_before_s"])
+            w1 = w["peak"] + CFG["window_after_s"]
+            raw, seg = os.path.join(tmp, f"raw{n}.mp4"), os.path.join(tmp, f"seg{n}.mp4")
+            get_segment(w0, w1, raw)
             render.normalize(raw, seg)
-            words = render.transcribe(seg, CFG["language"], CFG["whisper_model"])
+            # 2. voice / game split (voice first) and transcription of the clean voice
+            wav = os.path.join(tmp, f"seg{n}.wav")
+            audio.extract_wav(seg, wav)
+            voice, game_audio = audio.separate(wav, os.path.join(tmp, f"sep{n}"))
+            print("    voz separada del juego" if voice else "    sin separar: filtro de voz")
+            words = render.transcribe(voice or seg, CFG["language"], CFG["whisper_model"])
+            # 3. cut points that respect sentences and the action
+            loud = audio.loudness_10hz(wav)
+            total = len(loud) / 10
+            peak = w["peak"] - w0
+            cs, ce = cuts.choose(words, loud, peak, total, CFG["clip_before_s"], CFG["clip_after_s"])
+            clip_words = [(s - cs, e - cs, t) for s, e, t in words if s >= cs - 0.05 and e <= ce + 0.3]
             ass = os.path.join(tmp, f"seg{n}.ass")
-            render.write_ass(words, ass)
+            render.write_ass(clip_words, ass)
             name = f"{prefix}-{n:02d}.mp4"
-            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass)
-            m = meta.make(" ".join(x[2] for x in words), g, CFG["base_hashtags"], n, prefix)
-            made.append({"file": name, "score": round(w["score"], 2), "start": w["start"], "end": w["end"],
-                         "game": g, **m, "created_at": now().isoformat()})
-            print(f"  ✔ {name}  [{w['start']}s-{w['end']}s]  {m['title']}")
+            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio)
+            m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix)
+            targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
+            made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
+                         "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
+                         "transcript": " ".join(x[2] for x in clip_words)[:600], "created_at": now().isoformat()})
+            print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
     return made
@@ -93,6 +109,7 @@ def process():
 
 
 def queue():
+    """Each channel has its own queue: TikTok gets every clip, YouTube only the best ones."""
     import buffer
     state = load_state()
     repo = os.environ.get("GITHUB_REPOSITORY", "TorGames27/clips")
@@ -102,24 +119,32 @@ def queue():
     if not chans:
         print("No hay canales de TikTok o YouTube conectados en esta cuenta de Buffer.")
         return
-    room = min(CFG["max_queued_per_channel"] - buffer.scheduled_count(org, c["id"]) for c in chans)
-    print(f"Canales: {', '.join(c['service'] + ':' + c['name'] for c in chans)} · huecos: {max(room, 0)}")
-    while room > 0 and state["pending"]:
-        clip = state["pending"].pop(0)
-        url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{clip['file']}"
-        text = f"{clip['title']}\n\n{clip['caption']}"
-        ok = []
-        for c in chans:
+    for c in chans:
+        limit = CFG.get("max_queued", {}).get(c["service"], 8)
+        room = limit - buffer.scheduled_count(org, c["id"])
+        print(f"{c['service']} ({c['name']}): {max(room, 0)} huecos")
+        for clip in state["pending"]:
+            if room <= 0:
+                break
+            targets = clip.setdefault("targets", ["tiktok", "youtube"])
+            if c["service"] not in targets:
+                continue
+            url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{clip['file']}"
+            text = f"{clip['title']}\n\n{clip['caption']}" if c["service"] == "youtube" else clip["caption"]
             try:
-                p = buffer.create_video_post(c, text if c["service"] == "youtube" else clip["caption"], url,
-                                             clip["title"], CFG["youtube_category_id"])
-                ok.append(c["service"])
+                p = buffer.create_video_post(c, text, url, clip["title"], CFG["youtube_category_id"])
                 print(f"  → {c['service']}: {clip['file']} ({p.get('dueAt')})")
+                clip.setdefault("queued_on", []).append(c["service"])
+                room -= 1
             except Exception as e:
                 print(f"  ✘ {c['service']}: {e}")
-        clip["queued_at"], clip["queued_on"] = now().isoformat(), ok
-        state["queued"].append(clip)
-        room -= 1
+                clip.setdefault("failed_on", []).append(c["service"])
+            targets.remove(c["service"])
+    done = [c for c in state["pending"] if not c.get("targets")]
+    for c in done:
+        c["queued_at"] = now().isoformat()
+    state["queued"].extend(done)
+    state["pending"] = [c for c in state["pending"] if c.get("targets")]
     cleanup(state)
     save_state(state)
 

@@ -87,11 +87,11 @@ def _phrases(words, max_words=3, max_gap=0.6):
 
 def write_ass(words, path, chunk=3):
     head = (
-        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n"
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
         "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        "Style: Sub,Inter Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1\n\n"
+        "Style: Sub,Inter Black,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,90,90,440,1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     lines = []
@@ -103,7 +103,7 @@ def write_ass(words, path, chunk=3):
             end = min(group[j + 1][0], e + 0.25) if j + 1 < len(group) else min(e + 0.3, next_start)
             text = " ".join(("{\\c" + YELLOW_ASS + "}" + _esc(w.upper()) + "{\\c&HFFFFFF&}") if k == j
                             else _esc(w.upper()) for k, (_, _, w) in enumerate(group))
-            lines.append(f"Dialogue: 0,{_ts(s)},{_ts(max(end, s + 0.1))},Sub,,0,0,0,,{{\\pos(540,1420)}}{text}")
+            lines.append(f"Dialogue: 0,{_ts(s)},{_ts(max(end, s + 0.1))},Sub,,0,0,0,,{text}")
     open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
 
@@ -111,8 +111,9 @@ def _dt(text):
     return text.replace("\\", "").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
-def render_vertical(src, out_mp4, game="", ass_path=None):
-    """Blurred full-screen background + centred gameplay + header + subtitles."""
+def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, voice=None, game_audio=None):
+    """Blurred full-screen background + centred gameplay + header + subtitles, voice in front of the game."""
+    import audio
     header = _dt((game or "DIRECTO").upper()[:28])
     vf = (
         "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
@@ -127,9 +128,14 @@ def render_vertical(src, out_mp4, game="", ass_path=None):
     )
     if ass_path and os.path.getsize(ass_path) > 0:
         vf += f",subtitles='{ass_path}':fontsdir='{FONTS}'"
-    vf += "[v]"
-    subprocess.run([
-        "ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
-        "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out_mp4,
-    ], check=True)
+    vf += "[v];"
+    stems = bool(voice and game_audio)
+    vf += audio.mix_filter(stems)
+    cut = ["-ss", f"{start:.2f}"] + (["-to", f"{end:.2f}"] if end else [])
+    inputs = cut + ["-i", src]
+    if stems:
+        inputs += cut + ["-i", voice] + cut + ["-i", game_audio]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", vf, "-map", "[v]",
+                    "-map", "[a]", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest",
+                    "-movflags", "+faststart", out_mp4], check=True)
