@@ -48,3 +48,32 @@ def make(transcript, game, base_tags, n=1, seed=""):
     except Exception as e:
         print("Claude no disponible, uso plantilla:", e)
         return _fallback(game, base_tags, n, seed)
+
+
+def _quote(transcript):
+    """A short line you actually said in the clip, to hook people in the description."""
+    import moments
+    best, score = "", -1
+    for sent in re.split(r"(?<=[.!?…])\s+", transcript or ""):
+        w = sent.split()
+        if not 4 <= len(w) <= 16:
+            continue
+        t = moments._norm(sent)
+        sc = sent.count("!") * 2 + sent.count("?") + sum(
+            wt for wt, keys in moments.KEYWORDS.items() for k in keys if k in t)
+        if sc > score:
+            best, score = sent.strip(), sc
+    return best
+
+
+def description(clip):
+    """Full description for TikTok and YouTube: hook, what happens, where to watch live, hashtags."""
+    game = clip.get("game") or "directo"
+    q = _quote(clip.get("transcript", ""))
+    tags = list(dict.fromkeys(clip.get("hashtags", []) + ["#fyp", "#parati"]))
+    lines = [clip["title"], ""]
+    if q:
+        lines.append(f"«{q}»")
+    lines.append(f"Momentazo de mi directo de {game} 🎮" if game != "directo" else "Momentazo de mi directo 🎮")
+    lines += ["", "🔴 Directos en twitch.tv/TorGames27", "", " ".join(tags)]
+    return "\n".join(lines)

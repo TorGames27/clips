@@ -162,7 +162,7 @@ def queue():
                 targets.remove(c["service"])
                 continue
             url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{clip['file']}"
-            text = f"{clip['title']}\n\n{clip['caption']}" if c["service"] == "youtube" else clip["caption"]
+            text = meta.description(clip)
             try:
                 p = buffer.create_video_post(c, text, url, clip["title"], CFG["youtube_category_id"])
                 print(f"  → {c['service']}: {clip['file']} ({p.get('dueAt')})")
@@ -190,7 +190,7 @@ def redo(vod_id):
     org = buffer.organization_id()
     chans = [c["id"] for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")]
     for p in buffer.scheduled_posts(org, chans):
-        if "Clip del directo en Twitch (TorGames27)" in p["text"] or "Momentazo del directo" in p["text"]:
+        if any(m in p["text"] for m in ("Clip del directo en Twitch (TorGames27)", "Momentazo del directo", "twitch.tv/TorGames27")):
             buffer.delete_post(p["id"])
             print("  borrado de Buffer:", p["id"])
     for f in files:
@@ -210,6 +210,27 @@ def redo(vod_id):
     state["processed_vods"] = [v for v in state["processed_vods"] if v != vod_id]
     save_state(state)
     print(f"VOD {vod_id}: {len(files)} clips descartados; se rehará en este mismo paso.")
+
+
+def retext():
+    """Give the already scheduled posts the full description (TikTok and YouTube)."""
+    import buffer
+    state = load_state()
+    org = buffer.organization_id()
+    chans = {c["id"]: c for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")}
+    by_text = {}
+    for c in state["queued"] + state["pending"]:
+        if c.get("caption"):
+            by_text[c["caption"].strip()] = c
+            by_text[f"{c['title']}\n\n{c['caption']}".strip()] = c
+    n = 0
+    for p in buffer.scheduled_posts(org, list(chans)):
+        clip = by_text.get(p["text"].strip())
+        if clip:
+            buffer.edit_post_text(p["id"], meta.description(clip))
+            n += 1
+            print(f"  ✎ {chans[p['channelId']]['service']}: {clip['file']}")
+    print(f"{n} publicaciones programadas con descripción nueva.")
 
 
 def cleanup(state):
@@ -249,6 +270,8 @@ if __name__ == "__main__":
         process()
     elif cmd == "queue":
         queue()
+    elif cmd == "retext":
+        retext()
     elif cmd == "redo" and len(sys.argv) > 2:
         redo(sys.argv[2])
     elif cmd == "local" and len(sys.argv) > 2:

@@ -10,6 +10,10 @@ on:
         description: "ID de un VOD para volver a sacar sus clips (borra los anteriores de Buffer)"
         required: false
         default: ""
+      descripciones:
+        description: "Poner la descripción completa a las publicaciones ya programadas"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -59,6 +63,12 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
+
+      - name: Actualizar descripciones (opcional)
+        if: inputs.descripciones
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python tools/pipeline.py retext
 
       - name: Sacar clips del último directo
         env:

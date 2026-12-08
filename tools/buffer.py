@@ -63,3 +63,8 @@ def scheduled_posts(org_id, channel_ids):
 
 def delete_post(post_id):
     return gql("mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename } }", {"i": {"id": post_id}})
+
+
+def edit_post_text(post_id, text):
+    return gql("mutation($i: EditPostInput!) { editPost(input: $i) { __typename } }",
+               {"i": {"id": post_id, "text": text}})
