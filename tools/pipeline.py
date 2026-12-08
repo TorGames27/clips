@@ -7,7 +7,7 @@
 import datetime as dt, json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cover, highlights, meta, moments, render  # noqa: E402
+import cover, events, highlights, meta, moments, render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -57,13 +57,13 @@ def make_clips(windows, get_segment, game, prefix, tmp):
             render.write_ass(clip_words, ass)
             name = f"{prefix}-{n:02d}.mp4"
             render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio)
-            m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix)
+            m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix, w.get("event", ""))
             cover.add_cover(os.path.join(CLIPS_DIR, name), m["title"], g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
             made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
-                         "cover": True, "cover_posts": True, "created_at": now().isoformat()})
+                         "cover": True, "cover_posts": True, "event": w.get("event", ""), "created_at": now().isoformat()})
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
@@ -106,7 +106,21 @@ def process():
         segments = moments.transcribe_stream(audio, CFG["language"], CFG.get("scan_model", "base"))
         print(f"Transcripción rápida: {len(segments)} frases")
         voice_pts, talk = moments.voice_signal(segments, secs)
-        score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))
+        ev_pts, menu, evs = None, None, []
+        try:
+            video = os.path.join(tmp, "lowres.mp4")
+            events.download_lowres(vod["url"], video)
+            ev_pts, menu, evs = events.detect(events.ocr_timeline(video, tmp), secs)
+            os.remove(video)
+        except Exception as e:
+            print("Sin lectura de pantalla:", e)
+        kinds = {}
+        for _, k in evs:
+            kinds[k] = kinds.get(k, 0) + 1
+        print("En pantalla:", ", ".join(f"{v} {k}" for k, v in kinds.items()) or "nada",
+              f"· {int(menu.sum()) if menu is not None else 0} s de menús")
+        score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs),
+                                          ev_pts, menu)
         # every highlight above the bar, between the min and the max per stream
         allc = highlights.pick(score, CFG["max_clips_per_stream"] * 2, CFG["clip_before_s"], CFG["clip_after_s"],
                                CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
@@ -121,7 +135,9 @@ def process():
         else:
             wins = sorted(cands[:k], key=lambda c: c["peak"])  # in stream order: the story of the stream
         for w in wins:
-            print(f"  momento {w['peak']}s (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
+            near = [k for t, k in evs if abs(t - w["peak"]) <= 12]
+            w["event"] = near[0] if near else ""
+            print(f"  momento {w['peak']}s [{w['event'] or 'voz'}] (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
                           f"{start:%Y-%m-%d}-{vod['id']}", tmp)
@@ -238,6 +254,13 @@ def retext():
     print(f"{n} publicaciones programadas con su descripción.")
 
 
+def redo_all():
+    """Start again from zero with every stream: deletes the scheduled posts and the clips not yet published."""
+    state = load_state()
+    for v in list(state["processed_vods"]):
+        redo(v)
+
+
 def covers():
     """Add the cover to clips made before covers existed (files still in the repo)."""
     import subprocess
@@ -322,6 +345,8 @@ if __name__ == "__main__":
         process()
     elif cmd == "queue":
         queue()
+    elif cmd == "redo_all":
+        redo_all()
     elif cmd == "covers":
         covers()
     elif cmd == "reassets":

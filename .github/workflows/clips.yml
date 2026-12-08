@@ -10,6 +10,10 @@ on:
         description: "ID de un VOD para volver a sacar sus clips (borra los anteriores de Buffer)"
         required: false
         default: ""
+      rehacer_todo:
+        description: "Volver a sacar los clips de TODOS los directos (borra los programados que aún no han salido)"
+        type: boolean
+        default: false
       portadas:
         description: "Poner portada a los clips ya programados"
         type: boolean
@@ -52,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip tesseract-ocr tesseract-ocr-spa > /dev/null
           pip install -q -r requirements.txt
           # Demucs: separa tu voz del sonido del juego (si falla, se usa un filtro de voz)
           pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu \
@@ -62,6 +66,12 @@ jobs:
             && unzip -q -o /tmp/tdl/*.zip -d /tmp/tdl \
             && sudo install -m 755 /tmp/tdl/TwitchDownloaderCLI /usr/local/bin/ \
             || echo "TwitchDownloaderCLI no disponible"
+
+      - name: Rehacer todos los directos (opcional)
+        if: inputs.rehacer_todo
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python tools/pipeline.py redo_all
 
       - name: Rehacer un VOD (opcional)
         if: inputs.rehacer != ''

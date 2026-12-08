@@ -14,18 +14,31 @@ HOOKS = ["No me esperaba esto 😱", "Esto pasó en directo 🔥", "La jugada de
          "Esto no estaba en el plan", "El chat no se lo creía", "Cuando todo sale mal 😂", "Jugada de manual 🎯"]
 
 
-def _fallback(game, base_tags, n, seed=""):
-    hook = HOOKS[sum(map(ord, seed + str(n))) % len(HOOKS)]
+EVENT_HOOKS = {
+    "kill": ["Kill de manual 🎯", "Lo he reventado 💥", "No le dio tiempo ni a verme", "Eliminado 🔫", "Qué kill más limpia"],
+    "feed": ["Así se juega en equipo 🔥", "Caen como moscas 💥", "Kill del equipo 🎯"],
+    "derribo": ["Derribado en un segundo 🔫", "Abajo 💥", "Ni lo vio venir"],
+    "muerte": ["Así me mataron 💀", "No me lo esperaba 😭", "Muerte más tonta imposible 😂", "Se acabó la partida 💀"],
+    "victoria": ["¡VICTORIA MAGISTRAL! 👑", "Top 1 en directo 🏆", "Ganamos la partida 👑"],
+    "risa": ["No puedo con esto 😂", "Me muero de risa 🤣", "El momento más tonto del directo 😂"],
+}
+
+
+def _fallback(game, base_tags, n, seed="", event="", transcript=""):
+    if not event and re.search(r"ja(ja)+|je(je)+|xd", transcript or "", re.I):
+        event = "risa"
+    pool = EVENT_HOOKS.get(event) or HOOKS
+    hook = pool[sum(map(ord, seed + str(n))) % len(pool)]
     title = f"{hook} | {game}" if game else hook
     tags = [t for t in [_tag(game)] + base_tags if t][:6]
     return {"title": title[:95], "caption": f"Clip del directo en Twitch (TorGames27) {' '.join(tags)}",
             "hashtags": tags}
 
 
-def make(transcript, game, base_tags, n=1, seed=""):
+def make(transcript, game, base_tags, n=1, seed="", event=""):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key or not transcript.strip():
-        return _fallback(game, base_tags, n, seed)
+        return _fallback(game, base_tags, n, seed, event, transcript)
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
@@ -47,7 +60,7 @@ def make(transcript, game, base_tags, n=1, seed=""):
                 "hashtags": tags}
     except Exception as e:
         print("Claude no disponible, uso plantilla:", e)
-        return _fallback(game, base_tags, n, seed)
+        return _fallback(game, base_tags, n, seed, event, transcript)
 
 
 def _quote(transcript):

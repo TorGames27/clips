@@ -34,7 +34,7 @@ def audio_loudness(audio_path, n_seconds):
     return out
 
 
-def score_timeline(n_seconds, chat, loud_db, viewer_clip_offsets, voice_pts=None, story=None):
+def score_timeline(n_seconds, chat, loud_db, viewer_clip_offsets, voice_pts=None, story=None, event_pts=None, menu=None):
     chat_count = np.zeros(n_seconds)
     hype_count = np.zeros(n_seconds)
     for t, text in chat:
@@ -54,6 +54,10 @@ def score_timeline(n_seconds, chat, loud_db, viewer_clip_offsets, voice_pts=None
         score = w_chat * chat_sig + (1 - w_chat) * audio_sig
     if story is not None:
         score = np.where(score > 0, score * story, score / np.maximum(story, 0.35))
+    if event_pts is not None:  # what the game screen says happened (kill, death, win) weighs the most
+        score = score + _smooth(event_pts, 3)
+    if menu is not None:  # lobby, shop, pass screens: never a clip
+        score = np.where(menu, score - 8, score)
     for off in viewer_clip_offsets:  # a viewer clipped it: strong signal
         i = int(off) + 15
         if 0 <= i < n_seconds:
