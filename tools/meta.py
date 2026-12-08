@@ -67,13 +67,10 @@ def _quote(transcript):
 
 
 def description(clip):
-    """Full description for TikTok and YouTube: hook, what happens, where to watch live, hashtags."""
+    """Full description for TikTok and YouTube: title, what it is, where to watch live, hashtags."""
     game = clip.get("game") or "directo"
-    q = _quote(clip.get("transcript", ""))
     tags = list(dict.fromkeys(clip.get("hashtags", []) + ["#fyp", "#parati"]))
     lines = [clip["title"], ""]
-    if q:
-        lines.append(f"«{q}»")
     lines.append(f"Momentazo de mi directo de {game} 🎮" if game != "directo" else "Momentazo de mi directo 🎮")
     lines += ["", "🔴 Directos en twitch.tv/TorGames27", "", " ".join(tags)]
     return "\n".join(lines)
