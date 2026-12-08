@@ -69,8 +69,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
 
-      - name: Portadas para los clips ya programados (opcional)
-        if: inputs.portadas
+      - name: Portadas para los clips que aún no la tienen
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
@@ -78,10 +77,14 @@ jobs:
           git config user.name "clips-bot"
           git config user.email "clips-bot@users.noreply.github.com"
           git add -A clips state
-          git diff --cached --quiet || git commit -q -m "Portadas"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
-          sleep 60
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Portadas"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            sleep 60
+          fi
           python tools/pipeline.py reassets
+          git add -A state; git diff --cached --quiet || git commit -q -m "Portadas en Buffer"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
 
       - name: Actualizar descripciones (opcional)
         if: inputs.descripciones

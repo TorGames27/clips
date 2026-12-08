@@ -63,7 +63,7 @@ def make_clips(windows, get_segment, game, prefix, tmp):
             made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
-                         "cover": True, "created_at": now().isoformat()})
+                         "cover": True, "cover_posts": True, "created_at": now().isoformat()})
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
@@ -265,7 +265,10 @@ def reassets():
     branch = os.environ.get("GITHUB_REF_NAME", "main")
     org = buffer.organization_id()
     chans = {c["id"]: c for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")}
-    by_file = {c["file"]: c for c in state["queued"] + state["pending"] if c.get("cover")}
+    by_file = {c["file"]: c for c in state["queued"] + state["pending"] if c.get("cover") and not c.get("cover_posts")}
+    if not by_file:
+        print("Todas las publicaciones tienen ya su portada.")
+        return
     n = 0
     for p in buffer.scheduled_posts(org, list(chans)):
         srcs = [(a.get("source") or "").split("?")[0] for a in p.get("assets") or []]
@@ -276,6 +279,9 @@ def reassets():
         buffer.edit_post_video(p["id"], url)
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']}: {f}")
+    for c in by_file.values():
+        c["cover_posts"] = True
+    save_state(state)
     print(f"{n} publicaciones con portada.")
 
 
