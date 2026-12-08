@@ -1,17 +1,29 @@
 """Twitch: find the latest finished VOD, its viewer clips and its chat replay."""
-import json, os, re, subprocess, urllib.parse, urllib.request
+import json, os, re, subprocess, urllib.error, urllib.parse, urllib.request
 
 API = "https://api.twitch.tv/helix"
 
 
+def _env(name):
+    v = os.environ.get(name, "").strip().strip('"').strip("'")
+    if not v:
+        raise SystemExit(f"Falta el secreto {name} en GitHub (Settings > Secrets and variables > Actions).")
+    return v
+
+
 def _token():
     data = urllib.parse.urlencode({
-        "client_id": os.environ["TWITCH_CLIENT_ID"],
-        "client_secret": os.environ["TWITCH_CLIENT_SECRET"],
+        "client_id": _env("TWITCH_CLIENT_ID"),
+        "client_secret": _env("TWITCH_CLIENT_SECRET"),
         "grant_type": "client_credentials",
     }).encode()
-    with urllib.request.urlopen("https://id.twitch.tv/oauth2/token", data, timeout=30) as r:
-        return json.load(r)["access_token"]
+    try:
+        with urllib.request.urlopen("https://id.twitch.tv/oauth2/token", data, timeout=30) as r:
+            return json.load(r)["access_token"]
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        raise SystemExit(f"Twitch rechaza las claves ({e.code}: {body}). Revisa que TWITCH_CLIENT_ID sea el "
+                         "'ID de cliente' y TWITCH_CLIENT_SECRET el 'Secreto de cliente' de la misma app.")
 
 
 class Helix:
@@ -21,7 +33,7 @@ class Helix:
     def get(self, path, **params):
         q = urllib.parse.urlencode(params, doseq=True)
         req = urllib.request.Request(f"{API}/{path}?{q}", headers={
-            "Client-Id": os.environ["TWITCH_CLIENT_ID"], "Authorization": f"Bearer {self.tok}"})
+            "Client-Id": _env("TWITCH_CLIENT_ID"), "Authorization": f"Bearer {self.tok}"})
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)["data"]
 

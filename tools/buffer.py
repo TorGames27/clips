@@ -1,14 +1,24 @@
 """Minimal Buffer GraphQL client (https://developers.buffer.com)."""
-import json, os, urllib.request
+import json, os, urllib.error, urllib.request
 
 URL = "https://api.buffer.com"
 
 
 def gql(query, variables=None):
+    key = os.environ.get("BUFFER_API_KEY", "").strip().strip('"').strip("'")
+    if not key:
+        raise SystemExit("Falta el secreto BUFFER_API_KEY en GitHub.")
     req = urllib.request.Request(URL, json.dumps({"query": query, "variables": variables or {}}).encode(), headers={
-        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.load(r)
+        "Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:300]
+        if e.code in (401, 403):
+            raise SystemExit(f"Buffer rechaza la clave ({e.code}: {body}). Genera otra en la cuenta de gaming "
+                             "con account:read, posts:read y posts:write y cámbiala en BUFFER_API_KEY.")
+        raise
     if data.get("errors"):
         raise RuntimeError(f"Buffer: {data['errors']}")
     return data["data"]
