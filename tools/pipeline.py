@@ -314,6 +314,8 @@ def queue():
     state["queued"].extend(done)
     state["pending"] = [c for c in state["pending"] if c.get("targets")]
     if not ONLY_VOD:
+        import discord_clips
+        discord_clips.announce(state, repo, branch, CFG.get("twitch_login", "TorGames27"))
         cleanup(state)
     save_state(state)
 

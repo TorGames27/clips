@@ -32,6 +32,7 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
    | `TWITCH_CLIENT_SECRET` | Client Secret del paso 2 |
    | `BUFFER_API_KEY` | Clave del paso 3 (la de la cuenta **de gaming**) |
    | `ANTHROPIC_API_KEY` | Opcional, para títulos y hashtags hechos por IA |
+   | `DISCORD_WEBHOOK_URL` | Opcional. Webhook de #clips-y-momentos: cuando un clip sale en TikTok o YouTube se anuncia en Discord |
 
 6. **Primera prueba**: pestaña *Actions* › *Clips de Twitch -> TikTok y YouTube* › *Run workflow*.
 
