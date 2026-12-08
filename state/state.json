@@ -1,5 +1,180 @@
 {
- "processed_vods": [],
- "pending": [],
+ "processed_vods": [
+  "2949355303"
+ ],
+ "pending": [
+  {
+   "file": "2026-12-04-2949355303-01.mp4",
+   "score": 4.67,
+   "start": 839.1,
+   "end": 883.2,
+   "game": "Fortnite",
+   "title": "¿Qué acaba de pasar? 💀 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Hostia. En realidad, encima, ¿eh? Literalmente estoy fascinado con lo que estoy viendo. Creo que es la X adecuada. Sí, sí, ¿eh? Como este me sale el token, ¿eh? Hostia, por favor que salga el token. Pues yo, tío... Me quiero comprar un esquino ahora mismo. Bueno, me puedo comprar el puto perro este, ¿eh? El puto perro. El puto perro petino, ¿eh? ¿Y sabes con cuántos pavos me quedaría? ¿Con cuánto? Con 500 pavos. Que no me dan ni pal pase, vaya.",
+   "created_at": "2026-12-08T14:54:46.037784+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-02.mp4",
+   "score": 2.86,
+   "start": 4386.9,
+   "end": 4424.1,
+   "game": "Fortnite",
+   "title": "Momentazo en directo | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Ya estoy. Vale. Acabo de ver cuáles son nuestras posibilidades. A ver. 1 entre 45 .833 cofres. Porque el multiplicador de toques es 1 por 3. Mañana es el por 10 en el rato ese. Opa. Así que bueno, por lo menos lo hemos intentado. Porque yo creo que mañana ni tú ni yo me",
+   "created_at": "2026-12-08T14:57:27.850049+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-03.mp4",
+   "score": 2.68,
+   "start": 4226.6,
+   "end": 4275.0,
+   "game": "Fortnite",
+   "title": "No te lo vas a creer | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Voy a la sala, one moment. Me quedan tres niveles para completar el pase. ¿Estás en sala o qué? Sí, porque ahora vengo un momento. ¿Qué? Ahora vengo un momento, quiero poner algo de comer. No, ¿qué coño? Si le perdemos tiempo. No, Luchu, ponme la pinga, tío. ¿Quién es hasta las tres?",
+   "created_at": "2026-12-08T15:00:30.639738+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-04.mp4",
+   "score": 2.61,
+   "start": 9926.7,
+   "end": 9971.8,
+   "game": "Fortnite",
+   "title": "Así acabó la partida 😅 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Mira el barquito. Voy a ir al cofreo. ¿En el cofreo? No. Vamos cerca. Ay, voy a decir rascos. Están pegando, tío. Desde arriba. Va por ti, va por ti. Ah, sí, sí, va a matar. El cabrón ha habido. No me ha querido matar. Y quiero estar también con lo de Tommy.",
+   "created_at": "2026-12-08T15:05:28.979329+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-05.mp4",
+   "score": 2.23,
+   "start": 272,
+   "end": 317.6,
+   "game": "Fortnite",
+   "title": "Esto no estaba en el plan | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok"
+   ],
+   "transcript": "Hola, amigos de YouTube, de Twitch. ¿Qué coño sea? Venga, venga, venga. ¿Cuánta gente hay aquí jugando, tío? ¿Cuánta gente hay en el stream, tío?",
+   "created_at": "2026-12-08T15:08:30.263137+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-06.mp4",
+   "score": 1.5,
+   "start": 4140.2,
+   "end": 4184.8,
+   "game": "Fortnite",
+   "title": "El chat no se lo creía | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok"
+   ],
+   "transcript": "Te lo juro a mí. Ni un puto token, hermano. Mi vida es una puta mierda, a los violentes. Estoy aquí subiendo de nivel no sé cuántas veces. Aquí tengo gente, ¿eh? Sí. ¿Vas a hacer frente a alguien? Hay cofres aquí, Pablo. Hay un coclante. ¡Vaya, hombre! Hey!",
+   "created_at": "2026-12-08T15:13:45.434924+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-07.mp4",
+   "score": 1.24,
+   "start": 2174.2,
+   "end": 2211.3,
+   "game": "Fortnite",
+   "title": "Cuando todo sale mal 😂 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok"
+   ],
+   "transcript": "¿Cuánta gente hay en el directo, tú, qué locura? ¿Cuánta gente hay? Pero. ¡Ostia, ya visto! ¡Flipa! Oye, ¿no? Yo estoy. ¿Tú estás? Sí, porque como no me estás compartiendo pantalla, lo tendré que ver por algún lado. No me lo cree, es un pico, tío. Madre, Pablo, me había cajado los pantalones. Pablo, tío, te voy a asesinar, tío. Qué guapo, tú. Y le toco un puto pico, tío. Ah, pero están guapos los picos esos, al menos.",
+   "created_at": "2026-12-08T15:18:47.934427+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-08.mp4",
+   "score": 1.06,
+   "start": 3173.7,
+   "end": 3219.5,
+   "game": "Fortnite",
+   "title": "Jugada de manual 🎯 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok"
+   ],
+   "transcript": "¿Te gusta ese directo, Silvia? Tenemos un toque de postres, tú. Me he salido por no estar en los dos lados. Ah, no, pero que digo, ¿te gusta? Sí, tá culo. ¿Pero te has salido de dónde, del directo o de Discord? Del directo. Del Discord me he silenciado porque me estoy moviendo la cama, entonces. Creo que ya poco quedas.",
+   "created_at": "2026-12-08T15:23:48.697544+00:00"
+  }
+ ],
  "queued": []
 }
