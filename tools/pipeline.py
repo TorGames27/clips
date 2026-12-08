@@ -74,8 +74,12 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
     import audio, cuts
     made = []
     yt_n = max(1, round(len(windows) * CFG.get("youtube_share", 0.5)))
+    done = {c["file"] for c in load_state()["pending"] + load_state()["queued"]}
     for n, w in enumerate(windows, 1):
         g = game(w["peak"]) if callable(game) else game
+        if f"{prefix}-{n:02d}.mp4" in done:
+            print(f"  · {prefix}-{n:02d}.mp4 ya estaba hecho")
+            continue
         try:
             # 1. a wide window around the peak, so we can choose good cut points afterwards
             w0 = max(0, w["peak"] - CFG["window_before_s"])

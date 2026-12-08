@@ -15,7 +15,7 @@ def separate(wav, out_dir):
     """Returns (voice_wav, game_wav) or (None, None)."""
     try:
         r = subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs",
-                            "-d", "cpu", "-o", out_dir, wav], capture_output=True, text=True, timeout=1800)
+                            "-d", "cpu", "-j", str(os.cpu_count() or 2), "-o", out_dir, wav], capture_output=True, text=True, timeout=1800)
         base = os.path.splitext(os.path.basename(wav))[0]
         voc = glob.glob(os.path.join(out_dir, "htdemucs", base, "vocals.*"))
         rest = glob.glob(os.path.join(out_dir, "htdemucs", base, "no_vocals.*"))

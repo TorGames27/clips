@@ -8,7 +8,7 @@ import glob, os, re, subprocess, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
-STEP = 2  # seconds between frames
+STEP = 3  # seconds between frames
 
 PATTERNS = [  # (kind, points, regex on normalised text)
     ("victoria", 9.0, r"victoria magistral|victory royale|#1\b"),
@@ -37,7 +37,7 @@ def ocr_timeline(video, tmp):
     """[(second, normalised text)] every STEP seconds."""
     d = os.path.join(tmp, "frames")
     os.makedirs(d, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-vf", f"fps=1/{STEP},scale=1280:-2",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-vf", f"fps=1/{STEP},scale=1024:-2",
                     "-q:v", "4", os.path.join(d, "f%06d.jpg")], check=True)
     files = sorted(glob.glob(os.path.join(d, "*.jpg")))
 

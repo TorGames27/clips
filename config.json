@@ -1,6 +1,6 @@
 {
   "twitch_login": "TorGames27",
-  "max_clips_per_stream": 24,
+  "max_clips_per_stream": 16,
   "min_clips_per_stream": 3,
   "min_score": 2.0,
   "youtube_share": 1.0,
