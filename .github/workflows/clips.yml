@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: clips
@@ -89,6 +90,7 @@ jobs:
         run: python tools/pipeline.py retext
 
       - name: Sacar clips del último directo
+        id: process
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -114,3 +116,9 @@ jobs:
           git add -A clips state
           git diff --cached --quiet || git commit -q -m "Cola Buffer: $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Seguir con el siguiente directo pendiente
+        if: steps.process.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clips.yml -R "$GITHUB_REPOSITORY" --ref main

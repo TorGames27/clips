@@ -80,9 +80,13 @@ def process():
         print(f"En directo ahora mismo: el directo actual ({archives[0]['id']}) se hará cuando acabe.")
         archives = archives[1:]
     todo = [v for v in archives if v["id"] not in state["processed_vods"]]
+    print(f"Directos guardados en Twitch: {len(archives)} · pendientes de sacar clips: {len(todo)}")
     if not todo:
         print("No hay VODs nuevos.")
         return
+    if len(todo) > 1 and os.environ.get("GITHUB_OUTPUT"):  # chain another run for the next stream
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("more=1\n")
     vod = todo[-1]  # the oldest pending one; the next run takes the following one
     secs = twitch.duration_s(vod["duration"])
     print(f"VOD {vod['id']} «{vod['title']}» ({secs // 60} min)")

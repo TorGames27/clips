@@ -43,7 +43,7 @@ class Helix:
     def is_live(self, user_id):
         return bool(self.get("streams", user_id=user_id))
 
-    def archives(self, user_id, n=5):
+    def archives(self, user_id, n=100):
         return self.get("videos", user_id=user_id, type="archive", first=n)
 
     def game_name(self, user_id):
