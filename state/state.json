@@ -1,5 +1,6 @@
 {
  "processed_vods": [],
  "pending": [],
- "queued": []
+ "queued": [],
+ "nota": "El estado está en state/vods/<id del directo>.json"
 }
