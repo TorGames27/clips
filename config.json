@@ -1,7 +1,9 @@
 {
   "twitch_login": "TorGames27",
-  "clips_per_stream": 8,
-  "youtube_share": 0.5,
+  "max_clips_per_stream": 24,
+  "min_clips_per_stream": 6,
+  "min_score": 1.2,
+  "youtube_share": 1.0,
   "clip_before_s": 28,
   "clip_after_s": 16,
   "window_before_s": 45,
@@ -11,7 +13,7 @@
   "skip_end_s": 240,
   "max_queued": {
     "tiktok": 9,
-    "youtube": 6
+    "youtube": 9
   },
   "youtube_category_id": "20",
   "base_hashtags": [
@@ -22,6 +24,6 @@
   ],
   "language": "es",
   "whisper_model": "medium",
-  "scan_model": "base",
+  "scan_model": "small",
   "keep_videos_days": 21
 }

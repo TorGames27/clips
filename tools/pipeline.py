@@ -101,15 +101,19 @@ def process():
         print(f"Transcripción rápida: {len(segments)} frases")
         voice_pts, talk = moments.voice_signal(segments, secs)
         score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))
-        k = CFG["clips_per_stream"]
-        cands = highlights.pick(score, k * 3, CFG["clip_before_s"], CFG["clip_after_s"],
-                                CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        # every highlight above the bar, between the min and the max per stream
+        allc = highlights.pick(score, CFG["max_clips_per_stream"] * 2, CFG["clip_before_s"], CFG["clip_after_s"],
+                               CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        good = [c for c in allc if c["score"] >= CFG["min_score"]]
+        k = max(CFG["min_clips_per_stream"], min(len(good), CFG["max_clips_per_stream"]))
+        print(f"Momentos destacados: {len(good)} por encima del listón -> {k} clips")
+        cands = allc
         peaks = moments.claude_pick(segments, [c["peak"] for c in cands], k, lambda t: twitch.game_at(games, t))
         if peaks:
             by_peak = {c["peak"]: c for c in cands}
             wins = [{**by_peak.get(p, {"score": 0.0}), "peak": p} for p in peaks]
         else:
-            wins = cands[:k]
+            wins = sorted(cands[:k], key=lambda c: c["peak"])  # in stream order: the story of the stream
         for w in wins:
             print(f"  momento {w['peak']}s (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
@@ -132,6 +136,17 @@ def queue():
     if not chans:
         print("No hay canales de TikTok o YouTube conectados en esta cuenta de Buffer.")
         return
+    def already_on(service, clip):
+        """True if this moment (same stream, overlapping time) was already sent to this platform."""
+        vod = clip["file"].split("-")[3] if clip["file"].count("-") >= 4 else clip["file"]
+        for q in state["queued"] + state["pending"]:
+            if q is clip or service not in q.get("queued_on", []):
+                continue
+            qvod = q["file"].split("-")[3] if q["file"].count("-") >= 4 else q["file"]
+            if qvod == vod and q.get("start", 0) < clip.get("end", 0) and clip.get("start", 0) < q.get("end", 0):
+                return True
+        return False
+
     for c in chans:
         limit = CFG.get("max_queued", {}).get(c["service"], 8)
         room = limit - buffer.scheduled_count(org, c["id"])
@@ -142,12 +157,17 @@ def queue():
             targets = clip.setdefault("targets", ["tiktok", "youtube"])
             if c["service"] not in targets:
                 continue
+            if c["service"] in clip.get("queued_on", []) or already_on(c["service"], clip):
+                print(f"  = {c['service']}: {clip['file']} ya estaba en esta plataforma, no se repite")
+                targets.remove(c["service"])
+                continue
             url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{clip['file']}"
             text = f"{clip['title']}\n\n{clip['caption']}" if c["service"] == "youtube" else clip["caption"]
             try:
                 p = buffer.create_video_post(c, text, url, clip["title"], CFG["youtube_category_id"])
                 print(f"  → {c['service']}: {clip['file']} ({p.get('dueAt')})")
                 clip.setdefault("queued_on", []).append(c["service"])
+                clip.setdefault("due", {})[c["service"]] = p.get("dueAt")
                 room -= 1
             except Exception as e:
                 print(f"  ✘ {c['service']}: {e}")
@@ -176,7 +196,16 @@ def redo(vod_id):
     for f in files:
         if os.path.exists(os.path.join(CLIPS_DIR, f)):
             os.remove(os.path.join(CLIPS_DIR, f))
-    state["queued"] = [c for c in state["queued"] if c["file"] not in files]
+    # what was already PUBLISHED stays in the history, so that moment is never posted twice on a platform
+    keep = []
+    for c in state["queued"] + state["pending"]:
+        if c["file"] not in files:
+            continue
+        done = [sv for sv, due in (c.get("due") or {}).items()
+                if due and dt.datetime.fromisoformat(due.replace("Z", "+00:00")) <= now()]
+        if done:
+            keep.append({**c, "file": c["file"] + "#publicado", "queued_on": done, "targets": [], "deleted": True})
+    state["queued"] = [c for c in state["queued"] if c["file"] not in files] + keep
     state["pending"] = [c for c in state["pending"] if c["file"] not in files]
     state["processed_vods"] = [v for v in state["processed_vods"] if v != vod_id]
     save_state(state)
@@ -201,7 +230,7 @@ def local(video):
                                      "csv=p=0", video], capture_output=True, text=True, check=True).stdout))
     loud = highlights.audio_loudness(video, secs)
     score = highlights.score_timeline(secs, [], loud, [])
-    k = int(os.environ.get("CLIPS", CFG["clips_per_stream"]))
+    k = int(os.environ.get("CLIPS", CFG["min_clips_per_stream"]))
     wins = highlights.pick(score, k, CFG["clip_before_s"], CFG["clip_after_s"], CFG["min_gap_s"],
                            min(CFG["skip_start_s"], secs // 10))
 

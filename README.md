@@ -6,12 +6,12 @@ Cada 3 horas GitHub Actions:
 
 1. Comprueba si hay un directo nuevo **terminado** (si estás en directo, espera).
 2. Descarga el audio del VOD y el chat, transcribe rápido todo lo que dices y puntúa cada segundo: lo que dices (kills, muertes, victorias, risas, sustos: "le he matado", "me han matado", "jajaja", "madre mía"…), que haya conversación alrededor (para que el clip tenga sentido), picos de volumen, el chat y los clips de tus viewers. Con `ANTHROPIC_API_KEY`, Claude lee la transcripción de los mejores candidatos y elige los que se entienden solos.
-3. Descarga en 1080p unos 80 s alrededor de cada momento (8 por directo).
+3. Descarga en 1080p unos 80 s alrededor de **cada momento destacado** (entre 6 y 24 por directo, según lo que haya dado de sí).
 4. Separa tu voz del sonido del juego (Demucs) y lo vuelve a mezclar con el juego más bajo, que además se aparta cuando hablas.
 5. Elige dónde cortar para no partir una frase, una kill o una muerte: empieza en una pausa antes de una frase y acaba cuando la acción se ha calmado y has terminado de hablar (máx. 58 s).
 6. Lo pasa a 1080×1920: el juego en el centro, fondo desenfocado, el nombre del juego y `twitch.tv/TorGames27` arriba, y subtítulos palabra a palabra (Whisper sobre tu voz ya separada).
 7. Título, descripción y hashtags: con Claude si pones `ANTHROPIC_API_KEY`; si no, con una plantilla.
-8. Sube el vídeo a `clips/` y lo pone en cola en Buffer: **todos** van a TikTok y **la mitad mejor** a YouTube. Mantiene como mucho 9 programados en TikTok y 6 en YouTube (el plan gratis de Buffer permite 10) y el resto espera en `state/state.json`.
+8. Sube el vídeo a `clips/` y lo pone en cola en Buffer, en **TikTok y en YouTube**. Mantiene como mucho 9 programados por canal (el plan gratis de Buffer permite 10) y el resto espera su turno en `state/state.json`. **Nunca repite un momento en la misma plataforma**: lleva la cuenta de qué se ha mandado a cada una.
 9. Borra del repo los vídeos que se pusieron en cola hace más de 21 días.
 
 Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del horario de cada canal en Buffer).
@@ -39,8 +39,9 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
 
 | Clave | Para qué |
 |---|---|
-| `clips_per_stream` | Clips por directo (8) |
-| `youtube_share` | Parte de los mejores clips que va también a YouTube (0.5 = la mitad) |
+| `max_clips_per_stream` / `min_clips_per_stream` | Saca todos los momentos destacados del directo, entre 6 y 24 |
+| `min_score` | Listón para que un momento cuente como destacado (más alto = más exigente) |
+| `youtube_share` | Parte de los clips que va también a YouTube (1 = todos) |
 | `clip_before_s` / `clip_after_s` | Duración orientativa antes y después del pico; el corte real se ajusta a pausas y a la acción |
 | `min_gap_s` | Separación mínima entre dos clips del mismo directo |
 | `skip_start_s` | Ignora los primeros 2 min (pantalla de inicio) |
