@@ -34,7 +34,7 @@ def transcribe_stream(audio_path, language="es", model_name="base"):
     """[(start, end, text)] for the whole stream; [] if Whisper is not available."""
     try:
         from faster_whisper import WhisperModel
-        m = WhisperModel(model_name, device="cpu", compute_type="int8")
+        m = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
         segs, _ = m.transcribe(audio_path, language=language, vad_filter=True, beam_size=1,
                                condition_on_previous_text=False,
                                vad_parameters={"min_silence_duration_ms": 400})

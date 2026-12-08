@@ -20,6 +20,9 @@ permissions:
   contents: write
   actions: write
 
+env:
+  PYTHONUNBUFFERED: "1"
+
 concurrency:
   group: clips
   cancel-in-progress: false
