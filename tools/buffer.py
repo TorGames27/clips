@@ -2,6 +2,7 @@
 import json, os, urllib.error, urllib.request
 
 URL = "https://api.buffer.com"
+THUMB_MS = 150  # the cover is shown in the first 0.4 s of every clip (see cover.py)
 
 
 def gql(query, variables=None):
@@ -43,7 +44,7 @@ def scheduled_count(org_id, channel_id):
 
 def create_video_post(channel, text, video_url, title, category_id):
     inp = {"channelId": channel["id"], "schedulingType": "automatic", "mode": "addToQueue",
-           "text": text, "assets": [{"video": {"url": video_url}}]}
+           "text": text, "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": THUMB_MS}}}]}
     if channel["service"] == "youtube":
         inp["metadata"] = {"youtube": {"title": title[:100], "categoryId": category_id,
                                        "privacy": "public", "madeForKids": False}}
@@ -68,3 +69,8 @@ def delete_post(post_id):
 def edit_post_text(post_id, text):
     return gql("mutation($i: EditPostInput!) { editPost(input: $i) { __typename } }",
                {"i": {"id": post_id, "text": text}})
+
+
+def edit_post_video(post_id, video_url):
+    return gql("mutation($i: EditPostInput!) { editPost(input: $i) { __typename } }",
+               {"i": {"id": post_id, "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": THUMB_MS}}}]}})

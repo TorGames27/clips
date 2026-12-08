@@ -7,7 +7,7 @@
 import datetime as dt, json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import highlights, meta, moments, render  # noqa: E402
+import cover, highlights, meta, moments, render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -58,10 +58,12 @@ def make_clips(windows, get_segment, game, prefix, tmp):
             name = f"{prefix}-{n:02d}.mp4"
             render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio)
             m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix)
+            cover.add_cover(os.path.join(CLIPS_DIR, name), m["title"], g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
             made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
-                         "transcript": " ".join(x[2] for x in clip_words)[:600], "created_at": now().isoformat()})
+                         "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
+                         "cover": True, "created_at": now().isoformat()})
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
@@ -222,7 +224,7 @@ def retext():
     n = 0
     for p in buffer.scheduled_posts(org, list(chans)):
         srcs = [a.get("source") or "" for a in p.get("assets") or []]
-        clip = next((by_file[f] for f in by_file for s in srcs if s.endswith("/" + f)), None)
+        clip = next((by_file[f] for f in by_file for s in srcs if s.split("?")[0].endswith("/" + f)), None)
         if not clip:
             print(f"  ? sin clip reconocible: {p['id']} {srcs[:1]}")
             continue
@@ -230,6 +232,47 @@ def retext():
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']} {p.get('dueAt')}: {clip['file']} · {clip['title']}")
     print(f"{n} publicaciones programadas con su descripción.")
+
+
+def covers():
+    """Add the cover to clips made before covers existed (files still in the repo)."""
+    import subprocess
+    state = load_state()
+    n = 0
+    for c in state["queued"] + state["pending"]:
+        f = os.path.join(CLIPS_DIR, c["file"])
+        if c.get("cover") or not os.path.exists(f):
+            continue
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                   capture_output=True, text=True).stdout or 40)
+        cover.add_cover(f, c["title"], c.get("game", ""), c.get("peak_rel", dur * 0.45))
+        c["cover"] = True
+        n += 1
+        print(f"  🖼 {c['file']}")
+    save_state(state)
+    print(f"{n} clips con portada nueva.")
+
+
+def reassets():
+    """Point the scheduled posts to the video with cover and tell Buffer where the cover is."""
+    import buffer
+    state = load_state()
+    repo = os.environ.get("GITHUB_REPOSITORY", "TorGames27/clips")
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    org = buffer.organization_id()
+    chans = {c["id"]: c for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")}
+    by_file = {c["file"]: c for c in state["queued"] + state["pending"] if c.get("cover")}
+    n = 0
+    for p in buffer.scheduled_posts(org, list(chans)):
+        srcs = [(a.get("source") or "").split("?")[0] for a in p.get("assets") or []]
+        f = next((f for f in by_file for s in srcs if s.endswith("/" + f)), None)
+        if not f:
+            continue
+        url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{f}?v=portada"
+        buffer.edit_post_video(p["id"], url)
+        n += 1
+        print(f"  ✎ {chans[p['channelId']]['service']}: {f}")
+    print(f"{n} publicaciones con portada.")
 
 
 def cleanup(state):
@@ -269,6 +312,10 @@ if __name__ == "__main__":
         process()
     elif cmd == "queue":
         queue()
+    elif cmd == "covers":
+        covers()
+    elif cmd == "reassets":
+        reassets()
     elif cmd == "retext":
         retext()
     elif cmd == "redo" and len(sys.argv) > 2:

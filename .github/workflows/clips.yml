@@ -10,6 +10,10 @@ on:
         description: "ID de un VOD para volver a sacar sus clips (borra los anteriores de Buffer)"
         required: false
         default: ""
+      portadas:
+        description: "Poner portada a los clips ya programados"
+        type: boolean
+        default: false
       descripciones:
         description: "Poner la descripción completa a las publicaciones ya programadas"
         type: boolean
@@ -63,6 +67,20 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
+
+      - name: Portadas para los clips ya programados (opcional)
+        if: inputs.portadas
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python tools/pipeline.py covers
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+          git add -A clips state
+          git diff --cached --quiet || git commit -q -m "Portadas"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          sleep 60
+          python tools/pipeline.py reassets
 
       - name: Actualizar descripciones (opcional)
         if: inputs.descripciones
