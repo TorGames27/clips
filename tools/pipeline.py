@@ -56,7 +56,17 @@ def make_clips(windows, get_segment, game, prefix, tmp):
             ass = os.path.join(tmp, f"seg{n}.ass")
             render.write_ass(clip_words, ass)
             name = f"{prefix}-{n:02d}.mp4"
-            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio)
+            # zooms: the key moment, plus your loudest reactions (laughs, shouts) spaced out
+            zooms = [peak - cs]
+            for s0, e0, t0 in clip_words:
+                tn = moments._norm(t0)
+                if (any(k in tn for k in ("jaja", "jeje", "hostia", "madre", "toma", "vamos", "noo", "dios", "joder"))
+                        and all(abs(s0 - z) > 4 for z in zooms) and 0.8 < s0 < (ce - cs) - 1.5):
+                    zooms.append(s0)
+                if len(zooms) >= 3:
+                    break
+            zooms = [z for z in zooms if z > 0.8]
+            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio, zooms)
             m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix, w.get("event", ""))
             cover.add_cover(os.path.join(CLIPS_DIR, name), m["title"], g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]

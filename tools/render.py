@@ -111,7 +111,19 @@ def _dt(text):
     return text.replace("\\", "").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
-def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, voice=None, game_audio=None):
+def zoom_expr(times, fps=30, amount=0.32, ramp=0.25, hold=1.4):
+    """zoompan zoom expression: quick punch-in at each time, hold, then back out."""
+    if not times:
+        return "1"
+    terms = []
+    for t in times:
+        a, b = t - ramp, t + hold
+        terms.append(f"clip((in/{fps}-{a:.2f})/{ramp},0,1)*clip(({b + ramp:.2f}-in/{fps})/{ramp},0,1)")
+    return f"1+{amount}*min(1,{'+'.join(terms)})"
+
+
+def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, voice=None, game_audio=None,
+                    zooms=None):
     """Blurred full-screen background + centred gameplay + header + subtitles, voice in front of the game."""
     import audio
     header = _dt((game or "DIRECTO").upper()[:28])
@@ -119,7 +131,8 @@ def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, v
         "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
         "gblur=sigma=28,eq=brightness=-0.22:saturation=1.2[bg];"
         "[0:v]crop=min(iw\\,ih*4/3):ih,scale=1080:810:force_original_aspect_ratio=decrease,"
-        "pad=1080:810:(ow-iw)/2:(oh-ih)/2:color=black[fg];"
+        "pad=1080:810:(ow-iw)/2:(oh-ih)/2:color=black,"
+        f"zoompan=z='{zoom_expr(zooms or [])}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x810:fps=30[fg];"
         "[bg][fg]overlay=0:420,"
         f"drawtext=fontfile='{FONT_BLACK}':text='{header}':fontsize=64:fontcolor=white:"
         "borderw=6:bordercolor=black@0.85:x=(w-text_w)/2:y=230,"
