@@ -2,139 +2,109 @@
  "processed_vods": [
   "2949355303"
  ],
- "pending": [],
- "queued": [
+ "pending": [
   {
    "file": "2026-12-04-2949355303-01.mp4",
    "score": 4.67,
    "start": 838,
    "end": 880,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
+   "game": "Fortnite",
+   "title": "¿Qué acaba de pasar? 💀 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
-    "#Minecraft",
+    "#Fortnite",
     "#TorGames27",
     "#gaming",
     "#twitch",
     "#clips"
    ],
-   "created_at": "2026-12-08T13:37:41.061030+00:00",
-   "queued_at": "2026-12-08T13:46:41.484787+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
+   "created_at": "2026-12-08T13:59:02.745604+00:00"
   },
   {
    "file": "2026-12-04-2949355303-02.mp4",
-   "score": 3.36,
-   "start": 10131,
-   "end": 10173,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Minecraft",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "created_at": "2026-12-08T13:38:53.942513+00:00",
-   "queued_at": "2026-12-08T13:46:42.453236+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "file": "2026-12-04-2949355303-03.mp4",
-   "score": 3.1,
-   "start": 9964,
-   "end": 10006,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Minecraft",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "created_at": "2026-12-08T13:41:03.079537+00:00",
-   "queued_at": "2026-12-08T13:46:43.452546+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "file": "2026-12-04-2949355303-04.mp4",
    "score": 2.86,
    "start": 4378,
    "end": 4420,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
+   "game": "Fortnite",
+   "title": "Momentazo en directo | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
-    "#Minecraft",
+    "#Fortnite",
     "#TorGames27",
     "#gaming",
     "#twitch",
     "#clips"
    ],
-   "created_at": "2026-12-08T13:42:23.369331+00:00",
-   "queued_at": "2026-12-08T13:46:44.471251+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
+   "created_at": "2026-12-08T14:00:09.948683+00:00"
   },
   {
-   "file": "2026-12-04-2949355303-05.mp4",
+   "file": "2026-12-04-2949355303-03.mp4",
    "score": 2.68,
    "start": 4230,
    "end": 4272,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
+   "game": "Fortnite",
+   "title": "No te lo vas a creer | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
-    "#Minecraft",
+    "#Fortnite",
     "#TorGames27",
     "#gaming",
     "#twitch",
     "#clips"
    ],
-   "created_at": "2026-12-08T13:43:59.424442+00:00",
-   "queued_at": "2026-12-08T13:46:45.404602+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
+   "created_at": "2026-12-08T14:01:35.087349+00:00"
   },
   {
-   "file": "2026-12-04-2949355303-06.mp4",
+   "file": "2026-12-04-2949355303-04.mp4",
+   "score": 2.61,
+   "start": 9927,
+   "end": 9969,
+   "game": "Fortnite",
+   "title": "Así acabó la partida 😅 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "created_at": "2026-12-08T14:04:06.701348+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-05.mp4",
    "score": 2.23,
    "start": 272,
    "end": 314,
-   "game": "Minecraft",
-   "title": "Minecraft | Momentazo del directo 🔥",
-   "caption": "Clip del directo en Twitch (TorGames27) #Minecraft #TorGames27 #gaming #twitch #clips",
+   "game": "Fortnite",
+   "title": "Esto no estaba en el plan | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
-    "#Minecraft",
+    "#Fortnite",
     "#TorGames27",
     "#gaming",
     "#twitch",
     "#clips"
    ],
-   "created_at": "2026-12-08T13:46:11.753831+00:00",
-   "queued_at": "2026-12-08T13:46:46.392818+00:00",
-   "queued_on": [
-    "tiktok",
-    "youtube"
-   ]
+   "created_at": "2026-12-08T14:05:36.163659+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-06.mp4",
+   "score": 1.5,
+   "start": 4139,
+   "end": 4181,
+   "game": "Fortnite",
+   "title": "El chat no se lo creía | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "created_at": "2026-12-08T14:08:18.569509+00:00"
   }
- ]
+ ],
+ "queued": []
 }
