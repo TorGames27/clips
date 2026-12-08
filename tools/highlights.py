@@ -1,0 +1,70 @@
+"""Find the best moments of a stream from three signals:
+chat activity (and hype words), audio loudness and clips your viewers made."""
+import re, subprocess
+import numpy as np
+
+HYPE = re.compile(r"(ja(ja)+|je(je)+|xd+|lol|lmao|kek|pog|omg|clip|gg+|no+o|wtf|madre m[ií]a|ostia|hostia|"
+                  r"😂|🤣|😱|🔥|💀)", re.I)
+CHAT_DELAY_S = 6  # chat reacts a few seconds after the moment
+
+
+def _z(x):
+    s = x.std()
+    return (x - x.mean()) / s if s > 1e-9 else np.zeros_like(x)
+
+
+def _smooth(x, w):
+    if w <= 1:
+        return x
+    return np.convolve(x, np.ones(w) / w, mode="same")
+
+
+def audio_loudness(audio_path, n_seconds):
+    """Loudness per second (dB) from the audio file."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", audio_path, "-ac", "1", "-ar", "8000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
+    n = min(n_seconds, len(a) // 8000)
+    if n == 0:
+        return np.zeros(n_seconds)
+    rms = np.sqrt((a[: n * 8000].reshape(n, 8000) ** 2).mean(axis=1) + 1e-6)
+    db = 20 * np.log10(rms)
+    out = np.full(n_seconds, db.min() if n else 0.0)
+    out[:n] = db
+    return out
+
+
+def score_timeline(n_seconds, chat, loud_db, viewer_clip_offsets):
+    chat_count = np.zeros(n_seconds)
+    hype_count = np.zeros(n_seconds)
+    for t, text in chat:
+        i = int(t) - CHAT_DELAY_S
+        if 0 <= i < n_seconds:
+            chat_count[i] += 1
+            hype_count[i] += len(HYPE.findall(text))
+    chat_sig = _z(_smooth(chat_count + 2 * hype_count, 12)) if chat else np.zeros(n_seconds)
+    # loudness relative to the surrounding 5 minutes, so a loud game doesn't win all the time
+    base = _smooth(loud_db, 301)
+    audio_sig = _z(_smooth(loud_db - base, 4))
+    w_chat = 0.55 if chat_count.sum() >= 30 else 0.15  # little chat -> trust the audio more
+    score = w_chat * chat_sig + (1 - w_chat) * audio_sig
+    for off in viewer_clip_offsets:  # a viewer clipped it: strong signal
+        i = int(off) + 15
+        if 0 <= i < n_seconds:
+            score[max(0, i - 15): i + 15] += 3.0
+    return score
+
+
+def pick(score, k, before, after, min_gap, skip_start):
+    n = len(score)
+    s = score.copy()
+    s[: min(skip_start, n)] = -np.inf
+    s[max(0, n - after):] = -np.inf
+    picks = []
+    while len(picks) < k:
+        i = int(np.argmax(s))
+        if not np.isfinite(s[i]):
+            break
+        picks.append({"peak": i, "start": max(0, i - before), "end": min(n, i + after), "score": float(score[i])})
+        s[max(0, i - min_gap): i + min_gap] = -np.inf
+    return sorted(picks, key=lambda p: -p["score"])

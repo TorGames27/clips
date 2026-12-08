@@ -1,0 +1,90 @@
+"""Turn a 16:9 gameplay segment into a 1080x1920 Short/TikTok with burned-in subtitles."""
+import os, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "fonts")
+FONT_BLACK = os.path.join(FONTS, "Inter-Black.otf")
+FONT_BOLD = os.path.join(FONTS, "Inter-Bold.otf")
+YELLOW_ASS = "&H3FD2FF&"  # #FFD23F in ASS (BGR)
+
+_MODEL = None
+
+
+def transcribe(media, language="es", model_name="small"):
+    """Word timestamps [(start, end, word)] with faster-whisper; [] if it is not available."""
+    global _MODEL
+    try:
+        from faster_whisper import WhisperModel
+        if _MODEL is None:
+            _MODEL = WhisperModel(model_name, device="cpu", compute_type="int8")
+        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=True)
+        words = []
+        for s in segs:
+            for w in (s.words or []):
+                t = w.word.strip()
+                if t:
+                    words.append((float(w.start), float(w.end), t))
+        return words
+    except Exception as e:
+        print("Sin subtítulos:", e)
+        return []
+
+
+def _ts(t):
+    t = max(0.0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def _esc(s):
+    return s.replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def write_ass(words, path, chunk=3):
+    head = (
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n"
+        "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: Sub,Inter Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    lines = []
+    for g in range(0, len(words), chunk):
+        group = words[g:g + chunk]
+        g_end = group[-1][1]
+        if g + chunk < len(words):
+            g_end = min(max(g_end, words[g + chunk][0]), g_end + 0.6)
+        for j, (s, e, _) in enumerate(group):
+            end = group[j + 1][0] if j + 1 < len(group) else g_end
+            text = " ".join(("{\\c" + YELLOW_ASS + "}" + _esc(w.upper()) + "{\\c&HFFFFFF&}") if k == j else _esc(w.upper())
+                            for k, (_, _, w) in enumerate(group))
+            lines.append(f"Dialogue: 0,{_ts(s)},{_ts(max(end, s + 0.05))},Sub,,0,0,0,,{{\\pos(540,1420)}}{text}")
+    open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
+
+
+def _dt(text):
+    return text.replace("\\", "").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
+
+
+def render_vertical(src, out_mp4, game="", ass_path=None):
+    """Blurred full-screen background + centred gameplay + header + subtitles."""
+    header = _dt((game or "DIRECTO").upper()[:28])
+    vf = (
+        "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        "gblur=sigma=28,eq=brightness=-0.22:saturation=1.2[bg];"
+        "[0:v]crop=min(iw\\,ih*4/3):ih,scale=1080:810:force_original_aspect_ratio=decrease,"
+        "pad=1080:810:(ow-iw)/2:(oh-ih)/2:color=black[fg];"
+        "[bg][fg]overlay=0:420,"
+        f"drawtext=fontfile='{FONT_BLACK}':text='{header}':fontsize=64:fontcolor=white:"
+        "borderw=6:bordercolor=black@0.85:x=(w-text_w)/2:y=230,"
+        f"drawtext=fontfile='{FONT_BOLD}':text='twitch.tv/TorGames27':fontsize=40:fontcolor=0x2EE6D6:"
+        "borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=320"
+    )
+    if ass_path and os.path.getsize(ass_path) > 0:
+        vf += f",subtitles='{ass_path}':fontsdir='{FONTS}'"
+    vf += "[v]"
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out_mp4,
+    ], check=True)

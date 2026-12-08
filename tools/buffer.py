@@ -1,0 +1,45 @@
+"""Minimal Buffer GraphQL client (https://developers.buffer.com)."""
+import json, os, urllib.request
+
+URL = "https://api.buffer.com"
+
+
+def gql(query, variables=None):
+    req = urllib.request.Request(URL, json.dumps({"query": query, "variables": variables or {}}).encode(), headers={
+        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.load(r)
+    if data.get("errors"):
+        raise RuntimeError(f"Buffer: {data['errors']}")
+    return data["data"]
+
+
+def organization_id():
+    orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    want = os.environ.get("BUFFER_ORGANIZATION_ID")
+    return want or orgs[0]["id"]
+
+
+def channels(org_id):
+    q = "query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service name isDisconnected } }"
+    return gql(q, {"o": org_id})["channels"]
+
+
+def scheduled_count(org_id, channel_id):
+    q = ("query($o: OrganizationId!, $c: [ChannelId!]) { posts(first: 100, input: {organizationId: $o, "
+         "filter: {channelIds: $c, status: [scheduled, sending]}}) { edges { node { id } } } }")
+    return len(gql(q, {"o": org_id, "c": [channel_id]})["posts"]["edges"])
+
+
+def create_video_post(channel, text, video_url, title, category_id):
+    inp = {"channelId": channel["id"], "schedulingType": "automatic", "mode": "addToQueue",
+           "text": text, "assets": [{"video": {"url": video_url}}]}
+    if channel["service"] == "youtube":
+        inp["metadata"] = {"youtube": {"title": title[:100], "categoryId": category_id,
+                                       "privacy": "public", "madeForKids": False}}
+    q = ("mutation($i: CreatePostInput!) { createPost(input: $i) { "
+         "... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }")
+    res = gql(q, {"i": inp})["createPost"]
+    if "message" in res and not res.get("post"):
+        raise RuntimeError(f"Buffer ({channel['service']}): {res['message']}")
+    return res["post"]

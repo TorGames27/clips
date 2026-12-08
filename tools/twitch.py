@@ -1,0 +1,79 @@
+"""Twitch: find the latest finished VOD, its viewer clips and its chat replay."""
+import json, os, re, subprocess, urllib.parse, urllib.request
+
+API = "https://api.twitch.tv/helix"
+
+
+def _token():
+    data = urllib.parse.urlencode({
+        "client_id": os.environ["TWITCH_CLIENT_ID"],
+        "client_secret": os.environ["TWITCH_CLIENT_SECRET"],
+        "grant_type": "client_credentials",
+    }).encode()
+    with urllib.request.urlopen("https://id.twitch.tv/oauth2/token", data, timeout=30) as r:
+        return json.load(r)["access_token"]
+
+
+class Helix:
+    def __init__(self):
+        self.tok = _token()
+
+    def get(self, path, **params):
+        q = urllib.parse.urlencode(params, doseq=True)
+        req = urllib.request.Request(f"{API}/{path}?{q}", headers={
+            "Client-Id": os.environ["TWITCH_CLIENT_ID"], "Authorization": f"Bearer {self.tok}"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)["data"]
+
+    def user(self, login):
+        return self.get("users", login=login)[0]
+
+    def is_live(self, user_id):
+        return bool(self.get("streams", user_id=user_id))
+
+    def archives(self, user_id, n=5):
+        return self.get("videos", user_id=user_id, type="archive", first=n)
+
+    def game_name(self, user_id):
+        ch = self.get("channels", broadcaster_id=user_id)
+        return (ch[0].get("game_name") or "") if ch else ""
+
+    def clips_between(self, user_id, started_at, ended_at):
+        return self.get("clips", broadcaster_id=user_id, started_at=started_at, ended_at=ended_at, first=50)
+
+
+def duration_s(twitch_duration):
+    """'3h12m5s' -> seconds."""
+    t = 0
+    for n, u in re.findall(r"(\d+)([hms])", twitch_duration):
+        t += int(n) * {"h": 3600, "m": 60, "s": 1}[u]
+    return t
+
+
+def chat_offsets(vod_id, out_json):
+    """Download the chat replay with TwitchDownloaderCLI; returns [(offset_s, text)]."""
+    try:
+        subprocess.run(["TwitchDownloaderCLI", "chatdownload", "--id", str(vod_id), "-o", out_json,
+                        "--embed-images", "false", "--collision", "Overwrite"], check=True, timeout=3600)
+        data = json.load(open(out_json, encoding="utf-8"))
+    except Exception as e:  # chat is a bonus signal: carry on with audio only
+        print("Chat no disponible:", e)
+        return []
+    out = []
+    for c in data.get("comments", []):
+        body = c.get("message", {}).get("body", "")
+        out.append((float(c.get("content_offset_seconds", 0)), body))
+    return out
+
+
+def download_audio(vod_url, out_path):
+    """Audio-only rendition of the whole VOD (small), used to find loud moments."""
+    subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "Audio_Only/bestaudio/worst",
+                    "-x", "--audio-format", "m4a", "-o", out_path, vod_url], check=True, timeout=5400)
+
+
+def download_segment(vod_url, start, end, out_mp4):
+    """Only the seconds we need, in up to 1080p."""
+    subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
+                    "--download-sections", f"*{start:.0f}-{end:.0f}", "--force-keyframes-at-cuts",
+                    "--merge-output-format", "mp4", "-o", out_mp4, vod_url], check=True, timeout=1800)
