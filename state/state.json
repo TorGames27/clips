@@ -2,108 +2,7 @@
  "processed_vods": [
   "2949355303"
  ],
- "pending": [
-  {
-   "file": "2026-12-04-2949355303-05.mp4",
-   "score": 2.26,
-   "start": 5269.1,
-   "end": 5312.5,
-   "game": "Fortnite",
-   "title": "Esto no estaba en el plan | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Al parecer sí, al parecer no, a mí col Pablo. Hay un copretito ahí abajo que no se ha abierto por lo que sea. Madre, Pablo, estamos a morir. ¿Tú por qué vas a entrar conmigo? Yo creo que a veces sí, yo a veces no estoy en que son. Bueno, no pasa nada, la tenés.",
-   "created_at": "2026-12-08T16:16:36.877711+00:00",
-   "queued_on": [
-    "tiktok"
-   ],
-   "queued_at": "2026-12-08T16:37:02.126567+00:00"
-  },
-  {
-   "file": "2026-12-04-2949355303-06.mp4",
-   "score": 2.21,
-   "start": 9915.6,
-   "end": 9960.5,
-   "game": "Fortnite",
-   "title": "El chat no se lo creía | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "El toque. Mira el barquito. Voy a ir al cofreo. ¿El cofreo? No. Vamos cerca. Ay, voy a decir rascos. Están pegando, tío. De arriba. Va por ti, va por ti. Ah, sí, sí, va a matar.",
-   "created_at": "2026-12-08T16:23:09.946887+00:00",
-   "queued_on": [
-    "tiktok"
-   ],
-   "queued_at": "2026-12-08T16:37:02.126570+00:00"
-  },
-  {
-   "file": "2026-12-04-2949355303-07.mp4",
-   "score": 2.2,
-   "start": 939.2,
-   "end": 986.5,
-   "game": "Fortnite",
-   "title": "Cuando todo sale mal 😂 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Pablo, me acabas de poner en frente de un pedazo de... Mira, mira, obras del tesoro adicionales, a tomar por culo. Jopo, tres accesos, tres accesos a la tienda pirata. ¿Que hay tres accesos en esta partida? Bueno, bueno, vamos a jugarlo. Vamos a ir. Madre Pablo, ¿eh? Hay un por 30 a jugarlo, ¿eh? hay un como que impotrenta jajaja jajajaja me toca el poket y me vuelvo a jugar en mi puta vida me das como puto con el soco pero de mierda en el puto chest",
-   "created_at": "2026-12-08T16:29:17.498624+00:00",
-   "queued_on": [
-    "tiktok"
-   ],
-   "queued_at": "2026-12-08T16:37:02.126572+00:00"
-  },
-  {
-   "file": "2026-12-04-2949355303-08.mp4",
-   "score": 2.18,
-   "start": 4937.9,
-   "end": 4985.2,
-   "game": "Fortnite",
-   "title": "Jugada de manual 🎯 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Así que yo no sé ni qué decirte. Está aquí gente, Juanjo. ¿Y yo? ¿Yo estoy lejos? Ah, bueno, lejos, no estoy tan lejos. Voy para allá. Es que eso nunca hablé.",
-   "created_at": "2026-12-08T16:35:56.526799+00:00",
-   "queued_on": [
-    "tiktok"
-   ],
-   "queued_at": "2026-12-08T16:37:02.126575+00:00"
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-04-2949355303-01.mp4",
@@ -200,6 +99,114 @@
     "youtube"
    ],
    "queued_at": "2026-12-08T16:37:02.126565+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-05.mp4",
+   "score": 2.26,
+   "start": 5269.1,
+   "end": 5312.5,
+   "game": "Fortnite",
+   "title": "Esto no estaba en el plan | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Al parecer sí, al parecer no, a mí col Pablo. Hay un copretito ahí abajo que no se ha abierto por lo que sea. Madre, Pablo, estamos a morir. ¿Tú por qué vas a entrar conmigo? Yo creo que a veces sí, yo a veces no estoy en que son. Bueno, no pasa nada, la tenés.",
+   "created_at": "2026-12-08T16:16:36.877711+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "queued_at": "2026-12-08T16:51:27.306730+00:00",
+   "due": {
+    "youtube": "2026-12-10T19:27:00.000Z"
+   }
+  },
+  {
+   "file": "2026-12-04-2949355303-06.mp4",
+   "score": 2.21,
+   "start": 9915.6,
+   "end": 9960.5,
+   "game": "Fortnite",
+   "title": "El chat no se lo creía | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "El toque. Mira el barquito. Voy a ir al cofreo. ¿El cofreo? No. Vamos cerca. Ay, voy a decir rascos. Están pegando, tío. De arriba. Va por ti, va por ti. Ah, sí, sí, va a matar.",
+   "created_at": "2026-12-08T16:23:09.946887+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "queued_at": "2026-12-08T16:51:27.306764+00:00",
+   "due": {
+    "youtube": "2026-12-11T14:46:00.000Z"
+   }
+  },
+  {
+   "file": "2026-12-04-2949355303-07.mp4",
+   "score": 2.2,
+   "start": 939.2,
+   "end": 986.5,
+   "game": "Fortnite",
+   "title": "Cuando todo sale mal 😂 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Pablo, me acabas de poner en frente de un pedazo de... Mira, mira, obras del tesoro adicionales, a tomar por culo. Jopo, tres accesos, tres accesos a la tienda pirata. ¿Que hay tres accesos en esta partida? Bueno, bueno, vamos a jugarlo. Vamos a ir. Madre Pablo, ¿eh? Hay un por 30 a jugarlo, ¿eh? hay un como que impotrenta jajaja jajajaja me toca el poket y me vuelvo a jugar en mi puta vida me das como puto con el soco pero de mierda en el puto chest",
+   "created_at": "2026-12-08T16:29:17.498624+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "queued_at": "2026-12-08T16:51:27.306768+00:00",
+   "due": {
+    "youtube": "2026-12-11T17:59:00.000Z"
+   }
+  },
+  {
+   "file": "2026-12-04-2949355303-08.mp4",
+   "score": 2.18,
+   "start": 4937.9,
+   "end": 4985.2,
+   "game": "Fortnite",
+   "title": "Jugada de manual 🎯 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Así que yo no sé ni qué decirte. Está aquí gente, Juanjo. ¿Y yo? ¿Yo estoy lejos? Ah, bueno, lejos, no estoy tan lejos. Voy para allá. Es que eso nunca hablé.",
+   "created_at": "2026-12-08T16:35:56.526799+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "queued_at": "2026-12-08T16:51:27.306771+00:00",
+   "due": {
+    "youtube": "2026-12-12T11:10:00.000Z"
+   }
   }
  ]
 }
