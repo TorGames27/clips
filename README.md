@@ -2,7 +2,7 @@
 
 Saca solos los mejores momentos de los directos de Twitch de **TorGames27**, los pasa a vertical con subtítulos y los deja en la cola de Buffer para **TikTok** y **YouTube Shorts**.
 
-Cada 3 horas GitHub Actions:
+Cada 3 horas GitHub Actions (cada directo pendiente se procesa en su propia máquina, **todos a la vez**, y cada clip entra en Buffer en cuanto está listo):
 
 1. Comprueba si hay un directo nuevo **terminado** (si estás en directo, espera).
 2. **Lee la pantalla del juego** cada 2 s (OCR): detecta tus kills y derribos, las del equipo en el kill feed, tus muertes ("Has quedado en el puesto…", "Te ha eliminado…") y las victorias, y descarta lobby, tienda y menús. Además descarga el audio del VOD y el chat, transcribe rápido todo lo que dices y puntúa cada segundo: lo que dices (kills, muertes, victorias, risas, sustos: "le he matado", "me han matado", "jajaja", "madre mía"…), que haya conversación alrededor (para que el clip tenga sentido), picos de volumen, el chat y los clips de tus viewers. Con `ANTHROPIC_API_KEY`, Claude lee la transcripción de los mejores candidatos y elige los que se entienden solos.

@@ -10,17 +10,59 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cover, events, highlights, meta, moments, render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ONLY_VOD = None  # when set, queue() only touches this stream's clips (parallel jobs)
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 STATE_PATH = os.path.join(ROOT, "state", "state.json")
 CLIPS_DIR = os.path.join(ROOT, "clips")
 
 
+VODS_DIR = os.path.join(ROOT, "state", "vods")
+
+
+def vod_of(file):
+    parts = file.split("#")[0].split("-")
+    return parts[3] if len(parts) >= 5 else "otros"
+
+
 def load_state():
-    return json.load(open(STATE_PATH, encoding="utf-8"))
+    """One file per stream (state/vods/<id>.json), so several streams can be processed at the same time."""
+    s = {"processed_vods": [], "pending": [], "queued": []}
+    if os.path.exists(STATE_PATH):
+        old = json.load(open(STATE_PATH, encoding="utf-8"))
+        for k in s:
+            s[k] += old.get(k, [])
+    if os.path.isdir(VODS_DIR):
+        for f in sorted(os.listdir(VODS_DIR)):
+            if f.endswith(".json"):
+                d = json.load(open(os.path.join(VODS_DIR, f), encoding="utf-8"))
+                s["pending"] += d.get("pending", [])
+                s["queued"] += d.get("queued", [])
+                if d.get("processed"):
+                    s["processed_vods"].append(f[:-5])
+    s["processed_vods"] = list(dict.fromkeys(s["processed_vods"]))
+    return s
 
 
 def save_state(s):
-    json.dump(s, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.makedirs(VODS_DIR, exist_ok=True)
+    per = {}
+    for k in ("pending", "queued"):
+        for c in s[k]:
+            per.setdefault(vod_of(c["file"]), {"processed": False, "pending": [], "queued": []})[k].append(c)
+    for v in s["processed_vods"]:
+        per.setdefault(v, {"processed": False, "pending": [], "queued": []})["processed"] = True
+    for f in os.listdir(VODS_DIR):  # streams that were reset
+        if f.endswith(".json") and f[:-5] not in per:
+            os.remove(os.path.join(VODS_DIR, f))
+    for v, d in per.items():
+        path = os.path.join(VODS_DIR, f"{v}.json")
+        txt = json.dumps(d, ensure_ascii=False, indent=1)
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != txt:  # untouched files stay as they are
+            open(path, "w", encoding="utf-8").write(txt)
+    empty = json.dumps({"processed_vods": [], "pending": [], "queued": [],
+                        "nota": "El estado está en state/vods/<id del directo>.json"}, ensure_ascii=False, indent=1)
+    if not os.path.exists(STATE_PATH) or open(STATE_PATH, encoding="utf-8").read() != empty:
+        open(STATE_PATH, "w", encoding="utf-8").write(empty)
 
 
 def now():
@@ -82,7 +124,7 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
     return made
 
 
-def process():
+def pending_vods():
     import twitch
     state = load_state()
     hx = twitch.Helix()
@@ -93,13 +135,30 @@ def process():
         archives = archives[1:]
     todo = [v for v in archives if v["id"] not in state["processed_vods"]]
     print(f"Directos guardados en Twitch: {len(archives)} · pendientes de sacar clips: {len(todo)}")
+    return hx, user, todo
+
+
+def plan():
+    """Which streams to process now; each one becomes a parallel job."""
+    _, _, todo = pending_vods()
+    ids = [v["id"] for v in todo][: CFG.get("parallel_streams", 8)]
+    print("A procesar en paralelo:", ids)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"vods={json.dumps(ids)}\n")
+
+
+def process(vod_id=None):
+    import twitch
+    hx, user, todo = pending_vods()
+    if vod_id:
+        todo = [v for v in todo if v["id"] == str(vod_id)]
     if not todo:
         print("No hay VODs nuevos.")
         return
-    if len(todo) > 1 and os.environ.get("GITHUB_OUTPUT"):  # chain another run for the next stream
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write("more=1\n")
-    vod = todo[-1]  # the oldest pending one; the next run takes the following one
+    vod = todo[-1]
+    global ONLY_VOD
+    ONLY_VOD = vod["id"]
     secs = twitch.duration_s(vod["duration"])
     print(f"VOD {vod['id']} «{vod['title']}» ({secs // 60} min)")
     games = twitch.vod_games(vod["id"])
@@ -153,6 +212,7 @@ def process():
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
                           f"{start:%Y-%m-%d}-{vod['id']}", tmp, publish_now)
+    import twitch  # noqa: F401
     state = load_state()  # publish_now has been adding the clips one by one
     known = {c["file"] for c in state["pending"] + state["queued"]}
     state["pending"].extend(c for c in made if c["file"] not in known)
@@ -222,6 +282,8 @@ def queue():
         for clip in state["pending"]:
             if room <= 0:
                 break
+            if ONLY_VOD and vod_of(clip["file"]) != ONLY_VOD:
+                continue
             targets = clip.setdefault("targets", ["tiktok", "youtube"])
             if c["service"] not in targets:
                 continue
@@ -247,7 +309,8 @@ def queue():
         c["queued_at"] = now().isoformat()
     state["queued"].extend(done)
     state["pending"] = [c for c in state["pending"] if c.get("targets")]
-    cleanup(state)
+    if not ONLY_VOD:
+        cleanup(state)
     save_state(state)
 
 
@@ -396,7 +459,9 @@ def local(video):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "process":
-        process()
+        process(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "plan":
+        plan()
     elif cmd == "queue":
         queue()
     elif cmd == "redo_all":

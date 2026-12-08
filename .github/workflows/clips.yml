@@ -1,6 +1,7 @@
 name: Clips de Twitch -> TikTok y YouTube
 
-# Cada 3 horas mira si hay un directo nuevo terminado, saca los clips y rellena la cola de Buffer.
+# Cada 3 horas mira si hay directos nuevos terminados. Cada directo se procesa en su propia máquina,
+# todos a la vez, y cada clip entra en la cola de Buffer en cuanto está listo.
 on:
   schedule:
     - cron: "17 */3 * * *"
@@ -14,14 +15,6 @@ on:
         description: "Volver a sacar los clips de TODOS los directos (borra los programados que aún no han salido)"
         type: boolean
         default: false
-      portadas:
-        description: "Poner portada a los clips ya programados"
-        type: boolean
-        default: false
-      descripciones:
-        description: "Poner la descripción completa a las publicaciones ya programadas"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -32,9 +25,72 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  clips:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 30
+    outputs:
+      vods: ${{ steps.plan.outputs.vods }}
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+      TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q "numpy<2" pillow yt-dlp
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+
+      - name: Rehacer todos los directos (opcional)
+        if: inputs.rehacer_todo
+        run: python tools/pipeline.py redo_all
+
+      - name: Rehacer un VOD (opcional)
+        if: inputs.rehacer != ''
+        run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
+
+      - name: Mantenimiento (portadas, descripciones, cola)
+        run: |
+          python tools/pipeline.py covers
+          git add -A clips state
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Portadas"
+            for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            sleep 60
+          fi
+          python tools/pipeline.py reassets
+          python tools/pipeline.py retext
+          python tools/pipeline.py queue
+          git add -A clips state
+          git diff --cached --quiet || git commit -q -m "Cola Buffer: $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Directos pendientes
+        id: plan
+        run: python tools/pipeline.py plan
+
+  clips:
+    needs: plan
+    if: needs.plan.outputs.vods != '' && needs.plan.outputs.vods != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        vod: ${{ fromJson(needs.plan.outputs.vods) }}
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+      TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +100,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Caché del modelo de subtítulos
+      - name: Caché de modelos
         uses: actions/cache@v4
         with:
           path: |
@@ -66,75 +122,39 @@ jobs:
             && unzip -q -o /tmp/tdl/*.zip -d /tmp/tdl \
             && sudo install -m 755 /tmp/tdl/TwitchDownloaderCLI /usr/local/bin/ \
             || echo "TwitchDownloaderCLI no disponible"
-
-      - name: Rehacer todos los directos (opcional)
-        if: inputs.rehacer_todo
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python tools/pipeline.py redo_all
-
-      - name: Rehacer un VOD (opcional)
-        if: inputs.rehacer != ''
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python tools/pipeline.py redo "${{ inputs.rehacer }}"
-
-      - name: Portadas para los clips que aún no la tienen
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: |
-          python tools/pipeline.py covers
           git config user.name "clips-bot"
           git config user.email "clips-bot@users.noreply.github.com"
-          git add -A clips state
-          if ! git diff --cached --quiet; then
-            git commit -q -m "Portadas"
-            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
-            sleep 60
-          fi
-          python tools/pipeline.py reassets
-          git add -A state; git diff --cached --quiet || git commit -q -m "Portadas en Buffer"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
 
-      - name: Actualizar descripciones antiguas
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python tools/pipeline.py retext
+      - name: Sacar clips del directo ${{ matrix.vod }}
+        run: python tools/pipeline.py process "${{ matrix.vod }}"
 
-      - name: Sacar clips del último directo
-        id: process
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
-          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          git config user.name "clips-bot"
-          git config user.email "clips-bot@users.noreply.github.com"
-          python tools/pipeline.py process
-
-      - name: Guardar clips
+      - name: Guardar
         if: always()
         run: |
-          git config user.name "clips-bot"
-          git config user.email "clips-bot@users.noreply.github.com"
           git add -A clips state
-          git diff --cached --quiet || git commit -q -m "Clips: $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git diff --cached --quiet || git commit -q -m "Clips del directo ${{ matrix.vod }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((RANDOM % 10 + 5)); done
 
+  cola:
+    needs: [plan, clips]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Rellenar la cola de Buffer
-        if: always()
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
-          sleep 20   # que GitHub sirva ya los vídeos recién subidos
+          pip install -q "numpy<2" pillow
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
           python tools/pipeline.py queue
           git add -A clips state
           git diff --cached --quiet || git commit -q -m "Cola Buffer: $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
-
-      - name: Seguir con el siguiente directo pendiente
-        if: steps.process.outputs.more == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run clips.yml -R "$GITHUB_REPOSITORY" --ref main
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
