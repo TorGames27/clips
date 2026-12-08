@@ -73,10 +73,11 @@ def process():
     state = load_state()
     hx = twitch.Helix()
     user = hx.user(CFG["twitch_login"])
-    if hx.is_live(user["id"]):
-        print("En directo ahora mismo: espero a que acabe.")
-        return
-    todo = [v for v in hx.archives(user["id"]) if v["id"] not in state["processed_vods"]]
+    archives = hx.archives(user["id"])
+    if hx.is_live(user["id"]) and archives:
+        print(f"En directo ahora mismo: el directo actual ({archives[0]['id']}) se hará cuando acabe.")
+        archives = archives[1:]
+    todo = [v for v in archives if v["id"] not in state["processed_vods"]]
     if not todo:
         print("No hay VODs nuevos.")
         return
