@@ -200,6 +200,7 @@ def queue():
                 print(f"  → {c['service']}: {clip['file']} ({p.get('dueAt')})")
                 clip.setdefault("queued_on", []).append(c["service"])
                 clip.setdefault("due", {})[c["service"]] = p.get("dueAt")
+                clip["desc_v"] = meta.DESC_V
                 room -= 1
             except Exception as e:
                 print(f"  ✘ {c['service']}: {e}")
@@ -250,7 +251,10 @@ def retext():
     state = load_state()
     org = buffer.organization_id()
     chans = {c["id"]: c for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")}
-    by_file = {c["file"]: c for c in state["queued"] + state["pending"]}
+    by_file = {c["file"]: c for c in state["queued"] + state["pending"] if c.get("desc_v") != meta.DESC_V}
+    if not by_file:
+        print("Las descripciones ya están al día.")
+        return
     n = 0
     for p in buffer.scheduled_posts(org, list(chans)):
         srcs = [a.get("source") or "" for a in p.get("assets") or []]
@@ -261,6 +265,10 @@ def retext():
         buffer.edit_post_text(p["id"], meta.description(clip))
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']} {p.get('dueAt')}: {clip['file']} · {clip['title']}")
+    for c in by_file.values():
+        if c.get("queued_on"):
+            c["desc_v"] = meta.DESC_V
+    save_state(state)
     print(f"{n} publicaciones programadas con su descripción.")
 
 

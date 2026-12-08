@@ -79,11 +79,64 @@ def _quote(transcript):
     return best
 
 
+DESC_V = 2  # bump when the description format changes: scheduled posts get rewritten
+
+LINES = {
+    "kill": ["Otra más para la saca 🎯", "Cuando entra todo a la primera 🔥", "No tuvo nada que hacer 😎",
+             "Así se cierra una pelea 💥", "Limpio y sin despeinarme", "Esta kill me la guardo 🫡"],
+    "feed": ["El equipo no perdona 🔥", "Jugando en equipo así da gusto 🤝", "Cayendo uno detrás de otro 💥"],
+    "derribo": ["Abajo en un segundo 🔫", "Ni lo vio venir 👀", "Derribo de los buenos 💥"],
+    "muerte": ["Esto no estaba en el guion 💀", "Me la liaron bien 😭", "Cuando todo sale mal 🙃",
+               "Ni yo me lo creo 😂", "Lección aprendida (o no) 💀", "Así no se juega, niños 😅"],
+    "victoria": ["¡Partida ganada! 👑", "Top 1 y a dormir 🏆", "Ganar en directo sabe mejor 👑"],
+    "risa": ["No podía parar de reírme 😂", "El chat y yo llorando de risa 🤣", "Esto solo pasa en mis directos 😂",
+             "Momento absurdo del día 🤡"],
+    "": ["Momentazo del directo 🎮", "Esto pasó en directo 👀", "Así son mis directos 😅", "Un clip que tenía que salir 🔥",
+         "Lo que pasa en directo se queda en TikTok 🎮", "Directo de los buenos 🔥"],
+}
+QUESTIONS = ["¿Tú qué habrías hecho? 👇", "¿La habrías ganado tú? 👇", "Puntúalo del 1 al 10 👇", "¿Os ha pasado alguna vez? 👇",
+             "¿Lo repetimos en el próximo directo? 👇", "Etiqueta a tu compi de partidas 👇", ""]
+CTAS = ["🔴 Directos en twitch.tv/TorGames27", "📺 En directo en Twitch: TorGames27",
+        "🎮 Más así en mis directos → twitch.tv/TorGames27", "Sígueme para más clips 👊 Twitch: TorGames27",
+        "Te espero en el próximo directo 🔴 twitch.tv/TorGames27"]
+GAME_TAGS = {
+    "fortnite": ["#fortniteclips", "#fortnitebattleroyale", "#fortnitees", "#fortnitememes", "#fortnitefunny"],
+    "minecraft": ["#minecraftclips", "#minecraftmemes", "#minecraftespañol", "#minecraftbuilds"],
+    "rocket league": ["#rocketleagueclips", "#rocketleaguegoals", "#rl"],
+    "pokemon": ["#pokemonclips", "#pokemonesp", "#pokemongo"],
+    "resident evil": ["#residentevil", "#survivalhorror", "#residentevilclips"],
+}
+EXTRA_TAGS = ["#fyp", "#parati", "#viral", "#gamer", "#gamingclips", "#streamer", "#twitchclips", "#gamingespañol",
+              "#momentosgraciosos", "#clipsgaming", "#foryou", "#humor"]
+
+
+def _h(x):
+    import hashlib
+    return int(hashlib.md5(x.encode()).hexdigest(), 16)
+
+
+def _pick(pool, seed, salt):
+    return pool[_h(f"{seed}{salt}") % len(pool)] if pool else ""
+
+
 def description(clip):
-    """Full description for TikTok and YouTube: title, what it is, where to watch live, hashtags."""
-    game = clip.get("game") or "directo"
-    tags = list(dict.fromkeys(clip.get("hashtags", []) + ["#fyp", "#parati"]))
-    lines = [clip["title"], ""]
-    lines.append(f"Momentazo de mi directo de {game} 🎮" if game != "directo" else "Momentazo de mi directo 🎮")
-    lines += ["", "🔴 Directos en twitch.tv/TorGames27", "", " ".join(tags)]
+    """Varied description: title, a line about what happens, sometimes a question, where to watch live, hashtags."""
+    seed = clip.get("file", "")
+    game = clip.get("game") or ""
+    ev = clip.get("event", "")
+    if not ev and re.search(r"ja(ja)+|je(je)+|xd", clip.get("transcript", ""), re.I):
+        ev = "risa"
+    line = _pick(LINES.get(ev) or LINES[""], seed, "l")
+    if game and _h(seed) % 2:
+        line += f" · {game}"
+    q = _pick(QUESTIONS, seed, "q")
+    cta = _pick(CTAS, seed, "c")
+    gt = next((v for k, v in GAME_TAGS.items() if k in game.lower()), [])
+    base = [t for t in clip.get("hashtags", []) if t.lower() not in ("#clips",)]
+    extra = sorted(EXTRA_TAGS + gt, key=lambda t: _h(seed + t))[:4]
+    tags = list(dict.fromkeys(base[:3] + extra + ["#TorGames27"]))
+    lines = [clip["title"], "", line]
+    if q:
+        lines.append(q)
+    lines += ["", cta, "", " ".join(tags)]
     return "\n".join(lines)
