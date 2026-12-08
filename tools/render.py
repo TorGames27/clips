@@ -42,7 +42,7 @@ def transcribe(media, language="es", model_name="medium"):
         for s in segs:
             for w in (s.words or []):
                 t = w.word.strip()
-                if t and (w.probability is None or w.probability >= 0.35):
+                if t:
                     words.append((float(w.start), float(w.end), t))
         return words
     except Exception as e:
@@ -59,6 +59,32 @@ def _esc(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
+def _clean_timings(words):
+    """Whisper sometimes stretches a word over a pause (a word "lasting" 5 s). Shorten those so the
+    subtitle appears when the word is actually said, and keep words in order without overlaps."""
+    out = []
+    for s, e, w in words:
+        if e - s > 1.2:
+            s = e - 0.7
+        if out and s < out[-1][1]:
+            s = out[-1][1]
+        out.append((s, max(e, s + 0.12), w))
+    return out
+
+
+def _phrases(words, max_words=3, max_gap=0.6):
+    """Group words into short lines, breaking at pauses and at the end of sentences."""
+    groups, cur = [], []
+    for i, (s, e, w) in enumerate(words):
+        if cur and (len(cur) >= max_words or s - cur[-1][1] > max_gap or cur[-1][2][-1:] in ".?!…"):
+            groups.append(cur)
+            cur = []
+        cur.append((s, e, w))
+    if cur:
+        groups.append(cur)
+    return groups
+
+
 def write_ass(words, path, chunk=3):
     head = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n"
@@ -69,16 +95,15 @@ def write_ass(words, path, chunk=3):
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     lines = []
-    for g in range(0, len(words), chunk):
-        group = words[g:g + chunk]
-        g_end = group[-1][1]
-        if g + chunk < len(words):
-            g_end = min(max(g_end, words[g + chunk][0]), g_end + 0.6)
+    groups = _phrases(_clean_timings(words), chunk)
+    for gi, group in enumerate(groups):
+        next_start = groups[gi + 1][0][0] if gi + 1 < len(groups) else 1e9
         for j, (s, e, _) in enumerate(group):
-            end = group[j + 1][0] if j + 1 < len(group) else g_end
-            text = " ".join(("{\\c" + YELLOW_ASS + "}" + _esc(w.upper()) + "{\\c&HFFFFFF&}") if k == j else _esc(w.upper())
-                            for k, (_, _, w) in enumerate(group))
-            lines.append(f"Dialogue: 0,{_ts(s)},{_ts(max(end, s + 0.05))},Sub,,0,0,0,,{{\\pos(540,1420)}}{text}")
+            # highlight this word until the next one starts, but never past a pause or into the next line
+            end = min(group[j + 1][0], e + 0.25) if j + 1 < len(group) else min(e + 0.3, next_start)
+            text = " ".join(("{\\c" + YELLOW_ASS + "}" + _esc(w.upper()) + "{\\c&HFFFFFF&}") if k == j
+                            else _esc(w.upper()) for k, (_, _, w) in enumerate(group))
+            lines.append(f"Dialogue: 0,{_ts(s)},{_ts(max(end, s + 0.1))},Sub,,0,0,0,,{{\\pos(540,1420)}}{text}")
     open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
 
