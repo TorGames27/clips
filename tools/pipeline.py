@@ -27,7 +27,7 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
-def make_clips(windows, get_segment, game, prefix, tmp):
+def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
     """Render each window; returns the list of pending entries. game: a name or a function peak -> name."""
     import audio, cuts
     made = []
@@ -74,6 +74,8 @@ def make_clips(windows, get_segment, game, prefix, tmp):
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
                          "cover": True, "cover_posts": True, "event": w.get("event", ""), "created_at": now().isoformat()})
+            if on_clip:
+                on_clip(made[-1])
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
         except Exception as e:
             print(f"  ✘ clip {n}: {e}")
@@ -150,11 +152,45 @@ def process():
             print(f"  momento {w['peak']}s [{w['event'] or 'voz'}] (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
-                          f"{start:%Y-%m-%d}-{vod['id']}", tmp)
-    state["pending"].extend(made)
+                          f"{start:%Y-%m-%d}-{vod['id']}", tmp, publish_now)
+    state = load_state()  # publish_now has been adding the clips one by one
+    known = {c["file"] for c in state["pending"] + state["queued"]}
+    state["pending"].extend(c for c in made if c["file"] not in known)
     state["processed_vods"].append(vod["id"])
     save_state(state)
     print(f"{len(made)} clips nuevos en cola de publicación.")
+
+
+def _git_push(msg):
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return False
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    run("add", "-A", "clips", "state")
+    if run("diff", "--cached", "--quiet").returncode == 0:
+        return True
+    run("commit", "-q", "-m", msg)
+    for _ in range(3):
+        if run("pull", "--rebase", "-q", "origin", "main").returncode == 0 and \
+                run("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return True
+    return False
+
+
+def publish_now(clip):
+    """As soon as a clip is ready: save it, upload it and put it in the Buffer queues."""
+    state = load_state()
+    if all(c["file"] != clip["file"] for c in state["pending"] + state["queued"]):
+        state["pending"].append(clip)
+        save_state(state)
+    if os.environ.get("BUFFER_API_KEY") and _git_push(f"Clip: {clip['file']}"):
+        import time
+        time.sleep(20)
+        try:
+            queue()
+            _git_push("Cola Buffer")
+        except Exception as e:
+            print("  (se pondrá en cola al final):", e)
 
 
 def queue():

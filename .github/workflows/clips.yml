@@ -104,10 +104,14 @@ jobs:
       - name: Sacar clips del último directo
         id: process
         env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python tools/pipeline.py process
+        run: |
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+          python tools/pipeline.py process
 
       - name: Guardar clips
         if: always()
