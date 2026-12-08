@@ -213,24 +213,23 @@ def redo(vod_id):
 
 
 def retext():
-    """Give the already scheduled posts the full description (TikTok and YouTube)."""
+    """Give every scheduled post the description of ITS clip (matched by the video file it carries)."""
     import buffer
     state = load_state()
     org = buffer.organization_id()
     chans = {c["id"]: c for c in buffer.channels(org) if c["service"] in ("tiktok", "youtube")}
-    by_text = {}
-    for c in state["queued"] + state["pending"]:
-        if c.get("caption"):
-            by_text[c["caption"].strip()] = c
-            by_text[f"{c['title']}\n\n{c['caption']}".strip()] = c
+    by_file = {c["file"]: c for c in state["queued"] + state["pending"]}
     n = 0
     for p in buffer.scheduled_posts(org, list(chans)):
-        clip = by_text.get(p["text"].strip())
-        if clip:
-            buffer.edit_post_text(p["id"], meta.description(clip))
-            n += 1
-            print(f"  ✎ {chans[p['channelId']]['service']}: {clip['file']}")
-    print(f"{n} publicaciones programadas con descripción nueva.")
+        srcs = [a.get("source") or "" for a in p.get("assets") or []]
+        clip = next((by_file[f] for f in by_file for s in srcs if s.endswith("/" + f)), None)
+        if not clip:
+            print(f"  ? sin clip reconocible: {p['id']} {srcs[:1]}")
+            continue
+        buffer.edit_post_text(p["id"], meta.description(clip))
+        n += 1
+        print(f"  ✎ {chans[p['channelId']]['service']} {p.get('dueAt')}: {clip['file']} · {clip['title']}")
+    print(f"{n} publicaciones programadas con su descripción.")
 
 
 def cleanup(state):

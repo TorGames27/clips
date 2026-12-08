@@ -57,7 +57,7 @@ def create_video_post(channel, text, video_url, title, category_id):
 
 def scheduled_posts(org_id, channel_ids):
     q = ("query($o: OrganizationId!, $c: [ChannelId!]) { posts(first: 100, input: {organizationId: $o, "
-         "filter: {channelIds: $c, status: [scheduled]}}) { edges { node { id text channelId } } } }")
+         "filter: {channelIds: $c, status: [scheduled]}}) { edges { node { id text channelId dueAt assets { source } } } } }")
     return [e["node"] for e in gql(q, {"o": org_id, "c": channel_ids})["posts"]["edges"]]
 
 
