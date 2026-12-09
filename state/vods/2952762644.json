@@ -1,33 +1,6 @@
 {
  "processed": false,
- "pending": [
-  {
-   "file": "2026-12-08-2952762644-03.mp4",
-   "score": 2.7,
-   "start": 1026.6,
-   "end": 1067.1,
-   "game": "Fortnite",
-   "title": "La jugada del día | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "A las 12 se publica el Twitch nuevo. Y a las 2 un TikTok. Es que en TikTok no me ha seguido, ¿no? Mira, ya pasó el TikTok. Pásame, si pasas los enlaces para que te sigas te sigo. Para que lo veas. A ver, a ver. Y que manco, estamos en una empresa británica, tío, por la puta cara. ¿Y qué tal la entrevista? Les he dicho que hasta enero no puedo trabajar con ellos pero me ha dicho que cuenta conmigo así que. Vas a trabajar. Seguramente.",
-   "peak_rel": 23.4,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:07:47.122488+00:00"
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-08-2952762644-01.mp4",
@@ -94,6 +67,39 @@
    },
    "desc_v": 2,
    "queued_at": "2026-12-09T10:04:20.551221+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-03.mp4",
+   "score": 2.7,
+   "start": 1026.6,
+   "end": 1067.1,
+   "game": "Fortnite",
+   "title": "La jugada del día | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "A las 12 se publica el Twitch nuevo. Y a las 2 un TikTok. Es que en TikTok no me ha seguido, ¿no? Mira, ya pasó el TikTok. Pásame, si pasas los enlaces para que te sigas te sigo. Para que lo veas. A ver, a ver. Y que manco, estamos en una empresa británica, tío, por la puta cara. ¿Y qué tal la entrevista? Les he dicho que hasta enero no puedo trabajar con ellos pero me ha dicho que cuenta conmigo así que. Vas a trabajar. Seguramente.",
+   "peak_rel": 23.4,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:07:47.122488+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-10T21:32:00.000Z",
+    "youtube": "2026-12-12T18:19:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:08:16.229882+00:00"
   }
  ]
 }
