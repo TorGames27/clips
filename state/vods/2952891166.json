@@ -7,7 +7,7 @@
    "start": 1449.6,
    "end": 1492.5,
    "game": "Fortnite",
-   "title": "Partida en directo | Fortnite",
+   "title": "me disparan dos",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -31,8 +31,11 @@
    "due": {
     "tiktok": "2026-12-09T20:03:00.000Z"
    },
-   "desc_v": 4,
-   "cover_v": 3
+   "desc_v": 0,
+   "cover_v": 3,
+   "line": "Me disparan dos enemigos y no sé si queda alguien al que rematar.",
+   "ai": true,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-04.mp4",
@@ -40,7 +43,7 @@
    "start": 2062.3,
    "end": 2104.5,
    "game": "Fortnite",
-   "title": "Escopetazo en el aire y escuadrón de infinitos eliminado | Fortnite",
+   "title": "escopeta en el aire",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -61,9 +64,10 @@
    "created_at": "2026-12-09T10:19:45.977505+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Le meto un escopetazo en el aire y se cae el escuadrón entero de infinitos.",
+   "line": "Le mete un escopetazo en el aire a un enemigo, que queda muy tocado, y elimina a todo el escuadrón de infinitos.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-05.mp4",
@@ -71,7 +75,7 @@
    "start": 2898.6,
    "end": 2933.5,
    "game": "Fortnite",
-   "title": "Juanlu me interrumpe en pleno combate y me cabreo | Fortnite",
+   "title": "no me hables en combate",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -92,9 +96,10 @@
    "created_at": "2026-12-09T10:23:47.729051+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Me cago en la puta, Juanlu, no me hables cuando estoy en combate, y encima lo peor es que te estaba ayudando.",
+   "line": "En plena pelea, Juanlu le habla y el streamer le pide que no lo haga mientras intenta ayudar a Pablo.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-07.mp4",
@@ -102,7 +107,7 @@
    "start": 4361.2,
    "end": 4406.8,
    "game": "Fortnite",
-   "title": "Se queda sin balas en pleno duelo y pilla rabieta | Fortnite",
+   "title": "sin balas y harto",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -123,9 +128,10 @@
    "created_at": "2026-12-09T10:32:42.805964+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Se queda sin munición en mitad de un duelo, le meten en la hostia y acaba soltando que odia Fortnite.",
+   "line": "Se queda sin balas mientras remataba a un rival y se queja de que disparar no les quita nada, pero a él sí le hacen daño.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-09.mp4",
@@ -133,7 +139,7 @@
    "start": 6122.2,
    "end": 6172.9,
    "game": "Fortnite",
-   "title": "Nos pillan de camino y Juanlu tiene que cubrirme | Fortnite",
+   "title": "tocados, cúbreme",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -154,9 +160,10 @@
    "created_at": "2026-12-09T10:39:28.219662+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Está aquí, viene uno, cúbreme, que estamos tocados.",
+   "line": "Aparece Carlos y se retiran con poca vida, pidiendo cobertura a Juanlu, que no puede dársela.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-11.mp4",
@@ -164,7 +171,7 @@
    "start": 6925.1,
    "end": 6967.5,
    "game": "Fortnite",
-   "title": "Gracias a mi cholla, pero estamos jodidos en Fortnite | Fortnite",
+   "title": "por lo que sea",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -185,9 +192,10 @@
    "created_at": "2026-12-09T10:48:03.020469+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Se apunta el mérito con un 'gracias a mi cholla' y enseguida se da cuenta de que están jodidos.",
+   "line": "Dice que han conseguido algo gracias a su cabeza, pero que están jodidos, y dice que se vayan.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2952891166-14.mp4",
@@ -195,7 +203,7 @@
    "start": 7668.3,
    "end": 7715.5,
    "game": "Fortnite",
-   "title": "Me pillan por detrás y casi la liamos | Fortnite",
+   "title": "momento raro de partida",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -216,9 +224,10 @@
    "created_at": "2026-12-09T10:56:35.744574+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Susto por detrás en plena partida, con su reacción y una frase con gracia al final.",
+   "line": "Habla con otro jugador entre frases sueltas y se despide del directo.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   }
  ],
  "queued": [
@@ -228,7 +237,7 @@
    "start": 1025.6,
    "end": 1074.3,
    "game": "Fortnite",
-   "title": "Partida en directo | Fortnite",
+   "title": "a mí no dispares",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -241,7 +250,7 @@
    "transcript": "espérate. Creo que ya sabrán ir de otra forma. ¿Voy entonces? Dale, dale. Ah, no, están ahí. No, ya voy. A mí no dispares, cabrón, que no es que no puedes. Un puto prozono, tú. Un puto prozono, nooo. O sea, ya quiero que no me despinde. No, ¿por qué no me dejas? Madre mía, ¿qué ha pasado? El espíritu de agua está todo en el agua, lo tengo al nivel no.",
    "peak_rel": 29.4,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:08:06.242671+00:00",
    "queued_on": [
@@ -252,9 +261,12 @@
     "tiktok": "2026-12-11T10:08:00.000Z",
     "youtube": "2026-12-13T08:39:00.000Z"
    },
-   "desc_v": 4,
+   "desc_v": 0,
    "queued_at": "2026-12-09T10:08:48.174212+00:00",
-   "cover_v": 3
+   "cover_v": 4,
+   "line": "Le disparan en plena pelea, se queda sin saber qué ha pasado y el espíritu de agua acaba en el agua.",
+   "ai": true,
+   "title_v": 2
   }
  ]
 }

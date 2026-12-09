@@ -8,7 +8,7 @@
    "start": 875.4,
    "end": 920.8,
    "game": "Rocket League",
-   "title": "Partida en directo | Rocket League",
+   "title": "aprender con mando",
    "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#RocketLeague",
@@ -21,7 +21,7 @@
    "transcript": "Pues, tío, qué habilidad de golpe, joder. Me ha dejado pati difuso. En verdad llevo sin jugar como lo mismo que tú, ¿no? Me acuerdo contigo. ¿Estás solo? Bueno, quería pedirle esto. Tendremos que aprender a jugar con mando, ¿vale? Y si claro, tengo unas ganas... Yo estoy bien con teclado. Yo también. Podemos aprender, y esta fumada que te has pegado que eres tío. Pero si vamos a ser igual de malos. ¡Aprender!",
    "peak_rel": 26.6,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T09:57:48.443882+00:00",
    "queued_on": [
@@ -32,9 +32,12 @@
     "tiktok": "2026-12-09T10:08:00.000Z",
     "youtube": "2026-12-09T20:37:00.000Z"
    },
-   "desc_v": 4,
+   "desc_v": 0,
    "queued_at": "2026-12-09T09:58:15.659344+00:00",
-   "cover_v": 3
+   "cover_v": 4,
+   "line": "Se queda impresionado con una jugada de habilidad y dice que tendrán que aprender a jugar con mando.",
+   "ai": true,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2953045805-02.mp4",
@@ -42,7 +45,7 @@
    "start": 1233.1,
    "end": 1287.3,
    "game": "Rocket League",
-   "title": "Partida en directo | Rocket League",
+   "title": "5 de 10 partidas",
    "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#RocketLeague",
@@ -66,9 +69,12 @@
     "tiktok": "2026-12-09T21:36:00.000Z",
     "youtube": "2026-12-10T19:27:00.000Z"
    },
-   "desc_v": 4,
+   "desc_v": 0,
    "queued_at": "2026-12-09T10:02:58.437697+00:00",
-   "cover_v": 3
+   "cover_v": 3,
+   "line": "Tor no recuerda cuándo jugó sus últimas partidas de Rocket League y se pregunta si alguien usó su cuenta.",
+   "ai": true,
+   "title_v": 2
   },
   {
    "file": "2026-12-08-2953045805-03.mp4",
@@ -76,7 +82,7 @@
    "start": 2333.4,
    "end": 2376.5,
    "game": "Rocket League",
-   "title": "Partida en directo | Rocket League",
+   "title": "ese toque de mierda",
    "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#RocketLeague",
@@ -100,9 +106,12 @@
     "tiktok": "2026-12-10T20:03:00.000Z",
     "youtube": "2026-12-12T11:10:00.000Z"
    },
-   "desc_v": 4,
+   "desc_v": 0,
    "queued_at": "2026-12-09T10:07:44.527959+00:00",
-   "cover_v": 3
+   "cover_v": 3,
+   "line": "Habla del trabajo y del dinero y luego se queja de un toque en la partida.",
+   "ai": true,
+   "title_v": 2
   }
  ]
 }

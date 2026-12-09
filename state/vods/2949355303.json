@@ -7,7 +7,7 @@
    "start": 3273.9,
    "end": 3325.5,
    "game": "Fortnite",
-   "title": "Muerte más tonta imposible 😂 | Fortnite",
+   "title": "momento raro en directo",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -32,7 +32,10 @@
    "due": {
     "tiktok": "2026-12-11T19:01:00.000Z"
    },
-   "desc_v": 4
+   "desc_v": 0,
+   "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
+   "ai": true,
+   "title_v": 2
   },
   {
    "file": "2026-12-04-2949355303-04.mp4",
@@ -40,7 +43,7 @@
    "start": 4152.6,
    "end": 4197.5,
    "game": "Fortnite",
-   "title": "Me retan a pelea en Fortnite y les suelto cuatro cosas | Fortnite",
+   "title": "la pelea con polu",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -61,9 +64,10 @@
    "created_at": "2026-12-09T10:21:01.606627+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Alguien me reta a una pelea en Fortnite y acabo soltándole un 'Polu eres un mierda, tío' que no me esperaba.",
+   "line": "Polu me reta a una pelea en plena partida, con gente y cofres cerca.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   },
   {
    "file": "2026-12-04-2949355303-07.mp4",
@@ -71,7 +75,7 @@
    "start": 7098.7,
    "end": 7148.1,
    "game": "Fortnite",
-   "title": "Susto en Fortnite y me lanzo a por la gente | Fortnite",
+   "title": "tienes gente",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -92,9 +96,10 @@
    "created_at": "2026-12-09T10:33:57.246536+00:00",
    "cover_v": 3,
    "reviewed": true,
-   "line": "Me da un susto de muerte, veo gente cerca y me voy directo a por ellos.",
+   "line": "Le avisan de que hay gente cerca y se mete de cabeza.",
    "ai": true,
-   "desc_v": 0
+   "desc_v": 0,
+   "title_v": 2
   }
  ],
  "queued": [
@@ -104,7 +109,7 @@
    "start": 1461.7,
    "end": 1514.5,
    "game": "Fortnite",
-   "title": "Derribo en directo | Fortnite",
+   "title": "me la han matado",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -117,7 +122,7 @@
    "transcript": "Iperókils. Opa, la tormentosa. Está la tormentous. Vente pa' acá. Vente pa' acá. Vente pa' acá. Vente, por favor. ¿Qué es eso? ¿El qué? Carlos en 6 ha caído. Ah, me han matado a Charlotte. ¿Cómo que te han matado a Charlotte? Sí, la que tenía contratado. Me la han asesinado. Ok, mal de Pablo aquí hay gente,",
    "peak_rel": 36.3,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "derribo",
    "created_at": "2026-12-09T10:06:52.857934+00:00",
    "queued_on": [
@@ -128,9 +133,12 @@
     "tiktok": "2026-12-10T13:20:00.000Z",
     "youtube": "2026-12-11T17:59:00.000Z"
    },
-   "desc_v": 4,
+   "desc_v": 0,
    "queued_at": "2026-12-09T10:07:26.405872+00:00",
-   "cover_v": 3
+   "cover_v": 4,
+   "line": "Le matan a Charlotte, la que tenía contratada, mientras pide a su equipo que vaya hacia él.",
+   "ai": true,
+   "title_v": 2
   },
   {
    "file": "2026-12-04-2949355303-02.mp4",
@@ -138,7 +146,7 @@
    "start": 2370.8,
    "end": 2416.5,
    "game": "Fortnite",
-   "title": "Partida en directo | Fortnite",
+   "title": "venga hombre, venga",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -151,7 +159,7 @@
    "transcript": "Y sin concia, qué asco. ¡Venga hombre, venga! El espíritu, tío.",
    "peak_rel": 29.2,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:11:23.653967+00:00",
    "queued_on": [
@@ -162,9 +170,12 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-13T19:44:00.000Z"
    },
-   "desc_v": 4,
-   "cover_v": 3,
-   "queued_at": "2026-12-09T16:05:26.283740+00:00"
+   "desc_v": 0,
+   "cover_v": 4,
+   "queued_at": "2026-12-09T16:05:26.283740+00:00",
+   "line": "Se queja de lo que acaba de pasar y se anima a seguir.",
+   "ai": true,
+   "title_v": 2
   }
  ]
 }
