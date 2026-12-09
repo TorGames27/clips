@@ -1,6 +1,33 @@
 {
  "processed": false,
- "pending": [],
+ "pending": [
+  {
+   "file": "2026-12-04-2949355303-02.mp4",
+   "score": 7.65,
+   "start": 2370.8,
+   "end": 2416.5,
+   "game": "Fortnite",
+   "title": "No me lo esperaba 😭 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Y sin concia, qué asco. ¡Venga hombre, venga! El espíritu, tío.",
+   "peak_rel": 29.2,
+   "cover": true,
+   "cover_posts": true,
+   "event": "muerte",
+   "created_at": "2026-12-09T10:11:23.653967+00:00"
+  }
+ ],
  "queued": [
   {
    "file": "2026-12-04-2949355303-01.mp4",
