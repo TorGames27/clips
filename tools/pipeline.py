@@ -439,7 +439,8 @@ def review():
             keep.append(c)
             continue
         v = meta.review(c.get("transcript", ""), c.get("game", ""))
-        c["reviewed"] = True
+        if v is not None:
+            c["reviewed"] = True
         if v is None:
             keep.append(c)
         elif not v.get("keep"):
@@ -477,6 +478,9 @@ def covers():
         c["cover"], c["cover_v"], c["cover_posts"] = True, cover.COVER_V, False
         n += 1
         print(f"  🖼 {c['file']}")
+        if n % 8 == 0:  # save as we go, so a long batch is never lost
+            save_state(state)
+            _git_push("Portadas")
     save_state(state)
     print(f"{n} clips con portada nueva.")
 

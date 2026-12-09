@@ -101,7 +101,7 @@ def claude_pick(segments, candidates, k, game_at):
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            text = json.load(r)["content"][0]["text"]
+            text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
         picks = json.loads(re.search(r"\[.*\]", text, re.S).group(0))
         out = []
         for p in picks[:k]:

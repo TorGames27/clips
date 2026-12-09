@@ -47,7 +47,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            text = json.load(r)["content"][0]["text"]
+            text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
         data = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
         tags = [t if t.startswith("#") else "#" + t for t in data.get("hashtags", [])]
         tags = list(dict.fromkeys(tags + base_tags))[:8]
@@ -131,7 +131,7 @@ def review(transcript, game):
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            text = json.load(r)["content"][0]["text"]
+            text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
         return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
     except Exception as e:
         print("Claude no disponible para revisar:", e)
