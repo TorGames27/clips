@@ -4,7 +4,19 @@
   python tools/pipeline.py queue     # tops up the Buffer queues (TikTok + YouTube) from the pending clips
   python tools/pipeline.py local VIDEO.mp4   # test: clips from a video on disk (no Twitch, no Buffer)
 """
-import datetime as dt, json, os, sys, tempfile
+import datetime as dt, json, os, subprocess, sys, tempfile
+
+# ffmpeg & co. must never wait on the terminal: in GitHub Actions several ffmpeg at once reading stdin hang forever
+_run = subprocess.run
+
+
+def _run_no_stdin(*a, **k):
+    if "stdin" not in k and "input" not in k:
+        k["stdin"] = subprocess.DEVNULL
+    return _run(*a, **k)
+
+
+subprocess.run = _run_no_stdin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cover, events, highlights, meta, moments, render  # noqa: E402

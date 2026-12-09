@@ -96,7 +96,7 @@ def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
         if time.time() > deadline:
             return c, None
         try:  # frames straight from the stream, only around this moment
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(0, c - before)}", "-i", url,
+            subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", f"{max(0, c - before)}", "-i", url,
                             "-t", f"{before + after}", "-vf", f"fps={fps},scale=1024:-2", "-q:v", "4",
                             os.path.join(d, "f%04d.jpg")], check=True, timeout=240)
         except Exception as e:

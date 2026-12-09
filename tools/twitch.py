@@ -134,6 +134,6 @@ def stream_url(vod_url, height=1080):
 def download_segment(vod_url, start, end, out_mp4, height=1080):
     """Only the seconds we need: ffmpeg reads just those few HLS pieces (seconds, not minutes)."""
     url = stream_url(vod_url, height)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0, start):.2f}", "-i", url,
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{max(0, start):.2f}", "-i", url,
                     "-t", f"{end - start:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                     "-c:a", "aac", "-b:a", "192k", out_mp4], check=True, timeout=900)
