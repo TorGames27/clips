@@ -95,7 +95,7 @@ def claude_pick(segments, candidates, k, game_at):
         "\n\nResponde SOLO con un JSON: lista de objetos {\"candidato\": n, \"pico\": segundo exacto del momento "
         "clave según la transcripción, \"motivo\": frase corta}, del mejor al peor."
     )
-    body = json.dumps({"model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"), "max_tokens": 1500,
+    body = json.dumps({"model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"), "max_tokens": 6000,
                        "messages": [{"role": "user", "content": prompt[:180000]}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})

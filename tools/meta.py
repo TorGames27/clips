@@ -41,7 +41,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
         "cuente qué pasa), caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
         "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
     )
-    body = json.dumps({"model": MODEL, "max_tokens": 300,
+    body = json.dumps({"model": MODEL, "max_tokens": 2000,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -126,7 +126,7 @@ def review(transcript, game):
         "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"máx 60 caracteres, español de "
         "España, tono natural de streamer adulto, sin emojis, lo que pasa de verdad\", \"line\": \"1 frase natural\"}"
     )
-    body = json.dumps({"model": MODEL, "max_tokens": 300, "messages": [{"role": "user", "content": prompt}]}).encode()
+    body = json.dumps({"model": MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
