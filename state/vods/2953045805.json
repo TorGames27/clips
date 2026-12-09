@@ -1,33 +1,6 @@
 {
  "processed": false,
- "pending": [
-  {
-   "file": "2026-12-08-2953045805-02.mp4",
-   "score": 2.23,
-   "start": 1233.1,
-   "end": 1287.3,
-   "game": "Rocket League",
-   "title": "Así acabó la partida 😅 | Rocket League",
-   "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#RocketLeague",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "400 kilómetros. 5 de 10 partidas jugadas, ¿cuándo has jugado todas estas? No, yo también, 5 de 10. ¿Has jugado con nuestra cuenta? Nos han borrado la memoria, Tor. ¿Cuándo hemos jugado a Rocket? Creo que la otra vez. ¿Cómo que es la temporada? ¿Cómo que la otra vez? Bueno, eso ha sido confusión. Ese sonidito de notificación.",
-   "peak_rel": 33.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:02:29.883818+00:00"
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-08-2953045805-01.mp4",
@@ -61,6 +34,39 @@
    },
    "desc_v": 2,
    "queued_at": "2026-12-09T09:58:15.659344+00:00"
+  },
+  {
+   "file": "2026-12-08-2953045805-02.mp4",
+   "score": 2.23,
+   "start": 1233.1,
+   "end": 1287.3,
+   "game": "Rocket League",
+   "title": "Así acabó la partida 😅 | Rocket League",
+   "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#RocketLeague",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "400 kilómetros. 5 de 10 partidas jugadas, ¿cuándo has jugado todas estas? No, yo también, 5 de 10. ¿Has jugado con nuestra cuenta? Nos han borrado la memoria, Tor. ¿Cuándo hemos jugado a Rocket? Creo que la otra vez. ¿Cómo que es la temporada? ¿Cómo que la otra vez? Bueno, eso ha sido confusión. Ese sonidito de notificación.",
+   "peak_rel": 33.9,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:02:29.883818+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-09T21:36:00.000Z",
+    "youtube": "2026-12-10T19:27:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:02:58.437697+00:00"
   }
  ]
 }
