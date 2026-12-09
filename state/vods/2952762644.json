@@ -2,39 +2,12 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952762644-04.mp4",
-   "score": 7.29,
-   "start": 1145.6,
-   "end": 1199.2,
-   "game": "Fortnite",
-   "title": "Se acabó la partida 💀 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "No, yo también, por lo bueno que soy a ganar. ¿Estás apoyado? Sí, pero está muy tocado. Le echo como 150, está abajo, ¿verdad? ¿Está leyendo el otro por las escaleras? Madre mía, tú. Estás mareado, tú. Bueno, pues otra partida, no pasa nada. ¿Qué vamos a jugar? Yo estoy chill, no tengo nada que hacer. Yo tampoco, yo he dicho a ver si estos quieren parque de escuas, porque es que no sé, a mí por ejemplo, no me apetece mucho desayunar. A mí",
-   "peak_rel": 32.4,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:12:34.905887+00:00",
-   "cover_v": 3
-  },
-  {
    "file": "2026-12-08-2952762644-05.mp4",
    "score": 9.67,
    "start": 1635.1,
    "end": 1677.3,
    "game": "Fortnite",
-   "title": "Top 1 en directo 🏆 | Fortnite",
+   "title": "Me roban la tía en Fortnite y exploto. Las dos | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -53,7 +26,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:17:31.047418+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Un momento de rabia cómica en Fortnite cuando alguien le roba algo y el streamer suelta la frase de 'me has robado la tía, las dos'.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-06.mp4",
@@ -61,7 +38,7 @@
    "start": 1731.5,
    "end": 1781.8,
    "game": "Fortnite",
-   "title": "Kill del equipo 🎯 | Fortnite",
+   "title": "Elimina a todos los infinitos y por fin no muere | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -80,34 +57,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:22:28.326078+00:00",
-   "cover_v": 3
-  },
-  {
-   "file": "2026-12-08-2952762644-07.mp4",
-   "score": 2.67,
-   "start": 1846.5,
-   "end": 1896.9,
-   "game": "Fortnite",
-   "title": "No te lo vas a creer | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¡Me cago en su familia! Vaya hombre que le he metido, ¡ah! ¿Dónde está? Se ha volado. Pero... Día que iba a violar el puto Arno. Se ha pirado volando. Sí, sí, y tal que así que le he metido una hostia con el nabdillo este, Pablo. Espérate, se ha pirado para allá. Pablo puto te ha dicho. Silvia, ¿por qué te metes con mi sexualidad? ¡Ocho de la rostaria! ¡Vente pa' acá! ¡Ah, si solo es maripón de mierda!",
-   "peak_rel": 29.5,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:27:21.403608+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Por primera vez no he muerto, y encima acaba con todos los infinitos de mayor nivel.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-08.mp4",
@@ -115,7 +69,7 @@
    "start": 2060.1,
    "end": 2095.5,
    "game": "Fortnite",
-   "title": "Caen como moscas 💥 | Fortnite",
+   "title": "Le vienen por detrás en Fortnite y se le va la olla en directo | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -134,61 +88,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:31:52.830240+00:00",
-   "cover_v": 3
-  },
-  {
-   "file": "2026-12-08-2952762644-09.mp4",
-   "score": 3.43,
-   "start": 2181.3,
-   "end": 2225.3,
-   "game": "Fortnite",
-   "title": "El momento más tonto del directo 😂 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Uh maripones de mierda, jajajajajajaja. Vos te cortas los cojones. Amigo, pa' qué? ballu, estás sordo, te he dicho. Si. Es que se te corta, ¿qué quieres que haga? Vamos a ver tu Wifi. No, porque yo pago wifi. Pago fibra. A ver, corazón. ¿Qué haces? Un wifi va a travesar la fibra. Y no, tú no tenías ni fibra ni tenías wifi. Ya lo sé, ¿no, hijo de puta? Dios, esas maneras de hablarme, como si por encima del hombro.",
-   "peak_rel": 26.6,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:37:01.038800+00:00",
-   "cover_v": 3
-  },
-  {
-   "file": "2026-12-08-2952762644-11.mp4",
-   "score": 10.45,
-   "start": 2850.8,
-   "end": 2899.3,
-   "game": "Fortnite",
-   "title": "Top 1 en directo 🏆 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "No, está... Está le... Está lecho fuera, Pablo. Al suelo uno. Hay más, ¿eh? Yo era uno infinito. ¿Sí? Sí. Opa. ¿Y falta alguien más? Eh... Sí, porque me ha saltado derribado, ¿sabes? Dentro de la torre, seguro. Vamos. Está ahí aquí, a ver si hay algo que me venga bien, tío. No. ¿Querés cargar un poquito? poco a poco me voy encontrando con el fornaje este,",
-   "peak_rel": 29.2,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:46:49.551707+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Cuando le atacan por la espalda en plena pelea, explota en directo y no se corta ni un pelo.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-12.mp4",
@@ -196,7 +100,7 @@
    "start": 3075.5,
    "end": 3123.3,
    "game": "Fortnite",
-   "title": "La jugada del día | Fortnite",
+   "title": "Huálus desde el árbol me revienta y me curo con la bombona | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -215,7 +119,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:51:51.970228+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "¡Me ha reventado desde el árbol, tía! Y encima me curo con la bombona.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-13.mp4",
@@ -223,7 +131,7 @@
    "start": 3351.1,
    "end": 3398.5,
    "game": "Fortnite",
-   "title": "Casi me da algo 😂 | Fortnite",
+   "title": "Eliminación rara y se da cuenta de que era un bot | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -242,34 +150,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:56:29.523278+00:00",
-   "cover_v": 3
-  },
-  {
-   "file": "2026-12-08-2952762644-14.mp4",
-   "score": 13.08,
-   "start": 4120.1,
-   "end": 4165.5,
-   "game": "Fortnite",
-   "title": "Abajo 💥 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¿Qué? No, no, pero eso lo pago aparte ahora. Yo voy a gastarme, no voy a ir a desferrar, ¿eh? La entrada de la alambra, que a mí y mi mínimo alambra tenemos que entrar, son 20 euros. ¿Ah, 20? Ah, bueno, otra más. Tenemos la alambra, luego la dos demás sitios. Bueno, voy medio que grande, ¿no? Si le haces un poquito por ahí que le sobre, bueno, voy a abrir eso. No tengo balas aquí. Hay un pavo aquí, eh.",
-   "peak_rel": 28.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "derribo",
-   "created_at": "2026-12-09T11:01:14.760429+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Se da cuenta de que el rival era un bot justo después de eliminarlo y lo suelta sin cortarse.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-15.mp4",
@@ -277,7 +162,7 @@
    "start": 4995.2,
    "end": 5047.0,
    "game": "Fortnite",
-   "title": "No me lo esperaba 😭 | Fortnite",
+   "title": "Casi le matan y TorGames27 se queja de los aterrizajes | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -296,7 +181,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T11:05:55.760948+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Le viene otro por detrás, casi le matan, y aún le toca aguantar la bronca por dónde aterriza.",
+   "ai": true,
+   "desc_v": 0
   },
   {
    "file": "2026-12-08-2952762644-16.mp4",
@@ -304,7 +193,7 @@
    "start": 6044.1,
    "end": 6092.3,
    "game": "Fortnite",
-   "title": "Muerte más tonta imposible 😂 | Fortnite",
+   "title": "Tiro la bomba al arbusto y me revientan igual | Fortnite",
    "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -323,7 +212,11 @@
    "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T11:10:11.123328+00:00",
-   "cover_v": 3
+   "cover_v": 0,
+   "reviewed": true,
+   "line": "Lanza la bomba al arbusto, aparece un enemigo por detrás del árbol y se le escapa un \"¡si he tirado la bomba!\" de lo más indignado.",
+   "ai": true,
+   "desc_v": 0
   }
  ],
  "queued": [
