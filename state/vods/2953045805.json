@@ -58,7 +58,7 @@
    "transcript": "400 kilómetros. 5 de 10 partidas jugadas, ¿cuándo has jugado todas estas? No, yo también, 5 de 10. ¿Has jugado con nuestra cuenta? Nos han borrado la memoria, Tor. ¿Cuándo hemos jugado a Rocket? Creo que la otra vez. ¿Cómo que es la temporada? ¿Cómo que la otra vez? Bueno, eso ha sido confusión. Ese sonidito de notificación.",
    "peak_rel": 33.9,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:02:29.883818+00:00",
    "queued_on": [
@@ -71,7 +71,7 @@
    },
    "desc_v": 0,
    "queued_at": "2026-12-09T10:02:58.437697+00:00",
-   "cover_v": 3,
+   "cover_v": 4,
    "line": "Tor no recuerda cuándo jugó sus últimas partidas de Rocket League y se pregunta si alguien usó su cuenta.",
    "ai": true,
    "title_v": 2
@@ -95,7 +95,7 @@
    "transcript": "Tú al menos el lunes libraste, ¿no? Sí. ¿Yo no? No, por desgracia. Pero cobré más. ¿Te ayudo? Yo también. Tú el lunes cobraste más. Sí. Y no trabajaste. ¿Pero qué tiene que ver? A ver cobre 5 euros menos también, a lo menos, pero payaso. Vale tío, de verdad, ese toque de puta mierda.",
    "peak_rel": 26.6,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:07:04.948144+00:00",
    "queued_on": [
@@ -108,7 +108,7 @@
    },
    "desc_v": 0,
    "queued_at": "2026-12-09T10:07:44.527959+00:00",
-   "cover_v": 3,
+   "cover_v": 4,
    "line": "Habla del trabajo y del dinero y luego se queja de un toque en la partida.",
    "ai": true,
    "title_v": 2
