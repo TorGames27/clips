@@ -17,7 +17,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Y sin concia, qué asco. ¡Venga hombre, venga! El espíritu, tío.",
@@ -25,7 +24,14 @@
    "cover": true,
    "cover_posts": true,
    "event": "muerte",
-   "created_at": "2026-12-09T10:11:23.653967+00:00"
+   "created_at": "2026-12-09T10:11:23.653967+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T19:01:00.000Z"
+   },
+   "desc_v": 2
   }
  ],
  "queued": [
