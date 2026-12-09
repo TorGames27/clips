@@ -33,8 +33,21 @@ def _wrap(draw, text, font, max_w):
     return lines
 
 
+COVER_V = 2  # bump to redo the covers of the clips still waiting to be published
+
+EVENT_TEXT = {"kill": "¡KILL!", "feed": "¡KILL DEL EQUIPO!", "derribo": "¡DERRIBADO!", "muerte": "ME MATAN",
+              "victoria": "¡VICTORIA!", "risa": "¡QUÉ RISA!"}
+
+
+def cover_text(title, event="", ai=False):
+    """What the cover says: what really happens in the clip (no random phrases)."""
+    if ai and title:
+        return _clean(title.split("|")[0]).upper()
+    return EVENT_TEXT.get(event, "MOMENTAZO EN DIRECTO")
+
+
 def make_image(frame_png, title, game, out_png):
-    hook = _clean(title.split("|")[0]).upper() or "MOMENTAZO"
+    hook = _clean(title).upper() or "MOMENTAZO"
     img = Image.open(frame_png).convert("RGB").resize((1080, 1920))
     img = ImageEnhance.Brightness(img).enhance(0.62)
     d = ImageDraw.Draw(img)
@@ -63,13 +76,13 @@ def make_image(frame_png, title, game, out_png):
     img.save(out_png)
 
 
-def add_cover(mp4, title, game, at_s):
+def add_cover(mp4, text, game, at_s):
     """Puts the cover over the first COVER_S seconds of mp4 (in place). at_s: the moment for the picture."""
     with tempfile.TemporaryDirectory() as tmp:
         frame, cov, out = (os.path.join(tmp, x) for x in ("f.png", "c.png", "o.mp4"))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0.0, at_s):.2f}", "-i", mp4,
                         "-frames:v", "1", frame], check=True)
-        make_image(frame, title, game, cov)
+        make_image(frame, text, game, cov)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-i", cov, "-filter_complex",
                         f"[0:v][1:v]overlay=0:0:enable='lt(t,{COVER_S})'[v]", "-map", "[v]", "-map", "0:a?",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",

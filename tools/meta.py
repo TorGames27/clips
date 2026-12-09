@@ -57,7 +57,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
         tags = [t if t.startswith("#") else "#" + t for t in data.get("hashtags", [])]
         tags = list(dict.fromkeys(tags + base_tags))[:8]
         return {"title": data["title"][:95], "caption": f"{data.get('caption', '')} {' '.join(tags)}".strip(),
-                "hashtags": tags}
+                "hashtags": tags, "ai": True}
     except Exception as e:
         print("Claude no disponible, uso plantilla:", e)
         return _fallback(game, base_tags, n, seed, event, transcript)

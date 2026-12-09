@@ -132,12 +132,13 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio, zooms,
                                    centers)
             m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix, w.get("event", ""))
-            cover.add_cover(os.path.join(CLIPS_DIR, name), m["title"], g, peak - cs)
+            cover.add_cover(os.path.join(CLIPS_DIR, name), cover.cover_text(m["title"], w.get("event", ""), m.get("ai")),
+                            g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
             made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
-                         "cover": True, "cover_posts": True, "event": w.get("event", ""), "created_at": now().isoformat()})
+                         "cover": True, "cover_v": cover.COVER_V, "cover_posts": True, "event": w.get("event", ""), "created_at": now().isoformat()})
             if on_clip:
                 on_clip(made[-1])
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
@@ -427,12 +428,16 @@ def covers():
     n = 0
     for c in state["queued"] + state["pending"]:
         f = os.path.join(CLIPS_DIR, c["file"])
-        if c.get("cover") or not os.path.exists(f):
-            continue
+        dues = [d for d in (c.get("due") or {}).values() if d]
+        published = dues and not c.get("targets") and all(
+            dt.datetime.fromisoformat(d.replace("Z", "+00:00")) <= now() for d in dues)
+        if c.get("cover_v") == cover.COVER_V or not os.path.exists(f) or published:
+            continue  # up to date, gone, or already out
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
                                    capture_output=True, text=True).stdout or 40)
-        cover.add_cover(f, c["title"], c.get("game", ""), c.get("peak_rel", dur * 0.45))
-        c["cover"] = True
+        cover.add_cover(f, cover.cover_text(c["title"], c.get("event", ""), c.get("ai")), c.get("game", ""),
+                        c.get("peak_rel", dur * 0.45))
+        c["cover"], c["cover_v"], c["cover_posts"] = True, cover.COVER_V, False
         n += 1
         print(f"  🖼 {c['file']}")
     save_state(state)
@@ -457,7 +462,7 @@ def reassets():
         f = next((f for f in by_file for s in srcs if s.endswith("/" + f)), None)
         if not f:
             continue
-        url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{f}?v=portada"
+        url = f"https://raw.githubusercontent.com/{repo}/{branch}/clips/{f}?v=p{cover.COVER_V}"
         buffer.edit_post_video(p["id"], url)
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']}: {f}")
