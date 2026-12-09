@@ -266,9 +266,10 @@
    "transcript": "¿Qué? No, no, pero eso lo pago aparte ahora. Yo voy a gastarme, no voy a ir a desferrar, ¿eh? La entrada de la alambra, que a mí y mi mínimo alambra tenemos que entrar, son 20 euros. ¿Ah, 20? Ah, bueno, otra más. Tenemos la alambra, luego la dos demás sitios. Bueno, voy medio que grande, ¿no? Si le haces un poquito por ahí que le sobre, bueno, voy a abrir eso. No tengo balas aquí. Hay un pavo aquí, eh.",
    "peak_rel": 28.9,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "derribo",
-   "created_at": "2026-12-09T11:01:14.760429+00:00"
+   "created_at": "2026-12-09T11:01:14.760429+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952762644-15.mp4",
@@ -292,9 +293,10 @@
    "transcript": "a lo mejor no, a lo mejor ya. Tienes que hacer una pausa de Fortnite. ¿Cómo te has matado? Se me ha matado a uno y me ha venido el otro por detrás. Bueno, casi que me ha matado. ¿Lo dejamos un rato o qué? Es que no sé por qué has callado ahí. ¿Tienes una manía con caer en sitio separado? ¿Cómo me dices que no a esto? Hombre, si caemos en una fibra no caigas a la misma casa que yo, pero si caemos en un sitio evidentemente no te vayas a una torre que está a 4 kilómetros.",
    "peak_rel": 26.8,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
-   "created_at": "2026-12-09T11:05:55.760948+00:00"
+   "cover_posts": false,
+   "event": "",
+   "created_at": "2026-12-09T11:05:55.760948+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952762644-16.mp4",
@@ -318,9 +320,10 @@
    "transcript": "¿Te has escuchado como... no te has saltado como los pies o algo así? No sé. A ver si van a estar en esta mierda. ¿Tienes una bomba para tirar aquí? ¿Dónde? ¿Aquí? En ese arbusto. A ver si te van a estar coliendo. ¡Ay! ¡Está mutocado uno detrás del árbol! ¡Vamos, no me jodas! ¡Si he tirado la bomba! ¡Si he tirado la bomba! Y te han saltado. Paso, tío. ¿Paramos un rato? Sí, sí. Voy a ver cómo hacen los clips eso.",
    "peak_rel": 29.9,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
-   "created_at": "2026-12-09T11:10:11.123328+00:00"
+   "cover_posts": false,
+   "event": "",
+   "created_at": "2026-12-09T11:10:11.123328+00:00",
+   "cover_v": 3
   }
  ],
  "queued": [
