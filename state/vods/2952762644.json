@@ -158,32 +158,6 @@
    "created_at": "2026-12-09T10:37:01.038800+00:00"
   },
   {
-   "file": "2026-12-08-2952762644-10.mp4",
-   "score": 8.88,
-   "start": 2321.9,
-   "end": 2367.2,
-   "game": "Fortnite",
-   "title": "Así me mataron 💀 | Fortnite",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Silvia. ¿Cómo te lo digo de la manera más agradable posible sin que tu novio me hable mal? Te vamos a contar la manera. ¿Quién te sigue en este puto canal de telecomunicaciones, tío? ¡Es el secreto de príncipe! Está más tal mismo que la mata a mí, ¿sabes? ¿Te gusta mi TikTok de telecomunicaciones? Me encanta, Pablo, es precioso.",
-   "peak_rel": 28.1,
-   "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
-   "created_at": "2026-12-09T10:41:40.719097+00:00"
-  },
-  {
    "file": "2026-12-08-2952762644-11.mp4",
    "score": 10.45,
    "start": 2850.8,
@@ -360,7 +334,7 @@
    "transcript": "Vamos a ver la tienda, tío, a ver si hay algo que me guste. Pablo, ¿por qué no le dices a Claudio detectar un puto juego? También podría. Aunque eso... ¿Tú crees que él ahí está suficientemente preparado para hacer un juego que valga la pena? Sí. ¿Dónde estás, Pablito? ¿Cómo que dónde estoy? Si estoy con tu partida, ¿no? No te veo, desde luego. Ah, pues salta, porque se aburre entonces. Voy. Ya te voy a reiniciar el phone. ¡Ay! No, me ha acabado de entrar. Sí. Ahora sí me sales.",
    "peak_rel": 29.0,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T09:59:42.992927+00:00",
    "queued_on": [
@@ -372,7 +346,8 @@
     "youtube": "2026-12-10T16:00:00.000Z"
    },
    "desc_v": 2,
-   "queued_at": "2026-12-09T10:00:24.626188+00:00"
+   "queued_at": "2026-12-09T10:00:24.626188+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952762644-02.mp4",
@@ -393,8 +368,8 @@
    "transcript": "",
    "peak_rel": 28,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
+   "cover_posts": false,
+   "event": "",
    "created_at": "2026-12-09T10:03:53.313786+00:00",
    "queued_on": [
     "tiktok",
@@ -405,7 +380,8 @@
     "youtube": "2026-12-11T14:46:00.000Z"
    },
    "desc_v": 2,
-   "queued_at": "2026-12-09T10:04:20.551221+00:00"
+   "queued_at": "2026-12-09T10:04:20.551221+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952762644-03.mp4",
@@ -426,7 +402,7 @@
    "transcript": "A las 12 se publica el Twitch nuevo. Y a las 2 un TikTok. Es que en TikTok no me ha seguido, ¿no? Mira, ya pasó el TikTok. Pásame, si pasas los enlaces para que te sigas te sigo. Para que lo veas. A ver, a ver. Y que manco, estamos en una empresa británica, tío, por la puta cara. ¿Y qué tal la entrevista? Les he dicho que hasta enero no puedo trabajar con ellos pero me ha dicho que cuenta conmigo así que. Vas a trabajar. Seguramente.",
    "peak_rel": 23.4,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:07:47.122488+00:00",
    "queued_on": [
@@ -438,7 +414,8 @@
     "youtube": "2026-12-12T18:19:00.000Z"
    },
    "desc_v": 2,
-   "queued_at": "2026-12-09T10:08:16.229882+00:00"
+   "queued_at": "2026-12-09T10:08:16.229882+00:00",
+   "cover_v": 3
   }
  ]
 }
