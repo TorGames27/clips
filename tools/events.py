@@ -47,7 +47,8 @@ def ocr_timeline(video, tmp):
     print(f"  {len(files)} pantallas para leer")
 
     def read(f):
-        r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True, text=True)
+        r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True, text=True,
+                           timeout=30, env={**os.environ, "OMP_THREAD_LIMIT": "1"})
         os.remove(f)
         return _norm(" ".join(r.stdout.split()))
 
@@ -103,9 +104,15 @@ def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
             print(f"  (sin pantalla en {c}s: {str(e)[:80]})")
             return c, None
         tl = []
+        env = {**os.environ, "OMP_THREAD_LIMIT": "1"}
         for j, f in enumerate(sorted(glob.glob(os.path.join(d, "*.jpg")))):
-            r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True, text=True)
-            tl.append((max(0, c - before) + (j + 0.5) / fps, _norm(" ".join(r.stdout.split()))))
+            try:
+                r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True,
+                                   text=True, timeout=30, env=env)
+                txt = r.stdout
+            except Exception:
+                txt = ""
+            tl.append((max(0, c - before) + (j + 0.5) / fps, _norm(" ".join(txt.split()))))
         for f in glob.glob(os.path.join(d, "*")) + [seg]:
             try:
                 os.remove(f)
@@ -119,11 +126,15 @@ def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
         p = sum(dict((k, pp) for k, pp, _ in PATTERNS)[k] for _, k in evs)
         return c, (p, best[1] if best else "", menu_frac, best[0] if best else c)
 
+    from concurrent.futures import as_completed
     out = {}
+    t0 = time.time()
     with ThreadPoolExecutor(max_workers=4) as ex:
-        for i, (c, r) in enumerate(ex.map(one, enumerate(candidates))):
+        futs = [ex.submit(one, ic) for ic in enumerate(candidates)]
+        for i, fu in enumerate(as_completed(futs)):
+            c, r = fu.result()
             if r:
                 out[c] = r
-            if (i + 1) % 5 == 0:
-                print(f"  pantalla revisada en {i + 1}/{len(candidates)} momentos")
+            print(f"  pantalla revisada {i + 1}/{len(candidates)} ({c}s: {r[1] if r and r[1] else '-'}) "
+                  f"{int(time.time() - t0)} s")
     return out
