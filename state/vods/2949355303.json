@@ -22,7 +22,7 @@
    "transcript": "Vale, vale. Sí, hombre. Ay, su mola. Madre mía. ¿Qué dices? Creo que he visto la mayor. Hasta añade esta historia. ¿Por qué? Qué locura va a escoger, tío. ¿Dónde vas pegándole con las espadas ahí? No sé.",
    "peak_rel": 35.1,
    "cover": true,
-   "cover_posts": false,
+   "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:16:15.454711+00:00",
    "cover_v": 4,
@@ -32,7 +32,7 @@
    "due": {
     "tiktok": "2026-12-11T19:01:00.000Z"
    },
-   "desc_v": 0,
+   "desc_v": 5,
    "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
    "ai": true,
    "title_v": 2
@@ -53,21 +53,26 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "de nivel, no sé cuántas veces. que aquí tengo gente. ¿Puedes hacer frente a alguien? Hay cofres aquí para los plantes. ¡Vaya hombre! Polu eres un mierda tío, ¿te vas a hacer la pelea? ¿Me vienes a hacer una pelea? Mámate, que me estabas haciendo el pie.",
    "peak_rel": 28.4,
    "cover": true,
-   "cover_posts": false,
+   "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:21:01.606627+00:00",
    "cover_v": 4,
    "reviewed": true,
    "line": "Polu me reta a una pelea en plena partida, con gente y cofres cerca.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T19:01:00.000Z"
+   }
   },
   {
    "file": "2026-12-04-2949355303-07.mp4",
@@ -91,7 +96,7 @@
    "transcript": "Dámelo que te... Sober. Vaya, este en la molla te me dio el susto. Hostia, ¿y esto, joder? ¡Hostia! Ah, pero ¿qué cojones? ¡Ah, te estás moviendo las ranas, crees! Me cago en la puta. Tienes gente, tienes gente. Voy. Sienta aquí. Le quito. Hijo puta, ¿qué estamos? Va a... a una pequeña yuga, morón.",
    "peak_rel": 30.3,
    "cover": true,
-   "cover_posts": false,
+   "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:33:57.246536+00:00",
    "cover_v": 4,
@@ -122,7 +127,7 @@
    "transcript": "Iperókils. Opa, la tormentosa. Está la tormentous. Vente pa' acá. Vente pa' acá. Vente pa' acá. Vente, por favor. ¿Qué es eso? ¿El qué? Carlos en 6 ha caído. Ah, me han matado a Charlotte. ¿Cómo que te han matado a Charlotte? Sí, la que tenía contratado. Me la han asesinado. Ok, mal de Pablo aquí hay gente,",
    "peak_rel": 36.3,
    "cover": true,
-   "cover_posts": false,
+   "cover_posts": true,
    "event": "derribo",
    "created_at": "2026-12-09T10:06:52.857934+00:00",
    "queued_on": [
@@ -133,7 +138,7 @@
     "tiktok": "2026-12-10T13:20:00.000Z",
     "youtube": "2026-12-11T17:59:00.000Z"
    },
-   "desc_v": 0,
+   "desc_v": 5,
    "queued_at": "2026-12-09T10:07:26.405872+00:00",
    "cover_v": 4,
    "line": "Le matan a Charlotte, la que tenía contratada, mientras pide a su equipo que vaya hacia él.",
@@ -159,7 +164,7 @@
    "transcript": "Y sin concia, qué asco. ¡Venga hombre, venga! El espíritu, tío.",
    "peak_rel": 29.2,
    "cover": true,
-   "cover_posts": false,
+   "cover_posts": true,
    "event": "",
    "created_at": "2026-12-09T10:11:23.653967+00:00",
    "queued_on": [
@@ -170,7 +175,7 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-13T19:44:00.000Z"
    },
-   "desc_v": 0,
+   "desc_v": 5,
    "cover_v": 4,
    "queued_at": "2026-12-09T16:05:26.283740+00:00",
    "line": "Se queja de lo que acaba de pasar y se anima a seguir.",
