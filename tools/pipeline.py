@@ -404,6 +404,9 @@ def retext():
         if not clip:
             print(f"  ? sin clip reconocible: {p['id']} {srcs[:1]}")
             continue
+        if not clip.get("ai"):  # titles from the old, childish lists get the new wording too
+            clip["title"] = meta.make("", clip.get("game", ""), clip.get("hashtags", []), 1, clip["file"],
+                                      clip.get("event", ""))["title"]
         buffer.edit_post_text(p["id"], meta.description(clip))
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']} {p.get('dueAt')}: {clip['file']} · {clip['title']}")

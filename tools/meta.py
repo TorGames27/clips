@@ -9,18 +9,15 @@ def _tag(s):
     return f"#{s}" if s else ""
 
 
-HOOKS = ["No me esperaba esto 😱", "Esto pasó en directo 🔥", "La jugada del día", "Casi me da algo 😂",
-         "¿Qué acaba de pasar? 💀", "Momentazo en directo", "No te lo vas a creer", "Así acabó la partida 😅",
-         "Esto no estaba en el plan", "El chat no se lo creía", "Cuando todo sale mal 😂", "Jugada de manual 🎯"]
-
+HOOKS = ["Momento del directo", "Esto pasó en directo", "Partida movida", "Lo que pasa en directo"]
 
 EVENT_HOOKS = {
-    "kill": ["Kill de manual 🎯", "Lo he reventado 💥", "No le dio tiempo ni a verme", "Eliminado 🔫", "Qué kill más limpia"],
-    "feed": ["Así se juega en equipo 🔥", "Caen como moscas 💥", "Kill del equipo 🎯"],
-    "derribo": ["Derribado en un segundo 🔫", "Abajo 💥", "Ni lo vio venir"],
-    "muerte": ["Así me mataron 💀", "No me lo esperaba 😭", "Muerte más tonta imposible 😂", "Se acabó la partida 💀"],
-    "victoria": ["¡VICTORIA MAGISTRAL! 👑", "Top 1 en directo 🏆", "Ganamos la partida 👑"],
-    "risa": ["No puedo con esto 😂", "Me muero de risa 🤣", "El momento más tonto del directo 😂"],
+    "kill": ["Kill limpia", "Uno menos", "Pelea ganada", "No le di opción", "Eliminación en directo"],
+    "feed": ["Kill del equipo", "Buena jugada del equipo", "Pelea a dúo"],
+    "derribo": ["Derribado", "Derribo rápido", "Lo tumbo en segundos"],
+    "muerte": ["Esta no la vi venir", "Hoy no era el día", "Así terminó la partida", "Mala suerte en el final"],
+    "victoria": ["Victoria magistral", "Partida ganada", "Top 1 en directo"],
+    "risa": ["No pude parar de reírme", "Momento absurdo del directo", "Esto solo pasa en directo"],
 }
 
 
@@ -79,26 +76,22 @@ def _quote(transcript):
     return best
 
 
-DESC_V = 2  # bump when the description format changes: scheduled posts get rewritten
+DESC_V = 3  # bump when the description format changes: scheduled posts get rewritten
 
 LINES = {
-    "kill": ["Otra más para la saca 🎯", "Cuando entra todo a la primera 🔥", "No tuvo nada que hacer 😎",
-             "Así se cierra una pelea 💥", "Limpio y sin despeinarme", "Esta kill me la guardo 🫡"],
-    "feed": ["El equipo no perdona 🔥", "Jugando en equipo así da gusto 🤝", "Cayendo uno detrás de otro 💥"],
-    "derribo": ["Abajo en un segundo 🔫", "Ni lo vio venir 👀", "Derribo de los buenos 💥"],
-    "muerte": ["Esto no estaba en el guion 💀", "Me la liaron bien 😭", "Cuando todo sale mal 🙃",
-               "Ni yo me lo creo 😂", "Lección aprendida (o no) 💀", "Así no se juega, niños 😅"],
-    "victoria": ["¡Partida ganada! 👑", "Top 1 y a dormir 🏆", "Ganar en directo sabe mejor 👑"],
-    "risa": ["No podía parar de reírme 😂", "El chat y yo llorando de risa 🤣", "Esto solo pasa en mis directos 😂",
-             "Momento absurdo del día 🤡"],
-    "": ["Momentazo del directo 🎮", "Esto pasó en directo 👀", "Así son mis directos 😅", "Un clip que tenía que salir 🔥",
-         "Lo que pasa en directo se queda en TikTok 🎮", "Directo de los buenos 🔥"],
+    "kill": ["Kill limpia en directo.", "Se acabó la pelea.", "Uno menos.", "Así se cierra una pelea.",
+             "Rápido y sin dar opción."],
+    "feed": ["Buena jugada del equipo.", "Pelea a dúo y la ganamos.", "El equipo cerrando la pelea."],
+    "derribo": ["Derribo rápido.", "No le dio tiempo a reaccionar.", "Tumbado en segundos."],
+    "muerte": ["Esta no la vi venir.", "Hoy no era el día.", "Así terminó la partida.", "Mala suerte en el final.",
+               "Lo tenía y se escapó."],
+    "victoria": ["Partida ganada.", "Victoria magistral en directo.", "Top 1."],
+    "risa": ["No pude parar de reírme.", "Uno de esos momentos del directo.", "Momento absurdo del directo."],
+    "": ["Momento del directo.", "Lo que pasa en directo.", "Partida movida.", "Un trozo del último directo."],
 }
-QUESTIONS = ["¿Tú qué habrías hecho? 👇", "¿La habrías ganado tú? 👇", "Puntúalo del 1 al 10 👇", "¿Os ha pasado alguna vez? 👇",
-             "¿Lo repetimos en el próximo directo? 👇", "Etiqueta a tu compi de partidas 👇", ""]
-CTAS = ["🔴 Directos en twitch.tv/TorGames27", "📺 En directo en Twitch: TorGames27",
-        "🎮 Más así en mis directos → twitch.tv/TorGames27", "Sígueme para más clips 👊 Twitch: TorGames27",
-        "Te espero en el próximo directo 🔴 twitch.tv/TorGames27"]
+QUESTIONS = ["¿Cómo la habrías jugado tú?", "¿Qué habrías hecho en mi lugar?", "", "", ""]
+CTAS = ["Directos en twitch.tv/TorGames27", "En directo en Twitch: TorGames27", "Más en mis directos: twitch.tv/TorGames27",
+        "Twitch: TorGames27"]
 GAME_TAGS = {
     "fortnite": ["#fortniteclips", "#fortnitebattleroyale", "#fortnitees", "#fortnitememes", "#fortnitefunny"],
     "minecraft": ["#minecraftclips", "#minecraftmemes", "#minecraftespañol", "#minecraftbuilds"],
@@ -127,8 +120,6 @@ def description(clip):
     if not ev and re.search(r"ja(ja)+|je(je)+|xd", clip.get("transcript", ""), re.I):
         ev = "risa"
     line = _pick(LINES.get(ev) or LINES[""], seed, "l")
-    if game and _h(seed) % 2:
-        line += f" · {game}"
     q = _pick(QUESTIONS, seed, "q")
     cta = _pick(CTAS, seed, "c")
     gt = next((v for k, v in GAME_TAGS.items() if k in game.lower()), [])
