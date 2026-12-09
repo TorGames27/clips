@@ -1,6 +1,7 @@
 {
  "processed": false,
- "pending": [
+ "pending": [],
+ "queued": [
   {
    "file": "2026-12-04-2949355303-01.mp4",
    "score": 7.18,
@@ -16,17 +17,23 @@
     "#twitch",
     "#clips"
    ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
+   "targets": [],
    "transcript": "Iperókils. Opa, la tormentosa. Está la tormentous. Vente pa' acá. Vente pa' acá. Vente pa' acá. Vente, por favor. ¿Qué es eso? ¿El qué? Carlos en 6 ha caído. Ah, me han matado a Charlotte. ¿Cómo que te han matado a Charlotte? Sí, la que tenía contratado. Me la han asesinado. Ok, mal de Pablo aquí hay gente,",
    "peak_rel": 36.3,
    "cover": true,
    "cover_posts": true,
    "event": "derribo",
-   "created_at": "2026-12-09T10:06:52.857934+00:00"
+   "created_at": "2026-12-09T10:06:52.857934+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-10T13:20:00.000Z",
+    "youtube": "2026-12-11T17:59:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:07:26.405872+00:00"
   }
- ],
- "queued": []
+ ]
 }
