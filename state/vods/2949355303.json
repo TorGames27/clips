@@ -22,8 +22,8 @@
    "transcript": "Y sin concia, qué asco. ¡Venga hombre, venga! El espíritu, tío.",
    "peak_rel": 29.2,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
+   "cover_posts": false,
+   "event": "",
    "created_at": "2026-12-09T10:11:23.653967+00:00",
    "queued_on": [
     "tiktok"
@@ -31,7 +31,8 @@
    "due": {
     "tiktok": "2026-12-11T19:01:00.000Z"
    },
-   "desc_v": 2
+   "desc_v": 2,
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-03.mp4",
@@ -55,9 +56,10 @@
    "transcript": "Vale, vale. Sí, hombre. Ay, su mola. Madre mía. ¿Qué dices? Creo que he visto la mayor. Hasta añade esta historia. ¿Por qué? Qué locura va a escoger, tío. ¿Dónde vas pegándole con las espadas ahí? No sé.",
    "peak_rel": 35.1,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
-   "created_at": "2026-12-09T10:16:15.454711+00:00"
+   "cover_posts": false,
+   "event": "",
+   "created_at": "2026-12-09T10:16:15.454711+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-04.mp4",
@@ -81,9 +83,10 @@
    "transcript": "de nivel, no sé cuántas veces. que aquí tengo gente. ¿Puedes hacer frente a alguien? Hay cofres aquí para los plantes. ¡Vaya hombre! Polu eres un mierda tío, ¿te vas a hacer la pelea? ¿Me vienes a hacer una pelea? Mámate, que me estabas haciendo el pie.",
    "peak_rel": 28.4,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:21:01.606627+00:00"
+   "created_at": "2026-12-09T10:21:01.606627+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-05.mp4",
@@ -107,9 +110,10 @@
    "transcript": "Vale. Acabo de ver cuáles son nuestras posibilidades. A ver. Uno entre 45 .833 cofres. Porque el multiplicador de toques es un por tres. Mañana es el por diez en el rato ese. Opa. Así que bueno, por lo menos lo hemos intentado. Porque yo creo que mañana ni ¿Estás jugando? No, porque yo sí.",
    "peak_rel": 28.1,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:23:51.224829+00:00"
+   "created_at": "2026-12-09T10:23:51.224829+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-06.mp4",
@@ -133,9 +137,10 @@
    "transcript": "Ahora con él. ¡Oh, alas! ¡Opa! ¡Y, acá está! ¿Ves cuántas llevamos? ¿O cuántas llevo yo? ¡Cuántas llevo yo! ¿Cómo hacéis? Increíble, ¿eh, Walu? Pero, porque yo he iba a ser un victor, ¿eh? Pero, pero magistrales. Ajá. Que esas se consiguen ganando con la corona. y ya ponte la mierda ya un",
    "peak_rel": 27.6,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:28:39.620756+00:00"
+   "created_at": "2026-12-09T10:28:39.620756+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-07.mp4",
@@ -159,9 +164,10 @@
    "transcript": "Dámelo que te... Sober. Vaya, este en la molla te me dio el susto. Hostia, ¿y esto, joder? ¡Hostia! Ah, pero ¿qué cojones? ¡Ah, te estás moviendo las ranas, crees! Me cago en la puta. Tienes gente, tienes gente. Voy. Sienta aquí. Le quito. Hijo puta, ¿qué estamos? Va a... a una pequeña yuga, morón.",
    "peak_rel": 30.3,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:33:57.246536+00:00"
+   "created_at": "2026-12-09T10:33:57.246536+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-08.mp4",
@@ -185,9 +191,10 @@
    "transcript": "Ah, sí, que guapo. Te veía que era lo de... Sólo ha hecho Claudio en un momento, tío. ¿Qué? Claudio, lo ha hecho en un momento, tío. Ya, que guapo. Un vaso para ganar. ¿Quieres que te haga una página web? ¿Y qué gano yo con eso? No sé, publica estos mierdas, lo más ganas de dinero. ¿Qué ganas de dinero? Por Dios. Vamos aquí. Ahí? Vale. Lo que vas a hacer... Bueno, no. Pero da igual. Tengo ahí mi plan de inversión que iré probando. Yo no voy a ir a matar a nadie, eso lo voy a abrir cofre. Pues ya está. Te digo que no voy a coger ni arma. No, nada más que abrir cofre. La única arma que voy a cog",
    "peak_rel": 27.9,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:38:33.357767+00:00"
+   "created_at": "2026-12-09T10:38:33.357767+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-04-2949355303-09.mp4",

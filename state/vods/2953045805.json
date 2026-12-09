@@ -89,7 +89,7 @@
    "transcript": "Tú al menos el lunes libraste, ¿no? Sí. ¿Yo no? No, por desgracia. Pero cobré más. ¿Te ayudo? Yo también. Tú el lunes cobraste más. Sí. Y no trabajaste. ¿Pero qué tiene que ver? A ver cobre 5 euros menos también, a lo menos, pero payaso. Vale tío, de verdad, ese toque de puta mierda.",
    "peak_rel": 26.6,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "created_at": "2026-12-09T10:07:04.948144+00:00",
    "queued_on": [
@@ -101,7 +101,8 @@
     "youtube": "2026-12-12T11:10:00.000Z"
    },
    "desc_v": 2,
-   "queued_at": "2026-12-09T10:07:44.527959+00:00"
+   "queued_at": "2026-12-09T10:07:44.527959+00:00",
+   "cover_v": 3
   }
  ]
 }
