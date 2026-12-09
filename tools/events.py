@@ -78,3 +78,47 @@ def detect(timeline, n_seconds):
                 last[kind] = t
                 break
     return pts, menu, events
+
+
+def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
+    """Read the game screen only around each candidate (not the whole stream).
+    Returns {peak: (points, kind or '', menu_fraction, refined_peak)}."""
+    import twitch
+
+    def one(i_c):
+        i, c = i_c
+        seg = os.path.join(tmp, f"chk{i}.mp4")
+        d = os.path.join(tmp, f"chk{i}")
+        os.makedirs(d, exist_ok=True)
+        try:
+            subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "best[height<=720]/best", "--download-sections",
+                            f"*{max(0, c - before)}-{c + after}", "-o", seg, vod_url], check=True, timeout=600)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-i", seg, "-vf", f"fps={fps},scale=1024:-2", "-q:v", "4",
+                            os.path.join(d, "f%04d.jpg")], check=True)
+        except Exception as e:
+            return c, None
+        tl = []
+        for j, f in enumerate(sorted(glob.glob(os.path.join(d, "*.jpg")))):
+            r = subprocess.run(["tesseract", f, "-", "-l", "spa+eng", "--psm", "11"], capture_output=True, text=True)
+            tl.append((max(0, c - before) + (j + 0.5) / fps, _norm(" ".join(r.stdout.split()))))
+        for f in glob.glob(os.path.join(d, "*")) + [seg]:
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+        n = int(c + after + 5)
+        pts, menu, evs = detect(tl, n)
+        lo = max(0, c - before)
+        menu_frac = float(menu[lo:n].mean()) if n > lo else 0.0
+        best = max(evs, key=lambda e: dict((k, p) for k, p, _ in PATTERNS)[e[1]], default=None)
+        p = sum(dict((k, pp) for k, pp, _ in PATTERNS)[k] for _, k in evs)
+        return c, (p, best[1] if best else "", menu_frac, best[0] if best else c)
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, (c, r) in enumerate(ex.map(one, enumerate(candidates))):
+            if r:
+                out[c] = r
+            if (i + 1) % 10 == 0:
+                print(f"  pantalla revisada en {i + 1}/{len(candidates)} momentos")
+    return out

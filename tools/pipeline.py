@@ -181,32 +181,39 @@ def process(vod_id=None):
         segments = moments.transcribe_stream(audio, CFG["language"], CFG.get("scan_model", "base"))
         print(f"Transcripción rápida: {len(segments)} frases")
         voice_pts, talk = moments.voice_signal(segments, secs)
-        ev_pts, menu, evs = None, None, []
+        # 1. candidates from what you say, the audio and the chat (fast, whole stream)
+        score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))
+        pool = highlights.pick(score, CFG.get("candidates", 40), CFG["clip_before_s"], CFG["clip_after_s"],
+                               60, CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        # 2. read the game screen only around those candidates: kills, deaths, wins, menus
+        print(f"Revisando la pantalla en {len(pool)} momentos candidatos…")
         try:
-            video = os.path.join(tmp, "lowres.mp4")
-            events.download_lowres(vod["url"], video)
-            ev_pts, menu, evs = events.detect(events.ocr_timeline(video, tmp), secs)
-            os.remove(video)
+            chk = events.check_candidates(vod["url"], [c["peak"] for c in pool], tmp)
         except Exception as e:
             print("Sin lectura de pantalla:", e)
+            chk = {}
         kinds = {}
-        for _, k in evs:
-            kinds[k] = kinds.get(k, 0) + 1
+        allc = []
+        for c in pool:
+            p, kind, menu_frac, peak = chk.get(c["peak"], (0, "", 0.0, c["peak"]))
+            if menu_frac > 0.4:
+                continue  # lobby, shop, pass: no clip
+            if kind:
+                kinds[kind] = kinds.get(kind, 0) + 1
+            allc.append({**c, "peak": int(peak), "score": c["score"] + p, "event": kind})
         print("En pantalla:", ", ".join(f"{v} {k}" for k, v in kinds.items()) or "nada",
-              f"· {int(menu.sum()) if menu is not None else 0} s de menús")
-        score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs),
-                                          ev_pts, menu)
-        # every highlight above the bar, between the min and the max per stream
-        allc = highlights.pick(score, CFG["max_clips_per_stream"] * 2, CFG["clip_before_s"], CFG["clip_after_s"],
-                               CFG["min_gap_s"], CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+              f"· {len(pool) - len(allc)} candidatos descartados por ser menús")
+        allc.sort(key=lambda c: -c["score"])
         good = [c for c in allc if c["score"] >= CFG["min_score"]]
         k = max(CFG["min_clips_per_stream"], min(len(good), CFG["max_clips_per_stream"]))
+        k = min(k, len(allc))
         print(f"Momentos destacados: {len(good)} por encima del listón -> {k} clips")
         cands = allc
+        evs = [(c["peak"], c["event"]) for c in allc if c["event"]]
         peaks = moments.claude_pick(segments, [c["peak"] for c in cands], k, lambda t: twitch.game_at(games, t))
         if peaks:
             by_peak = {c["peak"]: c for c in cands}
-            wins = [{**by_peak.get(p, {"score": 0.0}), "peak": p} for p in peaks]
+            wins = [{**by_peak.get(p, {"score": 0.0, "event": ""}), "peak": p} for p in peaks]
         else:
             wins = sorted(cands[:k], key=lambda c: c["peak"])  # in stream order: the story of the stream
         for w in wins:
