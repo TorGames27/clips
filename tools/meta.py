@@ -2,6 +2,8 @@
 import json, os, re, urllib.request
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+TITLE_V = 2  # bump to rewrite the titles of clips not yet published
+TITLE_RULES = 'TÍTULO: corto y seco, de 2 a 5 palabras, en minúsculas, español de España, sin emojis, sin signos de exclamación, sin contar la historia ni narrar, sin el nombre del juego ni del streamer. Como lo pondría un streamer adulto que no se esfuerza. Buenos: "10.000 puntos tirados", "el bot", "sin balas", "la bombona", "desde el árbol". Malos: "Me mata un infinito y me levanto a por él", "¡Kill de manual!".'
 
 
 def _tag(s):
@@ -9,12 +11,12 @@ def _tag(s):
     return f"#{s}" if s else ""
 
 
-HOOKS = ["Partida en directo"]
+HOOKS = ["en directo"]
 
 EVENT_HOOKS = {  # only for events read on screen with confidence
-    "kill": ["Eliminación en directo"],
-    "derribo": ["Derribo en directo"],
-    "victoria": ["Victoria magistral"],
+    "kill": ["eliminación"],
+    "derribo": ["derribo"],
+    "victoria": ["victoria magistral"],
 }
 
 
@@ -23,7 +25,7 @@ def _fallback(game, base_tags, n, seed="", event="", transcript=""):
         event = "risa"
     pool = EVENT_HOOKS.get(event) or HOOKS
     hook = pool[sum(map(ord, seed + str(n))) % len(pool)]
-    title = f"{hook} | {game}" if game else hook
+    title = hook.lower()
     tags = [t for t in [_tag(game)] + base_tags if t][:6]
     return {"title": title[:95], "caption": f"Clip del directo en Twitch (TorGames27) {' '.join(tags)}",
             "hashtags": tags}
@@ -36,9 +38,9 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
-        "Devuelve SOLO un JSON con: title (máx 60 caracteres, en español de España, en primera persona como si lo dijera TorGames27, sin el nombre del juego, tono natural de streamer adulto, "
-        "sin emojis infantiles, que describa lo que pasa de verdad en el clip), line (1 frase corta y natural que "
-        "cuente qué pasa), caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
+        + TITLE_RULES +
+        " Devuelve SOLO un JSON con: title (según esas reglas), line (1 frase corta y sobria que cuente qué pasa), "
+        "caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
         "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
     )
     body = json.dumps({"model": MODEL, "max_tokens": 2000,
@@ -74,7 +76,7 @@ def _quote(transcript):
     return best
 
 
-DESC_V = 4  # bump when the description format changes: scheduled posts get rewritten
+DESC_V = 5  # bump when the description format changes: scheduled posts get rewritten
 
 CTAS = ["Directos en twitch.tv/TorGames27"]
 GAME_TAGS = {
@@ -123,8 +125,8 @@ def review(transcript, game):
         f"{game or 'videojuegos'}:\n<<<\n{transcript[:2500]}\n>>>\n"
         "¿Merece publicarse en TikTok/Shorts? Solo si hay una jugada (kill, muerte, victoria, susto) con su reacción, "
         "o algo dicho que tenga gracia. Charla de relleno, menús o hablar de otras cosas: no.\n"
-        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"máx 60 caracteres, español de "
-        "España, en primera persona como si lo dijera TorGames27, tono natural de streamer adulto, sin emojis ni el nombre del juego, lo que pasa de verdad\", \"line\": \"1 frase natural\"}"
+        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"...\", \"line\": \"1 frase sobria\"}. "
+        + TITLE_RULES
     )
     body = json.dumps({"model": MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={

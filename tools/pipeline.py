@@ -138,7 +138,8 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             made.append({"file": name, "score": round(w["score"], 2), "start": round(w0 + cs, 1),
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
-                         "cover": True, "cover_v": cover.COVER_V, "cover_posts": True, "event": w.get("event", ""), "created_at": now().isoformat()})
+                         "cover": True, "cover_v": cover.COVER_V, "cover_posts": True, "event": w.get("event", ""),
+                         "title_v": meta.TITLE_V, "created_at": now().isoformat()})
             if on_clip:
                 on_clip(made[-1])
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
@@ -449,12 +450,35 @@ def review():
             if os.path.exists(f):
                 os.remove(f)
         else:
-            c.update({"title": f"{v['title']} | {c['game']}" if c.get("game") else v["title"], "line": v.get("line", ""),
-                      "ai": True, "cover_v": 0, "desc_v": 0})
+            c.update({"title": v["title"], "line": v.get("line", ""), "ai": True, "title_v": meta.TITLE_V,
+                      "cover_v": 0, "desc_v": 0})
             print(f"  ✔ {c['file']}: {c['title']}")
             keep.append(c)
     state["pending"] = keep
     save_state(state)
+
+
+def retitle():
+    """With ANTHROPIC_API_KEY: rewrite, in the current style, the titles of clips not published yet."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    state = load_state()
+    n = 0
+    for c in state["pending"] + state["queued"]:
+        if c.get("title_v") == meta.TITLE_V or not c.get("transcript"):
+            continue
+        dues = [d for d in (c.get("due") or {}).values() if d]
+        if dues and not c.get("targets") and all(dt.datetime.fromisoformat(d.replace("Z", "+00:00")) <= now()
+                                                  for d in dues):
+            continue  # already out
+        m = meta.make(c["transcript"], c.get("game", ""), c.get("hashtags", []), 1, c["file"], c.get("event", ""))
+        if not m.get("ai"):
+            continue
+        c.update({"title": m["title"], "line": m.get("line", ""), "ai": True, "title_v": meta.TITLE_V, "desc_v": 0})
+        n += 1
+        print(f"  ✎ {c['file']}: {c['title']}")
+    save_state(state)
+    print(f"{n} títulos reescritos.")
 
 
 def covers():
@@ -554,6 +578,8 @@ if __name__ == "__main__":
         queue()
     elif cmd == "redo_all":
         redo_all()
+    elif cmd == "retitle":
+        retitle()
     elif cmd == "review":
         review()
     elif cmd == "covers":

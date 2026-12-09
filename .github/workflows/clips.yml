@@ -65,6 +65,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python tools/pipeline.py review
+          python tools/pipeline.py retitle
           python tools/pipeline.py covers
           git add -A clips state
           if ! git diff --cached --quiet; then

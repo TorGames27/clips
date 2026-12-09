@@ -33,21 +33,25 @@ def _wrap(draw, text, font, max_w):
     return lines
 
 
-COVER_V = 3  # bump to redo the covers of the clips still waiting to be published
+COVER_V = 4  # bump to redo the covers of the clips still waiting to be published
 
 EVENT_TEXT = {"kill": "ELIMINACIÓN", "derribo": "DERRIBO", "victoria": "VICTORIA MAGISTRAL"}
 
 
 def cover_text(title, event="", ai=False):
-    """What the cover says: what really happens in the clip (no random phrases)."""
-    if ai and title:
-        return _clean(title.split("|")[0]).upper()
-    return EVENT_TEXT.get(event, "EN DIRECTO")
+    """No text on the cover: just the picture of the moment, the game and TORGAMES27."""
+    return ""
 
 
 def make_image(frame_png, title, game, out_png):
-    hook = _clean(title).upper() or "MOMENTAZO"
+    hook = _clean(title).upper()
     img = Image.open(frame_png).convert("RGB").resize((1080, 1920))
+    if not hook:  # picture only (the game is already in the clip header) + the channel name at the bottom
+        d = ImageDraw.Draw(img)
+        bf = ImageFont.truetype(BLACK, 60)
+        d.text((540, 1755), "TORGAMES27", font=bf, anchor="mm", fill=CYAN, stroke_width=7, stroke_fill=(0, 0, 0))
+        img.save(out_png)
+        return
     img = ImageEnhance.Brightness(img).enhance(0.62)
     d = ImageDraw.Draw(img)
     # band behind the title for contrast
