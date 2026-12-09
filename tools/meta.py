@@ -36,7 +36,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
-        "Devuelve SOLO un JSON con: title (máx 60 caracteres, en español de España, tono natural de streamer adulto, "
+        "Devuelve SOLO un JSON con: title (máx 60 caracteres, en español de España, en primera persona como si lo dijera TorGames27, sin el nombre del juego, tono natural de streamer adulto, "
         "sin emojis infantiles, que describa lo que pasa de verdad en el clip), line (1 frase corta y natural que "
         "cuente qué pasa), caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
         "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
@@ -124,7 +124,7 @@ def review(transcript, game):
         "¿Merece publicarse en TikTok/Shorts? Solo si hay una jugada (kill, muerte, victoria, susto) con su reacción, "
         "o algo dicho que tenga gracia. Charla de relleno, menús o hablar de otras cosas: no.\n"
         "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"máx 60 caracteres, español de "
-        "España, tono natural de streamer adulto, sin emojis, lo que pasa de verdad\", \"line\": \"1 frase natural\"}"
+        "España, en primera persona como si lo dijera TorGames27, tono natural de streamer adulto, sin emojis ni el nombre del juego, lo que pasa de verdad\", \"line\": \"1 frase natural\"}"
     )
     body = json.dumps({"model": MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
