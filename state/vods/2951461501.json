@@ -338,6 +338,32 @@
    "cover_posts": true,
    "event": "muerte",
    "created_at": "2026-12-09T11:25:29.519803+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-15.mp4",
+   "score": 2.66,
+   "start": 4616.0,
+   "end": 4660.5,
+   "game": "Fortnite",
+   "title": "La jugada del día | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Me voy a sugar el nago, ¿sabes? Ah, muy bien. ¿Cuántas gente hay en el directo? ¿Una o cero? Dos personas, pero no hablo. ¿Algo? Tiene. ¿Silvia o una? No, no Silvia no está. ¿Dónde vamos? ¿Puebamos a Costa Gritalina? Pues venga, ¿por qué no? A Brasil y con gente de África. De África, probablemente. Pugamos contra gente de Somalia.",
+   "peak_rel": 27.0,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T11:30:20.936765+00:00"
   }
  ],
  "queued": [
