@@ -1,6 +1,33 @@
 {
  "processed": false,
- "pending": [],
+ "pending": [
+  {
+   "file": "2026-12-08-2952762644-02.mp4",
+   "score": 12.92,
+   "start": 955,
+   "end": 999.8,
+   "game": "Fortnite",
+   "title": "No me lo esperaba 😭 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "",
+   "peak_rel": 28,
+   "cover": true,
+   "cover_posts": true,
+   "event": "muerte",
+   "created_at": "2026-12-09T10:03:53.313786+00:00"
+  }
+ ],
  "queued": [
   {
    "file": "2026-12-08-2952762644-01.mp4",
