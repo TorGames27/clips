@@ -11,7 +11,7 @@ import numpy as np
 STEP = 3  # seconds between frames
 
 PATTERNS = [  # (kind, points, regex on normalised text)
-    ("victoria", 9.0, r"victoria magistral|victory royale|#1\b"),
+    ("victoria", 9.0, r"victoria magistral|victory royale"),
     ("kill", 7.0, r"has eliminado|eliminaste|you eliminated|torgames\S*\s+(ha\s+)?elimin|torgames\S*\s+(ha\s+)?derrib"),
     ("derribo", 5.0, r"has derribado|derribaste|derribado a |knocked"),
     ("muerte", 6.0, r"has quedado en el puesto|te ha eliminado|eliminado por|te han eliminado|espectando|"

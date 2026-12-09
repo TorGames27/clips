@@ -66,9 +66,15 @@ def delete_post(post_id):
     return gql("mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename } }", {"i": {"id": post_id}})
 
 
-def edit_post_text(post_id, text):
-    return gql("mutation($i: EditPostInput!) { editPost(input: $i) { __typename } }",
-               {"i": {"id": post_id, "text": text}})
+def edit_post_text(post_id, text, youtube_title=None, category_id="20"):
+    q = "mutation($i: EditPostInput!) { editPost(input: $i) { __typename } }"
+    if youtube_title:
+        try:
+            return gql(q, {"i": {"id": post_id, "text": text, "metadata": {"youtube": {
+                "title": youtube_title[:100], "categoryId": category_id, "privacy": "public", "madeForKids": False}}}})
+        except Exception as e:
+            print("    (título de YouTube no editable, solo descripción):", str(e)[:120])
+    return gql(q, {"i": {"id": post_id, "text": text}})
 
 
 def edit_post_video(post_id, video_url):

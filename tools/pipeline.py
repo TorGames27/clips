@@ -404,10 +404,13 @@ def retext():
         if not clip:
             print(f"  ? sin clip reconocible: {p['id']} {srcs[:1]}")
             continue
-        if not clip.get("ai"):  # titles from the old, childish lists get the new wording too
+        if not clip.get("ai"):  # titles from the old lists get the new, neutral wording too
+            if clip.get("event") not in ("kill", "derribo"):
+                clip["event"] = ""
             clip["title"] = meta.make("", clip.get("game", ""), clip.get("hashtags", []), 1, clip["file"],
                                       clip.get("event", ""))["title"]
-        buffer.edit_post_text(p["id"], meta.description(clip))
+        yt_title = clip["title"] if chans[p["channelId"]]["service"] == "youtube" else None
+        buffer.edit_post_text(p["id"], meta.description(clip), yt_title, CFG["youtube_category_id"])
         n += 1
         print(f"  ✎ {chans[p['channelId']]['service']} {p.get('dueAt')}: {clip['file']} · {clip['title']}")
     for c in by_file.values():
@@ -424,6 +427,35 @@ def redo_all():
         redo(v)
 
 
+def review():
+    """With ANTHROPIC_API_KEY: Claude reads each clip still waiting (not in Buffer yet), drops the ones with no
+    interest and writes a real title and line for the rest."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    state = load_state()
+    keep = []
+    for c in state["pending"]:
+        if c.get("ai") or c.get("queued_on") or c.get("reviewed"):
+            keep.append(c)
+            continue
+        v = meta.review(c.get("transcript", ""), c.get("game", ""))
+        c["reviewed"] = True
+        if v is None:
+            keep.append(c)
+        elif not v.get("keep"):
+            print(f"  ✘ descartado {c['file']}: {v.get('motivo', '')}")
+            f = os.path.join(CLIPS_DIR, c["file"])
+            if os.path.exists(f):
+                os.remove(f)
+        else:
+            c.update({"title": f"{v['title']} | {c['game']}" if c.get("game") else v["title"], "line": v.get("line", ""),
+                      "ai": True, "cover_v": 0, "desc_v": 0})
+            print(f"  ✔ {c['file']}: {c['title']}")
+            keep.append(c)
+    state["pending"] = keep
+    save_state(state)
+
+
 def covers():
     """Add the cover to clips made before covers existed (files still in the repo)."""
     import subprocess
@@ -438,6 +470,8 @@ def covers():
             continue  # up to date, gone, or already out
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
                                    capture_output=True, text=True).stdout or 40)
+        if not c.get("ai") and c.get("event") not in ("kill", "derribo"):
+            c["event"] = ""
         cover.add_cover(f, cover.cover_text(c["title"], c.get("event", ""), c.get("ai")), c.get("game", ""),
                         c.get("peak_rel", dur * 0.45))
         c["cover"], c["cover_v"], c["cover_posts"] = True, cover.COVER_V, False
@@ -516,6 +550,8 @@ if __name__ == "__main__":
         queue()
     elif cmd == "redo_all":
         redo_all()
+    elif cmd == "review":
+        review()
     elif cmd == "covers":
         covers()
     elif cmd == "reassets":

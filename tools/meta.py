@@ -9,15 +9,12 @@ def _tag(s):
     return f"#{s}" if s else ""
 
 
-HOOKS = ["Momento del directo", "Esto pasó en directo", "Partida movida", "Lo que pasa en directo"]
+HOOKS = ["Partida en directo"]
 
-EVENT_HOOKS = {
-    "kill": ["Kill limpia", "Uno menos", "Pelea ganada", "No le di opción", "Eliminación en directo"],
-    "feed": ["Kill del equipo", "Buena jugada del equipo", "Pelea a dúo"],
-    "derribo": ["Derribado", "Derribo rápido", "Lo tumbo en segundos"],
-    "muerte": ["Esta no la vi venir", "Hoy no era el día", "Así terminó la partida", "Mala suerte en el final"],
-    "victoria": ["Victoria magistral", "Partida ganada", "Top 1 en directo"],
-    "risa": ["No pude parar de reírme", "Momento absurdo del directo", "Esto solo pasa en directo"],
+EVENT_HOOKS = {  # only for events read on screen with confidence
+    "kill": ["Eliminación en directo"],
+    "derribo": ["Derribo en directo"],
+    "victoria": ["Victoria magistral"],
 }
 
 
@@ -39,9 +36,10 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
-        "Devuelve SOLO un JSON con: title (máx 70 caracteres, gancho en español, 1 emoji como mucho, sin comillas), "
-        "caption (1 frase corta en español) y hashtags (lista de 3 a 5 hashtags relevantes del juego y el momento, "
-        "con #). No inventes cosas que no estén en la transcripción."
+        "Devuelve SOLO un JSON con: title (máx 60 caracteres, en español de España, tono natural de streamer adulto, "
+        "sin emojis infantiles, que describa lo que pasa de verdad en el clip), line (1 frase corta y natural que "
+        "cuente qué pasa), caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
+        "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
     )
     body = json.dumps({"model": MODEL, "max_tokens": 300,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
@@ -54,7 +52,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
         tags = [t if t.startswith("#") else "#" + t for t in data.get("hashtags", [])]
         tags = list(dict.fromkeys(tags + base_tags))[:8]
         return {"title": data["title"][:95], "caption": f"{data.get('caption', '')} {' '.join(tags)}".strip(),
-                "hashtags": tags, "ai": True}
+                "hashtags": tags, "ai": True, "line": data.get("line") or data.get("caption", "")}
     except Exception as e:
         print("Claude no disponible, uso plantilla:", e)
         return _fallback(game, base_tags, n, seed, event, transcript)
@@ -76,22 +74,9 @@ def _quote(transcript):
     return best
 
 
-DESC_V = 3  # bump when the description format changes: scheduled posts get rewritten
+DESC_V = 4  # bump when the description format changes: scheduled posts get rewritten
 
-LINES = {
-    "kill": ["Kill limpia en directo.", "Se acabó la pelea.", "Uno menos.", "Así se cierra una pelea.",
-             "Rápido y sin dar opción."],
-    "feed": ["Buena jugada del equipo.", "Pelea a dúo y la ganamos.", "El equipo cerrando la pelea."],
-    "derribo": ["Derribo rápido.", "No le dio tiempo a reaccionar.", "Tumbado en segundos."],
-    "muerte": ["Esta no la vi venir.", "Hoy no era el día.", "Así terminó la partida.", "Mala suerte en el final.",
-               "Lo tenía y se escapó."],
-    "victoria": ["Partida ganada.", "Victoria magistral en directo.", "Top 1."],
-    "risa": ["No pude parar de reírme.", "Uno de esos momentos del directo.", "Momento absurdo del directo."],
-    "": ["Momento del directo.", "Lo que pasa en directo.", "Partida movida.", "Un trozo del último directo."],
-}
-QUESTIONS = ["¿Cómo la habrías jugado tú?", "¿Qué habrías hecho en mi lugar?", "", "", ""]
-CTAS = ["Directos en twitch.tv/TorGames27", "En directo en Twitch: TorGames27", "Más en mis directos: twitch.tv/TorGames27",
-        "Twitch: TorGames27"]
+CTAS = ["Directos en twitch.tv/TorGames27"]
 GAME_TAGS = {
     "fortnite": ["#fortniteclips", "#fortnitebattleroyale", "#fortnitees", "#fortnitememes", "#fortnitefunny"],
     "minecraft": ["#minecraftclips", "#minecraftmemes", "#minecraftespañol", "#minecraftbuilds"],
@@ -113,21 +98,41 @@ def _pick(pool, seed, salt):
 
 
 def description(clip):
-    """Varied description: title, a line about what happens, sometimes a question, where to watch live, hashtags."""
+    """Plain description that never claims what may not be in the clip.
+    With ANTHROPIC_API_KEY, Claude's own line about the clip goes in (it has read what is said)."""
     seed = clip.get("file", "")
     game = clip.get("game") or ""
-    ev = clip.get("event", "")
-    if not ev and re.search(r"ja(ja)+|je(je)+|xd", clip.get("transcript", ""), re.I):
-        ev = "risa"
-    line = _pick(LINES.get(ev) or LINES[""], seed, "l")
-    q = _pick(QUESTIONS, seed, "q")
-    cta = _pick(CTAS, seed, "c")
     gt = next((v for k, v in GAME_TAGS.items() if k in game.lower()), [])
     base = [t for t in clip.get("hashtags", []) if t.lower() not in ("#clips",)]
     extra = sorted(EXTRA_TAGS + gt, key=lambda t: _h(seed + t))[:4]
     tags = list(dict.fromkeys(base[:3] + extra + ["#TorGames27"]))
-    lines = [clip["title"], "", line]
-    if q:
-        lines.append(q)
-    lines += ["", cta, "", " ".join(tags)]
-    return "\n".join(lines)
+    if clip.get("ai") and clip.get("line"):
+        line = clip["line"]
+    else:
+        line = f"Clip de mi directo de {game}." if game else "Clip de mi directo."
+    return "\n".join([clip["title"], "", line, "", CTAS[0], "", " ".join(tags)])
+
+
+def review(transcript, game):
+    """Claude decides if a clip is worth publishing and writes its title. None if Claude is not available."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key:
+        return None
+    prompt = (
+        "Eres el editor de clips de TorGames27, streamer español. Este es lo que se dice en un clip de su directo de "
+        f"{game or 'videojuegos'}:\n<<<\n{transcript[:2500]}\n>>>\n"
+        "¿Merece publicarse en TikTok/Shorts? Solo si hay una jugada (kill, muerte, victoria, susto) con su reacción, "
+        "o algo dicho que tenga gracia. Charla de relleno, menús o hablar de otras cosas: no.\n"
+        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"máx 60 caracteres, español de "
+        "España, tono natural de streamer adulto, sin emojis, lo que pasa de verdad\", \"line\": \"1 frase natural\"}"
+    )
+    body = json.dumps({"model": MODEL, "max_tokens": 300, "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            text = json.load(r)["content"][0]["text"]
+        return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+    except Exception as e:
+        print("Claude no disponible para revisar:", e)
+        return None

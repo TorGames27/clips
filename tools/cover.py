@@ -33,17 +33,16 @@ def _wrap(draw, text, font, max_w):
     return lines
 
 
-COVER_V = 2  # bump to redo the covers of the clips still waiting to be published
+COVER_V = 3  # bump to redo the covers of the clips still waiting to be published
 
-EVENT_TEXT = {"kill": "¡KILL!", "feed": "¡KILL DEL EQUIPO!", "derribo": "¡DERRIBADO!", "muerte": "ME MATAN",
-              "victoria": "¡VICTORIA!", "risa": "¡QUÉ RISA!"}
+EVENT_TEXT = {"kill": "ELIMINACIÓN", "derribo": "DERRIBO", "victoria": "VICTORIA MAGISTRAL"}
 
 
 def cover_text(title, event="", ai=False):
     """What the cover says: what really happens in the clip (no random phrases)."""
     if ai and title:
         return _clean(title.split("|")[0]).upper()
-    return EVENT_TEXT.get(event, "MOMENTAZO EN DIRECTO")
+    return EVENT_TEXT.get(event, "EN DIRECTO")
 
 
 def make_image(frame_png, title, game, out_png):
