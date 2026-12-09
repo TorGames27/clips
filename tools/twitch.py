@@ -118,8 +118,22 @@ def download_audio(vod_url, out_path):
                     "-x", "--audio-format", "m4a", "-o", out_path, vod_url], check=True, timeout=5400)
 
 
-def download_segment(vod_url, start, end, out_mp4):
-    """Only the seconds we need, in up to 1080p."""
-    subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
-                    "--download-sections", f"*{start:.0f}-{end:.0f}", "--force-keyframes-at-cuts",
-                    "--merge-output-format", "mp4", "-o", out_mp4, vod_url], check=True, timeout=1800)
+_URLS = {}
+
+
+def stream_url(vod_url, height=1080):
+    """Direct HLS playlist of the VOD (asked once), so ffmpeg can jump straight to any second."""
+    key = (vod_url, height)
+    if key not in _URLS:
+        r = subprocess.run(["yt-dlp", "-g", "--no-warnings", "-f", f"best[height<={height}]/best", vod_url],
+                           capture_output=True, text=True, check=True, timeout=120)
+        _URLS[key] = r.stdout.strip().splitlines()[0]
+    return _URLS[key]
+
+
+def download_segment(vod_url, start, end, out_mp4, height=1080):
+    """Only the seconds we need: ffmpeg reads just those few HLS pieces (seconds, not minutes)."""
+    url = stream_url(vod_url, height)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0, start):.2f}", "-i", url,
+                    "-t", f"{end - start:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                    "-c:a", "aac", "-b:a", "192k", out_mp4], check=True, timeout=900)

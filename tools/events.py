@@ -83,19 +83,24 @@ def detect(timeline, n_seconds):
 def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
     """Read the game screen only around each candidate (not the whole stream).
     Returns {peak: (points, kind or '', menu_fraction, refined_peak)}."""
+    import time
     import twitch
+    url = twitch.stream_url(vod_url, 720)
+    deadline = time.time() + 20 * 60  # never more than 20 min on this step
 
     def one(i_c):
         i, c = i_c
         seg = os.path.join(tmp, f"chk{i}.mp4")
         d = os.path.join(tmp, f"chk{i}")
         os.makedirs(d, exist_ok=True)
-        try:
-            subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "best[height<=720]/best", "--download-sections",
-                            f"*{max(0, c - before)}-{c + after}", "-o", seg, vod_url], check=True, timeout=600)
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-i", seg, "-vf", f"fps={fps},scale=1024:-2", "-q:v", "4",
-                            os.path.join(d, "f%04d.jpg")], check=True)
+        if time.time() > deadline:
+            return c, None
+        try:  # frames straight from the stream, only around this moment
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(0, c - before)}", "-i", url,
+                            "-t", f"{before + after}", "-vf", f"fps={fps},scale=1024:-2", "-q:v", "4",
+                            os.path.join(d, "f%04d.jpg")], check=True, timeout=240)
         except Exception as e:
+            print(f"  (sin pantalla en {c}s: {str(e)[:80]})")
             return c, None
         tl = []
         for j, f in enumerate(sorted(glob.glob(os.path.join(d, "*.jpg")))):
@@ -119,6 +124,6 @@ def check_candidates(vod_url, candidates, tmp, before=30, after=20, fps=0.75):
         for i, (c, r) in enumerate(ex.map(one, enumerate(candidates))):
             if r:
                 out[c] = r
-            if (i + 1) % 10 == 0:
+            if (i + 1) % 5 == 0:
                 print(f"  pantalla revisada en {i + 1}/{len(candidates)} momentos")
     return out
