@@ -1,33 +1,6 @@
 {
  "processed": false,
- "pending": [
-  {
-   "file": "2026-12-08-2953045805-03.mp4",
-   "score": 2.03,
-   "start": 2333.4,
-   "end": 2376.5,
-   "game": "Rocket League",
-   "title": "Esto no estaba en el plan | Rocket League",
-   "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#RocketLeague",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Tú al menos el lunes libraste, ¿no? Sí. ¿Yo no? No, por desgracia. Pero cobré más. ¿Te ayudo? Yo también. Tú el lunes cobraste más. Sí. Y no trabajaste. ¿Pero qué tiene que ver? A ver cobre 5 euros menos también, a lo menos, pero payaso. Vale tío, de verdad, ese toque de puta mierda.",
-   "peak_rel": 26.6,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:07:04.948144+00:00"
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-08-2953045805-01.mp4",
@@ -94,6 +67,39 @@
    },
    "desc_v": 2,
    "queued_at": "2026-12-09T10:02:58.437697+00:00"
+  },
+  {
+   "file": "2026-12-08-2953045805-03.mp4",
+   "score": 2.03,
+   "start": 2333.4,
+   "end": 2376.5,
+   "game": "Rocket League",
+   "title": "Esto no estaba en el plan | Rocket League",
+   "caption": "Clip del directo en Twitch (TorGames27) #RocketLeague #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#RocketLeague",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Tú al menos el lunes libraste, ¿no? Sí. ¿Yo no? No, por desgracia. Pero cobré más. ¿Te ayudo? Yo también. Tú el lunes cobraste más. Sí. Y no trabajaste. ¿Pero qué tiene que ver? A ver cobre 5 euros menos también, a lo menos, pero payaso. Vale tío, de verdad, ese toque de puta mierda.",
+   "peak_rel": 26.6,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:07:04.948144+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-10T20:03:00.000Z",
+    "youtube": "2026-12-12T11:10:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:07:44.527959+00:00"
   }
  ]
 }
