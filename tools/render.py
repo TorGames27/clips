@@ -27,14 +27,14 @@ GAMING_PROMPT = ("Directo de videojuegos en español de TorGames27 en Twitch. Fo
                  "Pokémon, Resident Evil. Chat, GG, clip, bro, tío, madre mía, vamos.")
 
 
-def transcribe(media, language="es", model_name="medium"):
+def transcribe(media, language="es", model_name="medium", vad=True):
     """Word timestamps [(start, end, word)] with faster-whisper; [] if it is not available."""
     global _MODEL
     try:
         from faster_whisper import WhisperModel
         if _MODEL is None:
             _MODEL = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
-        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=True,
+        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=vad,
                                     beam_size=5, condition_on_previous_text=False,
                                     initial_prompt=GAMING_PROMPT,
                                     vad_parameters={"min_silence_duration_ms": 300})
@@ -111,6 +111,56 @@ def _dt(text):
     return text.replace("\\", "").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
+def zoom_centers(src, start, times, W=1080, H=810):
+    """Where the action is at each zoom time: the area of the picture that changes the most
+    (shots, explosions, the enemy moving), slightly pulled towards the crosshair. Returns [(t, cx, cy)]."""
+    import numpy as np
+    out = []
+    w, h = 120, 90
+    for t in times:
+        frames = []
+        for dt_ in (-0.35, 0.0, 0.35):
+            raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", f"{max(0, start + t + dt_):.2f}",
+                                  "-i", src, "-frames:v", "1", "-vf",
+                                  f"crop=min(iw\\,ih*4/3):ih,scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                                 capture_output=True).stdout
+            if len(raw) == w * h:
+                frames.append(np.frombuffer(raw, np.uint8).astype(np.float32))
+        if len(frames) < 3:
+            out.append((t, W / 2, H / 2))
+            continue
+        f = [x.reshape(h, w) for x in frames]
+        diff = np.abs(f[1] - f[0]) + np.abs(f[2] - f[1])
+        diff[:8, :] = 0
+        diff[-12:, :] = 0  # HUD at the top and bottom
+        k = 30  # window ~ a quarter of the picture
+        c = np.cumsum(np.cumsum(np.pad(diff, ((1, 0), (1, 0))), 0), 1)
+        box = c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]
+        yy, xx = np.mgrid[0:box.shape[0], 0:box.shape[1]]
+        cy0, cx0 = (box.shape[0] - 1) / 2, (box.shape[1] - 1) / 2
+        weight = 1 - 0.35 * (((yy - cy0) / cy0) ** 2 + ((xx - cx0) / cx0) ** 2) / 2  # prefer the centre a bit
+        if box.max() <= 0:
+            out.append((t, W / 2, H / 2))
+            continue
+        y, x = np.unravel_index(np.argmax(box * weight), box.shape)
+        cx, cy = (x + k / 2) / w * W, (y + k / 2) / h * H
+        cx = W / 2 + 0.85 * (cx - W / 2)  # not right at the edge
+        cy = H / 2 + 0.85 * (cy - H / 2)
+        out.append((t, round(cx), round(cy)))
+    return out
+
+
+def zoom_xy(centers, axis, fps=30, ramp=0.25, hold=1.4):
+    """zoompan x or y expression that frames each zoom on its own centre."""
+    size = "iw" if axis == "x" else "ih"
+    expr = f"{size}/2-({size}/zoom/2)"
+    for t, cx, cy in reversed(centers):
+        c = cx if axis == "x" else cy
+        expr = (f"if(between(in/{fps},{t - ramp - 0.05:.2f},{t + hold + ramp + 0.05:.2f}),"
+                f"clip({c}-({size}/zoom/2),0,{size}-{size}/zoom),{expr})")
+    return expr
+
+
 def zoom_expr(times, fps=30, amount=0.32, ramp=0.25, hold=1.4):
     """zoompan zoom expression: quick punch-in at each time, hold, then back out."""
     if not times:
@@ -123,7 +173,7 @@ def zoom_expr(times, fps=30, amount=0.32, ramp=0.25, hold=1.4):
 
 
 def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, voice=None, game_audio=None,
-                    zooms=None):
+                    zooms=None, centers=None):
     """Blurred full-screen background + centred gameplay + header + subtitles, voice in front of the game."""
     import audio
     header = _dt((game or "DIRECTO").upper()[:28])
@@ -132,7 +182,8 @@ def render_vertical(src, out_mp4, game="", ass_path=None, start=0.0, end=None, v
         "gblur=sigma=28,eq=brightness=-0.22:saturation=1.2[bg];"
         "[0:v]crop=min(iw\\,ih*4/3):ih,scale=1080:810:force_original_aspect_ratio=decrease,"
         "pad=1080:810:(ow-iw)/2:(oh-ih)/2:color=black,"
-        f"zoompan=z='{zoom_expr(zooms or [])}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x810:fps=30[fg];"
+        f"zoompan=z='{zoom_expr(zooms or [])}':d=1:x='{zoom_xy(centers or [], 'x')}':y='{zoom_xy(centers or [], 'y')}'"
+        ":s=1080x810:fps=30[fg];"
         "[bg][fg]overlay=0:420,"
         f"drawtext=fontfile='{FONT_BLACK}':text='{header}':fontsize=64:fontcolor=white:"
         "borderw=6:bordercolor=black@0.85:x=(w-text_w)/2:y=230,"

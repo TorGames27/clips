@@ -105,6 +105,10 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             voice, game_audio = audio.separate(wav, os.path.join(tmp, f"sep{n}"))
             print("    voz separada del juego" if voice else "    sin separar: filtro de voz")
             words = render.transcribe(voice or seg, CFG["language"], CFG["whisper_model"])
+            if voice and len(words) < 4:  # quiet voice track: try the full audio
+                alt = render.transcribe(seg, CFG["language"], CFG["whisper_model"], vad=False)
+                if len(alt) > len(words):
+                    words = alt
             # 3. cut points that respect sentences and the action
             loud = audio.loudness_10hz(wav)
             total = len(loud) / 10
@@ -124,7 +128,9 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
                 if len(zooms) >= 3:
                     break
             zooms = [z for z in zooms if z > 0.8]
-            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio, zooms)
+            centers = render.zoom_centers(seg, cs, zooms)
+            render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio, zooms,
+                                   centers)
             m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix, w.get("event", ""))
             cover.add_cover(os.path.join(CLIPS_DIR, name), m["title"], g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
@@ -212,7 +218,18 @@ def process(vod_id=None):
                 continue  # lobby, shop, pass: no clip
             if kind:
                 kinds[kind] = kinds.get(kind, 0) + 1
-            allc.append({**c, "peak": int(peak), "score": c["score"] + p, "event": kind})
+            sc = c["score"] + p
+            if not kind:  # nothing happened on screen: only worth it if you laugh or react strongly
+                lo, hi = max(0, int(peak) - 10), int(peak) + 8
+                hype = float(voice_pts[lo:hi].sum())
+                laugh = any(k in moments._norm(x) for _, _, x in segments if lo - 2 <= _ <= hi
+                            for k in ("jaja", "jeje", "me meo", "me parto", "que risa"))
+                if laugh:
+                    kind = "risa"
+                    sc += 2.0
+                elif hype < 6:
+                    sc -= 2.0
+            allc.append({**c, "peak": int(peak), "score": sc, "event": kind})
         print("En pantalla:", ", ".join(f"{v} {k}" for k, v in kinds.items()) or "nada",
               f"· {len(pool) - len(allc)} candidatos descartados por ser menús")
         allc.sort(key=lambda c: -c["score"])
