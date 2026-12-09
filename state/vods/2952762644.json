@@ -1,6 +1,33 @@
 {
  "processed": false,
- "pending": [],
+ "pending": [
+  {
+   "file": "2026-12-08-2952762644-04.mp4",
+   "score": 7.29,
+   "start": 1145.6,
+   "end": 1199.2,
+   "game": "Fortnite",
+   "title": "Se acabó la partida 💀 | Fortnite",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "No, yo también, por lo bueno que soy a ganar. ¿Estás apoyado? Sí, pero está muy tocado. Le echo como 150, está abajo, ¿verdad? ¿Está leyendo el otro por las escaleras? Madre mía, tú. Estás mareado, tú. Bueno, pues otra partida, no pasa nada. ¿Qué vamos a jugar? Yo estoy chill, no tengo nada que hacer. Yo tampoco, yo he dicho a ver si estos quieren parque de escuas, porque es que no sé, a mí por ejemplo, no me apetece mucho desayunar. A mí",
+   "peak_rel": 32.4,
+   "cover": true,
+   "cover_posts": true,
+   "event": "muerte",
+   "created_at": "2026-12-09T10:12:34.905887+00:00"
+  }
+ ],
  "queued": [
   {
    "file": "2026-12-08-2952762644-01.mp4",
