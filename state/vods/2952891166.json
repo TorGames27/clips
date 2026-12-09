@@ -164,9 +164,10 @@
    "transcript": "Ah. ¿Qué ha pasado? No, tío, que me quedo sin balas justo y estaba matando un tío. Odio, tío, estoy odiando Fortnite, ¿eh? No sé, hay los huevos, porque cuando los disparas tú no les quitas nada pero cuando te meten en una hostia a ti",
    "peak_rel": 25.8,
    "cover": true,
-   "cover_posts": true,
-   "event": "victoria",
-   "created_at": "2026-12-09T10:32:42.805964+00:00"
+   "cover_posts": false,
+   "event": "",
+   "created_at": "2026-12-09T10:32:42.805964+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-08.mp4",
@@ -190,9 +191,10 @@
    "transcript": "Sí. Tengo. A ver, estoy en esta temporada. A ver, ¿cuántas partidas o ganas en total? Sí. Tengo de media 2 ,9 de eliminaciones en cero construcción y luego 1 ,2 en construcción. Tengo 1722 partidas en construcción y 409 en cero construcción.",
    "peak_rel": 27.0,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:35:18.956208+00:00"
+   "created_at": "2026-12-09T10:35:18.956208+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-09.mp4",
@@ -216,9 +218,10 @@
    "transcript": "que tenemos ventaja sobre ellos. Qué muchacho le metió a uno. Vente conmigo, vente conmigo. Está aquí, viene uno, Carlos. Fuera. Vámonos fuera, vente para acá, cuando puedas, eh. Cúbreme. No puedo, Juanlu. Dime que le mata. Estamos tocado. Ahí está.",
    "peak_rel": 33.8,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:39:28.219662+00:00"
+   "created_at": "2026-12-09T10:39:28.219662+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-10.mp4",
@@ -242,9 +245,10 @@
    "transcript": "La porra de esta semana yo creo que no se la lleva nadie, pero que sea. ¿La? La porra de Núrpia. ¿Por qué? Hombre, 5 -6 el Betis y ayer 6 -1 el Sevilla. Ah coño, tío, claro. Aquí hay gente, ¿eh? Pero es que está mureado de mí, desgracia. Ahora va muy rápido. Pues de más rápido, tío.",
    "peak_rel": 14.8,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:43:42.657737+00:00"
+   "created_at": "2026-12-09T10:43:42.657737+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-11.mp4",
@@ -268,9 +272,10 @@
    "transcript": "Hemos podido hacer algo. Gracias a mi cholla. Necesitaría Hostia puta, estamos jodidos, ¿eh? Por lo que sea. Vámonos. ¡Pablo Gulles!",
    "peak_rel": 25.9,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:48:03.020469+00:00"
+   "created_at": "2026-12-09T10:48:03.020469+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-12.mp4",
@@ -294,9 +299,10 @@
    "transcript": "¿Si me dejas que abro los cofres, aunque sea para 10 luzes, que es para una misión? No sé, está no se abierto. ¿Y qué pasa, no puedo hacer misiones? ¿Tú no las tienes hechas llaves? ¿Cuánto tiempo llevaron a este bando antes de derrota? Infinito eliminado, anda acá anduras mucho, eso no pasa a nosotros, fuimos infinito y duramos menos de 10 minutos. ¿Te matamos a alguno? Ya.",
    "peak_rel": 24.4,
    "cover": true,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
-   "created_at": "2026-12-09T10:52:34.268819+00:00"
+   "created_at": "2026-12-09T10:52:34.268819+00:00",
+   "cover_v": 3
   },
   {
    "file": "2026-12-08-2952891166-14.mp4",
@@ -320,9 +326,10 @@
    "transcript": "¿Qué irá por esto de aquí? No se lo... ¡Vale por detrás! Joder. Abajo, abajo. ¿Qué pasa? ¡Piátame este! ¿Qué? ¿Quieres que te acerque a los culinados? No, no se va. ¿Vale? Vale, se ve. Mira, no revientale a un hermanito con puñetazo, tío. Os lo voy a dejar tú. Venga. Chao.",
    "peak_rel": 30.7,
    "cover": true,
-   "cover_posts": true,
-   "event": "muerte",
-   "created_at": "2026-12-09T10:56:35.744574+00:00"
+   "cover_posts": false,
+   "event": "",
+   "created_at": "2026-12-09T10:56:35.744574+00:00",
+   "cover_v": 3
   }
  ],
  "queued": [
