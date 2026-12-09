@@ -1,6 +1,7 @@
 {
  "processed": false,
- "pending": [
+ "pending": [],
+ "queued": [
   {
    "file": "2026-12-08-2952891166-01.mp4",
    "score": 8.2,
@@ -16,17 +17,23 @@
     "#twitch",
     "#clips"
    ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
+   "targets": [],
    "transcript": "espérate. Creo que ya sabrán ir de otra forma. ¿Voy entonces? Dale, dale. Ah, no, están ahí. No, ya voy. A mí no dispares, cabrón, que no es que no puedes. Un puto prozono, tú. Un puto prozono, nooo. O sea, ya quiero que no me despinde. No, ¿por qué no me dejas? Madre mía, ¿qué ha pasado? El espíritu de agua está todo en el agua, lo tengo al nivel no.",
    "peak_rel": 29.4,
    "cover": true,
    "cover_posts": true,
    "event": "muerte",
-   "created_at": "2026-12-09T10:08:06.242671+00:00"
+   "created_at": "2026-12-09T10:08:06.242671+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T10:08:00.000Z",
+    "youtube": "2026-12-13T08:39:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:08:48.174212+00:00"
   }
- ],
- "queued": []
+ ]
 }
