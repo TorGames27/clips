@@ -1,6 +1,7 @@
 {
  "processed": false,
- "pending": [
+ "pending": [],
+ "queued": [
   {
    "file": "2026-12-08-2952762644-01.mp4",
    "score": 2.43,
@@ -16,17 +17,23 @@
     "#twitch",
     "#clips"
    ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
+   "targets": [],
    "transcript": "Vamos a ver la tienda, tío, a ver si hay algo que me guste. Pablo, ¿por qué no le dices a Claudio detectar un puto juego? También podría. Aunque eso... ¿Tú crees que él ahí está suficientemente preparado para hacer un juego que valga la pena? Sí. ¿Dónde estás, Pablito? ¿Cómo que dónde estoy? Si estoy con tu partida, ¿no? No te veo, desde luego. Ah, pues salta, porque se aburre entonces. Voy. Ya te voy a reiniciar el phone. ¡Ay! No, me ha acabado de entrar. Sí. Ahora sí me sales.",
    "peak_rel": 29.0,
    "cover": true,
    "cover_posts": true,
    "event": "",
-   "created_at": "2026-12-09T09:59:42.992927+00:00"
+   "created_at": "2026-12-09T09:59:42.992927+00:00",
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-09T20:03:00.000Z",
+    "youtube": "2026-12-10T16:00:00.000Z"
+   },
+   "desc_v": 2,
+   "queued_at": "2026-12-09T10:00:24.626188+00:00"
   }
- ],
- "queued": []
+ ]
 }
