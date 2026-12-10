@@ -17,7 +17,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Tengo 10 .000 puntos, voy a cogerle a XPEC. Que yo no he visto en mi vida, te lo juro por Dios, Pablo. Hostia. ¿Hay gente? Hombre, como que me he ido directo a por ellos tú. ¿Madre? Me han penetrado el ano. Te han abatido. No joda. Este no será tu fin. Hijo de puta es. Yo perdona, Pablo, por no tener más.",
@@ -30,8 +29,14 @@
    "reviewed": true,
    "line": "Iba a por XPEC con 10.000 puntos y acaba eliminado.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T19:01:00.000Z"
+   }
   },
   {
    "file": "2026-12-06-2951461501-04.mp4",
@@ -49,7 +54,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Esta llama... No, un puto reno encima de otro reno. Madre mía, qué seco, el espíritu. Vamos a volar. Otro cascamuflaje durante un tiempo para cargar. Está guapo eso. Y montitas. Yo creo que estoy... Vámonos. Vamos. Sí, porque por lo que sea Yo a veces te veo, Pablo, y te me pareces un poco al Emperador Pantatina.",
@@ -62,8 +66,14 @@
    "reviewed": true,
    "line": "Ve un reno encima de otro reno y dice que van a volar.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T20:03:00.000Z"
+   }
   },
   {
    "file": "2026-12-06-2951461501-06.mp4",
@@ -81,7 +91,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "La tormenta se ha decidido. ¿Y otro ahí? ¿Sabes que skin no era mandado, Juanlu? ¿Qué? ¿Cuál? La del pelo pincho, tío. ¿Pero eso la daban a toda la gente o qué? Te daban una aleatoria. Pues a mí no me han dado nada. ¿Y su bola? Me ha reviado uno allí, eh. ¡Ay, no! ¿Por qué? ¡Giomi! que te revistas en el arroz",
@@ -94,8 +103,14 @@
    "reviewed": true,
    "line": "Mientras cierra la tormenta, comenta que a él no le ha tocado ninguna skin.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-12T10:08:00.000Z"
+   }
   },
   {
    "file": "2026-12-06-2951461501-07.mp4",

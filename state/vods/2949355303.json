@@ -1,112 +1,6 @@
 {
  "processed": true,
- "pending": [
-  {
-   "file": "2026-12-04-2949355303-03.mp4",
-   "score": 9.0,
-   "start": 3273.9,
-   "end": 3325.5,
-   "game": "Fortnite",
-   "title": "momento raro en directo",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Vale, vale. Sí, hombre. Ay, su mola. Madre mía. ¿Qué dices? Creo que he visto la mayor. Hasta añade esta historia. ¿Por qué? Qué locura va a escoger, tío. ¿Dónde vas pegándole con las espadas ahí? No sé.",
-   "peak_rel": 35.1,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:16:15.454711+00:00",
-   "cover_v": 4,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-11T19:01:00.000Z"
-   },
-   "desc_v": 5,
-   "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
-   "ai": true,
-   "title_v": 2
-  },
-  {
-   "file": "2026-12-04-2949355303-04.mp4",
-   "score": 2.37,
-   "start": 4152.6,
-   "end": 4197.5,
-   "game": "Fortnite",
-   "title": "la pelea con polu",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "de nivel, no sé cuántas veces. que aquí tengo gente. ¿Puedes hacer frente a alguien? Hay cofres aquí para los plantes. ¡Vaya hombre! Polu eres un mierda tío, ¿te vas a hacer la pelea? ¿Me vienes a hacer una pelea? Mámate, que me estabas haciendo el pie.",
-   "peak_rel": 28.4,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:21:01.606627+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Polu me reta a una pelea en plena partida, con gente y cofres cerca.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-11T19:01:00.000Z"
-   }
-  },
-  {
-   "file": "2026-12-04-2949355303-07.mp4",
-   "score": 3.01,
-   "start": 7098.7,
-   "end": 7148.1,
-   "game": "Fortnite",
-   "title": "tienes gente",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Dámelo que te... Sober. Vaya, este en la molla te me dio el susto. Hostia, ¿y esto, joder? ¡Hostia! Ah, pero ¿qué cojones? ¡Ah, te estás moviendo las ranas, crees! Me cago en la puta. Tienes gente, tienes gente. Voy. Sienta aquí. Le quito. Hijo puta, ¿qué estamos? Va a... a una pequeña yuga, morón.",
-   "peak_rel": 30.3,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:33:57.246536+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Le avisan de que hay gente cerca y se mete de cabeza.",
-   "ai": true,
-   "desc_v": 0,
-   "title_v": 2
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-04-2949355303-01.mp4",
@@ -181,6 +75,119 @@
    "line": "Se queja de lo que acaba de pasar y se anima a seguir.",
    "ai": true,
    "title_v": 2
+  },
+  {
+   "file": "2026-12-04-2949355303-03.mp4",
+   "score": 9.0,
+   "start": 3273.9,
+   "end": 3325.5,
+   "game": "Fortnite",
+   "title": "momento raro en directo",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Vale, vale. Sí, hombre. Ay, su mola. Madre mía. ¿Qué dices? Creo que he visto la mayor. Hasta añade esta historia. ¿Por qué? Qué locura va a escoger, tío. ¿Dónde vas pegándole con las espadas ahí? No sé.",
+   "peak_rel": 35.1,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:16:15.454711+00:00",
+   "cover_v": 4,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T19:01:00.000Z",
+    "youtube": "2026-12-13T08:39:00.000Z"
+   },
+   "desc_v": 5,
+   "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
+   "ai": true,
+   "title_v": 2,
+   "queued_at": "2026-12-10T07:39:42.771705+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-04.mp4",
+   "score": 2.37,
+   "start": 4152.6,
+   "end": 4197.5,
+   "game": "Fortnite",
+   "title": "la pelea con polu",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "de nivel, no sé cuántas veces. que aquí tengo gente. ¿Puedes hacer frente a alguien? Hay cofres aquí para los plantes. ¡Vaya hombre! Polu eres un mierda tío, ¿te vas a hacer la pelea? ¿Me vienes a hacer una pelea? Mámate, que me estabas haciendo el pie.",
+   "peak_rel": 28.4,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:21:01.606627+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Polu me reta a una pelea en plena partida, con gente y cofres cerca.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T19:01:00.000Z",
+    "youtube": "2026-12-13T19:44:00.000Z"
+   },
+   "queued_at": "2026-12-10T07:39:42.771733+00:00"
+  },
+  {
+   "file": "2026-12-04-2949355303-07.mp4",
+   "score": 3.01,
+   "start": 7098.7,
+   "end": 7148.1,
+   "game": "Fortnite",
+   "title": "tienes gente",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Dámelo que te... Sober. Vaya, este en la molla te me dio el susto. Hostia, ¿y esto, joder? ¡Hostia! Ah, pero ¿qué cojones? ¡Ah, te estás moviendo las ranas, crees! Me cago en la puta. Tienes gente, tienes gente. Voy. Sienta aquí. Le quito. Hijo puta, ¿qué estamos? Va a... a una pequeña yuga, morón.",
+   "peak_rel": 30.3,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:33:57.246536+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Le avisan de que hay gente cerca y se mete de cabeza.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T16:00:00.000Z",
+    "youtube": "2026-12-14T05:48:00.000Z"
+   },
+   "queued_at": "2026-12-10T07:39:42.771736+00:00"
   }
  ]
 }
