@@ -302,6 +302,39 @@
    "event": "muerte",
    "title_v": 2,
    "created_at": "2026-12-11T20:55:04.695970+00:00"
+  },
+  {
+   "file": "2026-12-11-2955654399-10.mp4",
+   "score": 0.0,
+   "start": 6063.0,
+   "end": 6109.5,
+   "game": "Fortnite",
+   "title": "directo en negro",
+   "caption": "Jugando con Luna, el directo se ve en negro y no puede descargar 57 GB. #Fortnite #Directo #PantallaNegra #Streaming #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#Directo",
+    "#PantallaNegra",
+    "#Streaming",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Jugando con Luna, el directo se ve en negro y no puede descargar 57 GB.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Jugar con Luna. El puto mierda del counter no me deja transmitirlo, ¿por qué, tío? Yo como que ahora mismo no puedo descargar 57 GB. ¿Por qué? Por lo que sea. 200 puntos de sorbito de tolo loco. Introducción. Te digo pues 100 .000 puntos y cierras directo. Hay que ahorrar, hay que ahorrar. Todo el día que abra directo y me cierres, ¿no? ¿Por qué se ve negro, tío?",
+   "peak_rel": 30.0,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:57:58.043109+00:00"
   }
  ],
  "queued": []
