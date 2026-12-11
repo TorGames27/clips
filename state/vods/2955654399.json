@@ -138,6 +138,38 @@
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T20:24:50.340164+00:00"
+  },
+  {
+   "file": "2026-12-11-2955654399-05.mp4",
+   "score": 7.45,
+   "start": 4671.1,
+   "end": 4723.6,
+   "game": "Fortnite",
+   "title": "partida en directo",
+   "caption": "Se menciona a Thor y el streamer habla de esperar a que se cojan solas, pero la transcripción no deja claro qué pasa. #fortnite #fortnitees #directo #twitch #TorGames27 #gaming #clips",
+   "hashtags": [
+    "#fortnite",
+    "#fortnitees",
+    "#directo",
+    "#twitch",
+    "#TorGames27",
+    "#gaming",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Se menciona a Thor y el streamer habla de esperar a que se cojan solas, pero la transcripción no deja claro qué pasa.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Quedó un pedazo, quedó un pedazo de... ¡Dios! Mira lo que he dicho. Qué bueno, ¿eh? ¿Qué cojones con el papa? ¿Se ven otros? A ver. Thor. No, es que me va a matar. Yo me alargaba de ahí, ¿eh? Sí, yo. ¿No hay alguna forma de que me pueda llevar? Es que no me pierda la jeta, voy a esperar a que se cojan solas. Os río a vosotros dos y que le den por culo a Tor. Gracias. Sí, es que déjale quieto.",
+   "peak_rel": 31.9,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "muerte",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:31:06.888797+00:00"
   }
  ],
  "queued": []
