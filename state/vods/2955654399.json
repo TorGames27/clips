@@ -22,7 +22,6 @@
    "ai": true,
    "line": "Critica una voz de IA que le parece mala y se pregunta para qué quiere una gráfica si juega al Doki Doki.",
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Ah, la vuestra. No, sí. Sí, porque de DR8 creo que no existe. La vuestra se va de DR8. A ver, la sé de 6 .000, lo que nos presenta. 6 .000... A ver, como una IA de una china. Yo le pondría una pantallita y hay un voz de IA que te enciende a hablar y decir cosas. Un voz de una asida. En plan, ¿por qué coño tienes una tarjeta gráfica de la hostia si te has dedicado a jugar al Doki Doki? Eh, respeto a ese juego. No respeto a ese juego, eh.",
@@ -32,7 +31,14 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:12:34.595905+00:00"
+   "created_at": "2026-12-11T20:12:34.595905+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T08:34:00.000Z"
+   },
+   "desc_v": 5
   }
  ],
  "queued": []
