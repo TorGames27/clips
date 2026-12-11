@@ -170,6 +170,39 @@
    "event": "muerte",
    "title_v": 2,
    "created_at": "2026-12-11T20:31:06.888797+00:00"
+  },
+  {
+   "file": "2026-12-11-2955654399-06.mp4",
+   "score": 0.0,
+   "start": 7599.3,
+   "end": 7641.5,
+   "game": "Fall Guys",
+   "title": "discusión en directo",
+   "caption": "Discusión sobre si dos cosas son lo mismo, con algún insulto de por medio. #FallGuys #Directo #Discusión #Clip #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#FallGuys",
+    "#Directo",
+    "#Discusión",
+    "#Clip",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Discusión sobre si dos cosas son lo mismo, con algún insulto de por medio.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "No, que no puede ser. Que no es lo mismo la Rank Club, no. Que no puede ser GDDR6, Rusli, que se lo está vendiendo a dos informáticos, tío. Vamos a ver, pero si yo también estoy informado de capayasas Ya, pero lo dejaste, subnormal No lo dejé, lo puse encima, gracias No lo has terminado, por eso no lo sabes Pero que es diferente, tío Si yo te meto un puñetazo y te meto una patada, también es diferente Pero la hostia te la llevas Ahora googleamos Como dirían los yayos El yayo",
+   "peak_rel": 25.7,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:36:51.422277+00:00"
   }
  ],
  "queued": []
