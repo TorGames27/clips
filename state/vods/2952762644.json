@@ -54,7 +54,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "¿Dónde están? Justo más, malo. Hostia, no he muerto. Por primera vez no he muerto. Cuidado, cuidado que... Le tienes a tiro, eh. Infinito de mayor nivel eliminado. Ahí está, Juanlu, ve y me corre. Mira los infinitos. Todos los infinitos eliminados. Todos los infinitos eliminados. Ahora tiro yo una cosa que tenía aquí, escudo. Vale. Coga la corona.",
@@ -67,8 +66,14 @@
    "reviewed": true,
    "line": "Elimina a los infinitos de mayor nivel y se lleva la corona.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T10:08:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952762644-08.mp4",
@@ -86,7 +91,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Tengo nada, pero ni ahora, ni ahora, ni ahora, ni ahora. Porque, tío, me cago en sus muertos. ¡Acho! Por todos lados. ¡Vos sus muertos a caballo! Me cago en su puta madre la gorda. A un piso, un botán y el Rodri. A esto dale que te vengan por detrás también, eh.",
@@ -99,8 +103,14 @@
    "reviewed": true,
    "line": "Se queda sin nada y le atacan por todos lados, también por detrás.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T11:40:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952762644-12.mp4",
@@ -118,7 +128,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Te hostias, tú. ¿Qué coño se ha metido? Pero está ahí, yo creo. Infinito eliminado. ¡Eh! ¡Huálus, Huálus, en el árbol! ¿Dónde está? Aquí encima del árbol. Me ha reventado, ¿eh? Toma. La bombona de Butami. Tía, pero no tiene nada más. No, creo que se recupera solo con la bombona, antes no he recuperado yo, ah no,",
@@ -131,8 +140,14 @@
    "reviewed": true,
    "line": "Infinito cae eliminado y Huálus aparece en el árbol. Lo reventan y se recupera con la bombona de Butami.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T20:03:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952762644-13.mp4",

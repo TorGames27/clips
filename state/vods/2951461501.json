@@ -2,148 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-06-2951461501-07.mp4",
-   "score": 6.48,
-   "start": 1362,
-   "end": 1406.5,
-   "game": "Fortnite",
-   "title": "matar infinitos, poca xp",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Va el otro también para allá. Te ha abatido un infinito. Un infinito era, tío. Este no será tu fin. Levante. Vuelve y deténlo. Eso hay que matarlo, tío, eso. Matando infinitos no dan mucha experiencia.",
-   "peak_rel": 28,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:43:51.334309+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Un infinito le abate, se levanta para ir a por él y comenta que matar infinitos da poca experiencia.",
-   "ai": true,
-   "desc_v": 0,
-   "title_v": 2
-  },
-  {
-   "file": "2026-12-06-2951461501-08.mp4",
-   "score": 6.86,
-   "start": 1880.7,
-   "end": 1920.5,
-   "game": "Fortnite",
-   "title": "otra vuelta a la sala",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "¿Por qué te entran a la porno? Te han abatido. ¿Quieres volver a intentarlo? Cambiamos aquí, vamos a la sala.",
-   "peak_rel": 23.3,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:49:17.891504+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Lo eliminan, cambian de sala y se disponen a intentarlo de nuevo.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-11T16:00:00.000Z"
-   }
-  },
-  {
-   "file": "2026-12-06-2951461501-09.mp4",
-   "score": 2.04,
-   "start": 2358.8,
-   "end": 2403.5,
-   "game": "Fortnite",
-   "title": "dos balas, uno al suelo",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Vámonos, vámonos que viene gente. Vámonos, vámonos que viene gente. Digo, me voy a apuntar. ¡Epa, epa, epa, epa, epa, epa, epa! Va, qué guapo está el apuntar ahora, tío. ¿Te dices el qué? Qué guapo está el apuntar. Mira, ya hay gente. Toma, va a dejarlo, que bueno que tantas balas estoy dando, ¿eh? Yo que tengo dos balas estoy dando, yo. La increíble cantidad de cero, ¿eh? Toma, uno al suelo.",
-   "peak_rel": 28.2,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:55:05.043660+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Le llega gente con dos balas y consigue tumbar a uno.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-12T15:00:00.000Z"
-   }
-  },
-  {
-   "file": "2026-12-06-2951461501-10.mp4",
-   "score": 3.14,
-   "start": 2890.4,
-   "end": 2935.5,
-   "game": "Fortnite",
-   "title": "ostiazo en la cabeza",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Le he metido un ostiazo en la cabeza. Que se han muerto dos. Venga, infinito, chaval. Madre, que se me ha puesto el estil rosa, tío. Mira que rosa, tío. Y ahora ha continuado la partida. De verdad. ¿Y nosotros qué ganamos con el infinito? Vitoria, ya está. ¿Y nosotros qué ganamos? ¿Vamos con el loot que llevábamos? Sí. El puto saltito es más que suerte.",
-   "peak_rel": 28.6,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T11:00:59.813934+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Le mete un headshot a un rival, se mueren dos y la partida sigue.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-12T18:38:00.000Z"
-   }
-  },
-  {
    "file": "2026-12-06-2951461501-11.mp4",
    "score": 7.29,
    "start": 3243.2,
@@ -332,6 +190,150 @@
     "youtube": "2026-12-15T05:19:00.000Z"
    },
    "queued_at": "2026-12-11T02:38:52.292190+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-07.mp4",
+   "score": 6.48,
+   "start": 1362,
+   "end": 1406.5,
+   "game": "Fortnite",
+   "title": "matar infinitos, poca xp",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Va el otro también para allá. Te ha abatido un infinito. Un infinito era, tío. Este no será tu fin. Levante. Vuelve y deténlo. Eso hay que matarlo, tío, eso. Matando infinitos no dan mucha experiencia.",
+   "peak_rel": 28,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:43:51.334309+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Un infinito le abate, se levanta para ir a por él y comenta que matar infinitos da poca experiencia.",
+   "ai": true,
+   "desc_v": 0,
+   "title_v": 2,
+   "queued_at": "2026-12-11T19:32:24.170220+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-08.mp4",
+   "score": 6.86,
+   "start": 1880.7,
+   "end": 1920.5,
+   "game": "Fortnite",
+   "title": "otra vuelta a la sala",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "¿Por qué te entran a la porno? Te han abatido. ¿Quieres volver a intentarlo? Cambiamos aquí, vamos a la sala.",
+   "peak_rel": 23.3,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:49:17.891504+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Lo eliminan, cambian de sala y se disponen a intentarlo de nuevo.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-11T16:00:00.000Z",
+    "youtube": "2026-12-14T19:30:00.000Z"
+   },
+   "queued_at": "2026-12-11T19:32:24.170251+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-09.mp4",
+   "score": 2.04,
+   "start": 2358.8,
+   "end": 2403.5,
+   "game": "Fortnite",
+   "title": "dos balas, uno al suelo",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Vámonos, vámonos que viene gente. Vámonos, vámonos que viene gente. Digo, me voy a apuntar. ¡Epa, epa, epa, epa, epa, epa, epa! Va, qué guapo está el apuntar ahora, tío. ¿Te dices el qué? Qué guapo está el apuntar. Mira, ya hay gente. Toma, va a dejarlo, que bueno que tantas balas estoy dando, ¿eh? Yo que tengo dos balas estoy dando, yo. La increíble cantidad de cero, ¿eh? Toma, uno al suelo.",
+   "peak_rel": 28.2,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:55:05.043660+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Le llega gente con dos balas y consigue tumbar a uno.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-12T15:00:00.000Z",
+    "youtube": "2026-12-15T05:19:00.000Z"
+   },
+   "queued_at": "2026-12-11T19:32:24.170253+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-10.mp4",
+   "score": 3.14,
+   "start": 2890.4,
+   "end": 2935.5,
+   "game": "Fortnite",
+   "title": "ostiazo en la cabeza",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Le he metido un ostiazo en la cabeza. Que se han muerto dos. Venga, infinito, chaval. Madre, que se me ha puesto el estil rosa, tío. Mira que rosa, tío. Y ahora ha continuado la partida. De verdad. ¿Y nosotros qué ganamos con el infinito? Vitoria, ya está. ¿Y nosotros qué ganamos? ¿Vamos con el loot que llevábamos? Sí. El puto saltito es más que suerte.",
+   "peak_rel": 28.6,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T11:00:59.813934+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Le mete un headshot a un rival, se mueren dos y la partida sigue.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-12T18:38:00.000Z",
+    "youtube": "2026-12-16T05:54:00.000Z"
+   },
+   "queued_at": "2026-12-11T19:32:24.170255+00:00"
   }
  ]
 }
