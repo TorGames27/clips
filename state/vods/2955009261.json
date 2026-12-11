@@ -264,6 +264,39 @@
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:50:14.324655+00:00"
+  },
+  {
+   "file": "2026-12-10-2955009261-09.mp4",
+   "score": 0.0,
+   "start": 2640.5,
+   "end": 2690.0,
+   "game": "Fortnite",
+   "title": "la pitoneta",
+   "caption": "Van a por un chaval que está solo reanimando y la cosa se desmadra. #Fortnite #FortniteClips #Furgoneta #Reanimar #Directo #TorGames27 #gaming #twitch",
+   "hashtags": [
+    "#Fortnite",
+    "#FortniteClips",
+    "#Furgoneta",
+    "#Reanimar",
+    "#Directo",
+    "#TorGames27",
+    "#gaming",
+    "#twitch"
+   ],
+   "ai": true,
+   "line": "Van a por un chaval que está solo reanimando y la cosa se desmadra.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Te voy a echar los albicones, ¿puedo? Están ahí. Con una coger ventaja, yo creo. Es la furgoneta, tío. Sí, la pitoneta. Vamos a por ese chaval porque es que está solo. Va a reanimar. Por eso se va a llevar a... Vámonos. Ah, pues no me jodas. ¡No! ¡Pero qué locura es esta!",
+   "peak_rel": 31.5,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T03:56:01.344382+00:00"
   }
  ],
  "queued": []
