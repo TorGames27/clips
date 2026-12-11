@@ -1,0 +1,39 @@
+{
+ "processed": false,
+ "pending": [
+  {
+   "file": "2026-12-11-2955654399-01.mp4",
+   "score": 0.0,
+   "start": 7703.0,
+   "end": 7744.5,
+   "game": "Fall Guys",
+   "title": "opinión sobre la ia",
+   "caption": "Critica una voz de IA que le parece mala y se pregunta para qué quiere una gráfica si juega al Doki Doki. #FallGuys #Directo #Clip #IA #DokiDoki #TorGames27 #gaming #twitch",
+   "hashtags": [
+    "#FallGuys",
+    "#Directo",
+    "#Clip",
+    "#IA",
+    "#DokiDoki",
+    "#TorGames27",
+    "#gaming",
+    "#twitch"
+   ],
+   "ai": true,
+   "line": "Critica una voz de IA que le parece mala y se pregunta para qué quiere una gráfica si juega al Doki Doki.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Ah, la vuestra. No, sí. Sí, porque de DR8 creo que no existe. La vuestra se va de DR8. A ver, la sé de 6 .000, lo que nos presenta. 6 .000... A ver, como una IA de una china. Yo le pondría una pantallita y hay un voz de IA que te enciende a hablar y decir cosas. Un voz de una asida. En plan, ¿por qué coño tienes una tarjeta gráfica de la hostia si te has dedicado a jugar al Doki Doki? Eh, respeto a ese juego. No respeto a ese juego, eh.",
+   "peak_rel": 25.0,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:12:34.595905+00:00"
+  }
+ ],
+ "queued": []
+}
