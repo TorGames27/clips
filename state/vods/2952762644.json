@@ -17,7 +17,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "¡Hostia! No. No, no. ¿Te acuerdas de los pedazos de cacetines de pingüe? Ah, tienes un tequín, no vas a usar. Te pillo por ello. Me has robado la tía. ¡Joder, puta! ¡Me has robado la tía! Las dos.",
@@ -30,8 +29,14 @@
    "reviewed": true,
    "line": "Le roban la tía, las dos, y se queja en directo.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T08:40:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952762644-06.mp4",
