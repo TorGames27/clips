@@ -132,6 +132,39 @@
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:27:17.771223+00:00"
+  },
+  {
+   "file": "2026-12-10-2955009261-05.mp4",
+   "score": 0.0,
+   "start": 4759.0,
+   "end": 4803.3,
+   "game": "Fortnite",
+   "title": "esto es mi niño",
+   "caption": "Encuentra una escopeta azul, intenta coger altura y acaba recibiendo disparos sin saber desde dónde. #Fortnite #Directo #Escopeta #Tiroteo #FortniteEspaña #TorGames27 #gaming #twitch",
+   "hashtags": [
+    "#Fortnite",
+    "#Directo",
+    "#Escopeta",
+    "#Tiroteo",
+    "#FortniteEspaña",
+    "#TorGames27",
+    "#gaming",
+    "#twitch"
+   ],
+   "ai": true,
+   "line": "Encuentra una escopeta azul, intenta coger altura y acaba recibiendo disparos sin saber desde dónde.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "¿Eso es una escopeta azul? No, no, esto es mi niño. Esto es mi niño. ¿Aquí hay gente? ¿Cogemos altura o qué? Sí. Cuidado, no te tires por el texto. ¿Dónde están? Me saltan aquella dirección los disparos. Me están disparando.",
+   "peak_rel": 27.0,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T03:33:13.260887+00:00"
   }
  ],
  "queued": []
