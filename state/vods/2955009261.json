@@ -1,0 +1,39 @@
+{
+ "processed": false,
+ "pending": [
+  {
+   "file": "2026-12-10-2955009261-01.mp4",
+   "score": 0.0,
+   "start": 3371.1,
+   "end": 3400.0,
+   "game": "Fortnite",
+   "title": "cómo sigue vivo",
+   "caption": "El rival sigue vivo con 50 de vida tras recibir 219 de daño con el subfusil. #Fortnite #FortniteBR #Directo #Subfusil #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#FortniteBR",
+    "#Directo",
+    "#Subfusil",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "El rival sigue vivo con 50 de vida tras recibir 219 de daño con el subfusil.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "No, porque viene Silvia. Ah, muy bien. Me voy a viciar igual. No te dejas estos amigos. Pero vale, tiene 250 de vida, pero es que le he reventado primero con el sufusil y al bajar le he metido 219. Me explicas cómo sigue vivo, encima con 50 de vida. Es que de verdad,",
+   "peak_rel": 12.0,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T03:09:45.382215+00:00"
+  }
+ ],
+ "queued": []
+}
