@@ -269,6 +269,39 @@
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T20:49:59.726331+00:00"
+  },
+  {
+   "file": "2026-12-11-2955654399-09.mp4",
+   "score": 0.0,
+   "start": 5787.0,
+   "end": 5832.1,
+   "game": "Fortnite",
+   "title": "no somos suficientes",
+   "caption": "Falla con la escopeta mientras huye de otro enemigo y dice que no son suficientes. #Fortnite #FortniteEspaña #Directo #Escopeta #Huida #TorGames27 #gaming #twitch",
+   "hashtags": [
+    "#Fortnite",
+    "#FortniteEspaña",
+    "#Directo",
+    "#Escopeta",
+    "#Huida",
+    "#TorGames27",
+    "#gaming",
+    "#twitch"
+   ],
+   "ai": true,
+   "line": "Falla con la escopeta mientras huye de otro enemigo y dice que no son suficientes.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "¡No, permiso! ¡Ahí viene otro! ¡Nate! ¡Opa! Tremenda huida, tú. ¡Qué asco de escopeta, tío! Si fallas es que te harás cuatro años, tío. Me despido, tío. No me despiden. Adiós ya. Nos vamos unas carreras, tío. Ahí me renta, eh. Pero es que no somos suficientes.",
+   "peak_rel": 28.0,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "muerte",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:55:04.695970+00:00"
   }
  ],
  "queued": []
