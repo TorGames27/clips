@@ -231,6 +231,39 @@
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:44:13.405536+00:00"
+  },
+  {
+   "file": "2026-12-10-2955009261-08.mp4",
+   "score": 0.0,
+   "start": 2888.1,
+   "end": 2932.5,
+   "game": "Fortnite",
+   "title": "el pepaino sigue vivo",
+   "caption": "El Pepaino sigue vivo, hay una compra especial y las armas infinitas son la hostia. #Fortnite #ArmasInfinitas #Directo #TorGames #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#ArmasInfinitas",
+    "#Directo",
+    "#TorGames",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "El Pepaino sigue vivo, hay una compra especial y las armas infinitas son la hostia.",
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Nami Suat. El Pepaino sigue vivo, tío. ¿Se joda? Es mal. Tío, hay un comprespecial aquí. Oh no, mis ocho chachaleos. Ya, si las armas infinitas son la hostia, tío.",
+   "peak_rel": 27.9,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T03:50:14.324655+00:00"
   }
  ],
  "queued": []
