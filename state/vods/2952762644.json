@@ -2,43 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952762644-05.mp4",
-   "score": 9.67,
-   "start": 1635.1,
-   "end": 1677.3,
-   "game": "Fortnite",
-   "title": "me robaron la tía",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "¡Hostia! No. No, no. ¿Te acuerdas de los pedazos de cacetines de pingüe? Ah, tienes un tequín, no vas a usar. Te pillo por ello. Me has robado la tía. ¡Joder, puta! ¡Me has robado la tía! Las dos.",
-   "peak_rel": 24.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:17:31.047418+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Le roban la tía, las dos, y se queja en directo.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-13T08:40:00.000Z"
-   }
-  },
-  {
    "file": "2026-12-08-2952762644-06.mp4",
    "score": 4.73,
    "start": 1731.5,
@@ -202,7 +165,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "a lo mejor no, a lo mejor ya. Tienes que hacer una pausa de Fortnite. ¿Cómo te has matado? Se me ha matado a uno y me ha venido el otro por detrás. Bueno, casi que me ha matado. ¿Lo dejamos un rato o qué? Es que no sé por qué has callado ahí. ¿Tienes una manía con caer en sitio separado? ¿Cómo me dices que no a esto? Hombre, si caemos en una fibra no caigas a la misma casa que yo, pero si caemos en un sitio evidentemente no te vayas a una torre que está a 4 kilómetros.",
@@ -215,8 +177,14 @@
    "reviewed": true,
    "line": "Lo matan a uno, le viene otro por detrás y luego se queja de que su compañero cae en sitio separado y se va a una torre a 4 kilómetros.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T12:22:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952762644-16.mp4",
@@ -234,7 +202,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "¿Te has escuchado como... no te has saltado como los pies o algo así? No sé. A ver si van a estar en esta mierda. ¿Tienes una bomba para tirar aquí? ¿Dónde? ¿Aquí? En ese arbusto. A ver si te van a estar coliendo. ¡Ay! ¡Está mutocado uno detrás del árbol! ¡Vamos, no me jodas! ¡Si he tirado la bomba! ¡Si he tirado la bomba! Y te han saltado. Paso, tío. ¿Paramos un rato? Sí, sí. Voy a ver cómo hacen los clips eso.",
@@ -247,8 +214,14 @@
    "reviewed": true,
    "line": "Lanza una bomba al arbusto y un rival le salta desde detrás del árbol.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T20:03:00.000Z"
+   }
   }
  ],
  "queued": [
@@ -359,6 +332,44 @@
    "line": "Avisa de que sube un vídeo a Twitch a las 12 y otro a TikTok a las 2, y cuenta que tras una entrevista con una empresa británica le han dicho que cuentan con él.",
    "ai": true,
    "title_v": 2
+  },
+  {
+   "file": "2026-12-08-2952762644-05.mp4",
+   "score": 9.67,
+   "start": 1635.1,
+   "end": 1677.3,
+   "game": "Fortnite",
+   "title": "me robaron la tía",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "¡Hostia! No. No, no. ¿Te acuerdas de los pedazos de cacetines de pingüe? Ah, tienes un tequín, no vas a usar. Te pillo por ello. Me has robado la tía. ¡Joder, puta! ¡Me has robado la tía! Las dos.",
+   "peak_rel": 24.9,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:17:31.047418+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Le roban la tía, las dos, y se queja en directo.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T08:40:00.000Z",
+    "youtube": "2026-12-17T16:00:00.000Z"
+   },
+   "queued_at": "2026-12-13T04:25:48.062901+00:00"
   }
  ]
 }

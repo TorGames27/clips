@@ -1,44 +1,6 @@
 {
  "processed": true,
- "pending": [
-  {
-   "file": "2026-12-06-2951461501-11.mp4",
-   "score": 7.29,
-   "start": 3243.2,
-   "end": 3289.5,
-   "game": "Fortnite",
-   "title": "disparos por detrás",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Los creosos van los dos mismos. Corre, que nos disparan. La tormenta se ha dividido. ¿Dónde nos han disparado? Eh, adelante. ¡Piome! ¡Madre de caña está por detrás, Pablo! Bueno. Es hora de alzarse de nuevo.",
-   "peak_rel": 29.8,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T11:06:38.567604+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Nos disparan, la tormenta se divide y nos atacan por detrás, así que volvemos a levantarnos.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-12T20:03:00.000Z"
-   }
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-06-2951461501-01.mp4",
@@ -334,6 +296,44 @@
     "youtube": "2026-12-16T05:54:00.000Z"
    },
    "queued_at": "2026-12-11T19:32:24.170255+00:00"
+  },
+  {
+   "file": "2026-12-06-2951461501-11.mp4",
+   "score": 7.29,
+   "start": 3243.2,
+   "end": 3289.5,
+   "game": "Fortnite",
+   "title": "disparos por detrás",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Los creosos van los dos mismos. Corre, que nos disparan. La tormenta se ha dividido. ¿Dónde nos han disparado? Eh, adelante. ¡Piome! ¡Madre de caña está por detrás, Pablo! Bueno. Es hora de alzarse de nuevo.",
+   "peak_rel": 29.8,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T11:06:38.567604+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Nos disparan, la tormenta se divide y nos atacan por detrás, así que volvemos a levantarnos.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-12T20:03:00.000Z",
+    "youtube": "2026-12-16T20:37:00.000Z"
+   },
+   "queued_at": "2026-12-13T04:25:48.062873+00:00"
   }
  ]
 }
