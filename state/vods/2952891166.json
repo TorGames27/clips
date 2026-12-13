@@ -90,7 +90,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Madre mía, batalla de inválidos, tío. Vamos. Hay otro, hay otro. Pablo, tengo sorbetes, tómate los tiros y que... Calla, calla, calla. Me cago en la puta, Juanlu. No me hables cuando estoy en combate, tío. Lo peor es que era todo para ayudarte.",
@@ -103,8 +102,14 @@
    "reviewed": true,
    "line": "En plena pelea, Juanlu le habla y el streamer le pide que no lo haga mientras intenta ayudar a Pablo.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-15T10:08:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952891166-07.mp4",
@@ -122,7 +127,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Ah. ¿Qué ha pasado? No, tío, que me quedo sin balas justo y estaba matando un tío. Odio, tío, estoy odiando Fortnite, ¿eh? No sé, hay los huevos, porque cuando los disparas tú no les quitas nada pero cuando te meten en una hostia a ti",
@@ -135,8 +139,14 @@
    "reviewed": true,
    "line": "Se queda sin balas mientras remataba a un rival y se queja de que disparar no les quita nada, pero a él sí le hacen daño.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-15T20:03:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952891166-09.mp4",
@@ -154,7 +164,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "que tenemos ventaja sobre ellos. Qué muchacho le metió a uno. Vente conmigo, vente conmigo. Está aquí, viene uno, Carlos. Fuera. Vámonos fuera, vente para acá, cuando puedas, eh. Cúbreme. No puedo, Juanlu. Dime que le mata. Estamos tocado. Ahí está.",
@@ -167,8 +176,14 @@
    "reviewed": true,
    "line": "Aparece Carlos y se retiran con poca vida, pidiendo cobertura a Juanlu, que no puede dársela.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-15T21:58:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952891166-11.mp4",
@@ -186,7 +201,6 @@
     "#clips"
    ],
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Hemos podido hacer algo. Gracias a mi cholla. Necesitaría Hostia puta, estamos jodidos, ¿eh? Por lo que sea. Vámonos. ¡Pablo Gulles!",
@@ -199,8 +213,14 @@
    "reviewed": true,
    "line": "Dice que han conseguido algo gracias a su cabeza, pero que están jodidos, y dice que se vayan.",
    "ai": true,
-   "desc_v": 0,
-   "title_v": 2
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-16T05:37:00.000Z"
+   }
   },
   {
    "file": "2026-12-08-2952891166-14.mp4",

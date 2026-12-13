@@ -2,80 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952762644-06.mp4",
-   "score": 4.73,
-   "start": 1731.5,
-   "end": 1781.8,
-   "game": "Fortnite",
-   "title": "la corona",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "¿Dónde están? Justo más, malo. Hostia, no he muerto. Por primera vez no he muerto. Cuidado, cuidado que... Le tienes a tiro, eh. Infinito de mayor nivel eliminado. Ahí está, Juanlu, ve y me corre. Mira los infinitos. Todos los infinitos eliminados. Todos los infinitos eliminados. Ahora tiro yo una cosa que tenía aquí, escudo. Vale. Coga la corona.",
-   "peak_rel": 33.5,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:22:28.326078+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Elimina a los infinitos de mayor nivel y se lleva la corona.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-13T10:08:00.000Z"
-   }
-  },
-  {
-   "file": "2026-12-08-2952762644-08.mp4",
-   "score": 4.09,
-   "start": 2060.1,
-   "end": 2095.5,
-   "game": "Fortnite",
-   "title": "rodeado y sin nada",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Tengo nada, pero ni ahora, ni ahora, ni ahora, ni ahora. Porque, tío, me cago en sus muertos. ¡Acho! Por todos lados. ¡Vos sus muertos a caballo! Me cago en su puta madre la gorda. A un piso, un botán y el Rodri. A esto dale que te vengan por detrás también, eh.",
-   "peak_rel": 18.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:31:52.830240+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Se queda sin nada y le atacan por todos lados, también por detrás.",
-   "ai": true,
-   "desc_v": 5,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-13T11:40:00.000Z"
-   }
-  },
-  {
    "file": "2026-12-08-2952762644-12.mp4",
    "score": 2.75,
    "start": 3075.5,
@@ -370,6 +296,82 @@
     "youtube": "2026-12-17T16:00:00.000Z"
    },
    "queued_at": "2026-12-13T04:25:48.062901+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-06.mp4",
+   "score": 4.73,
+   "start": 1731.5,
+   "end": 1781.8,
+   "game": "Fortnite",
+   "title": "la corona",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "¿Dónde están? Justo más, malo. Hostia, no he muerto. Por primera vez no he muerto. Cuidado, cuidado que... Le tienes a tiro, eh. Infinito de mayor nivel eliminado. Ahí está, Juanlu, ve y me corre. Mira los infinitos. Todos los infinitos eliminados. Todos los infinitos eliminados. Ahora tiro yo una cosa que tenía aquí, escudo. Vale. Coga la corona.",
+   "peak_rel": 33.5,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:22:28.326078+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Elimina a los infinitos de mayor nivel y se lleva la corona.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T10:08:00.000Z",
+    "youtube": "2026-12-17T19:27:00.000Z"
+   },
+   "queued_at": "2026-12-13T21:33:18.882048+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-08.mp4",
+   "score": 4.09,
+   "start": 2060.1,
+   "end": 2095.5,
+   "game": "Fortnite",
+   "title": "rodeado y sin nada",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Tengo nada, pero ni ahora, ni ahora, ni ahora, ni ahora. Porque, tío, me cago en sus muertos. ¡Acho! Por todos lados. ¡Vos sus muertos a caballo! Me cago en su puta madre la gorda. A un piso, un botán y el Rodri. A esto dale que te vengan por detrás también, eh.",
+   "peak_rel": 18.9,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:31:52.830240+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Se queda sin nada y le atacan por todos lados, también por detrás.",
+   "ai": true,
+   "desc_v": 5,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T11:40:00.000Z",
+    "youtube": "2026-12-18T14:46:00.000Z"
+   },
+   "queued_at": "2026-12-13T21:33:18.882076+00:00"
   }
  ]
 }
