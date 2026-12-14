@@ -27,16 +27,17 @@
    "created_at": "2026-12-09T10:51:51.970228+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Infinito cae eliminado y Huálus aparece en el árbol. Lo reventan y se recupera con la bombona de Butami.",
+   "line": "Infinito cae y a mí me revientan con la bombona de butami.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-13T20:03:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952762644-13.mp4",
@@ -64,16 +65,17 @@
    "created_at": "2026-12-09T10:56:29.523278+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Elimina a varios infinitos y descubre que uno de ellos es un bot.",
+   "line": "Eliminé a todo el escuadrón de infinitos; uno era un bot.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-14T10:08:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952762644-15.mp4",
@@ -101,16 +103,17 @@
    "created_at": "2026-12-09T11:05:55.760948+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Lo matan a uno, le viene otro por detrás y luego se queja de que su compañero cae en sitio separado y se va a una torre a 4 kilómetros.",
+   "line": "Casi me matan por detrás y luego me preguntan por caer separados.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-14T12:22:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952762644-16.mp4",
@@ -138,16 +141,17 @@
    "created_at": "2026-12-09T11:10:11.123328+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Lanza una bomba al arbusto y un rival le salta desde detrás del árbol.",
+   "line": "Tiré la bomba, pero el rival detrás del árbol saltó.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-14T20:03:00.000Z"
-   }
+   },
+   "line_v": 2
   }
  ],
  "queued": [
@@ -283,9 +287,9 @@
    "created_at": "2026-12-09T10:17:31.047418+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Le roban la tía, las dos, y se queja en directo.",
+   "line": "Me has robado la tía. Las dos.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -295,7 +299,8 @@
     "tiktok": "2026-12-13T08:40:00.000Z",
     "youtube": "2026-12-17T16:00:00.000Z"
    },
-   "queued_at": "2026-12-13T04:25:48.062901+00:00"
+   "queued_at": "2026-12-13T04:25:48.062901+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952762644-06.mp4",
@@ -321,9 +326,9 @@
    "created_at": "2026-12-09T10:22:28.326078+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Elimina a los infinitos de mayor nivel y se lleva la corona.",
+   "line": "Eliminé a todos los infinitos y, por primera vez, no morí.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -333,7 +338,8 @@
     "tiktok": "2026-12-13T10:08:00.000Z",
     "youtube": "2026-12-17T19:27:00.000Z"
    },
-   "queued_at": "2026-12-13T21:33:18.882048+00:00"
+   "queued_at": "2026-12-13T21:33:18.882048+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952762644-08.mp4",
@@ -359,9 +365,9 @@
    "created_at": "2026-12-09T10:31:52.830240+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Se queda sin nada y le atacan por todos lados, también por detrás.",
+   "line": "Rodeado y sin nada, me vienen por todos lados.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -371,7 +377,8 @@
     "tiktok": "2026-12-13T11:40:00.000Z",
     "youtube": "2026-12-18T14:46:00.000Z"
    },
-   "queued_at": "2026-12-13T21:33:18.882076+00:00"
+   "queued_at": "2026-12-13T21:33:18.882076+00:00",
+   "line_v": 2
   }
  ]
 }

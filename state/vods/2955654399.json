@@ -20,7 +20,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Critica una voz de IA que le parece mala y se pregunta para qué quiere una gráfica si juega al Doki Doki.",
+   "line": "Opino sobre la IA y critico un asistente de voz con pantallita.",
    "targets": [
     "youtube"
    ],
@@ -38,7 +38,8 @@
    "due": {
     "tiktok": "2026-12-14T08:34:00.000Z"
    },
-   "desc_v": 5
+   "desc_v": 0,
+   "line_v": 2
   },
   {
    "file": "2026-12-11-2955654399-02.mp4",
@@ -59,7 +60,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Elimina a un escuadrón entero, pero acaba rematado al final.",
+   "line": "Me eliminaron todo el escuadrón y luego me remataron.",
    "targets": [
     "tiktok",
     "youtube"
@@ -71,7 +72,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:18:26.581445+00:00"
+   "created_at": "2026-12-11T20:18:26.581445+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-03.mp4",
@@ -92,7 +95,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Directo con la pantalla en negro y apenas 4 o 5 espectadores, tres de ellos suyos.",
+   "line": "Pantalla en negro, hablo de hackers y tengo 465 espectadores.",
    "targets": [
     "tiktok",
     "youtube"
@@ -104,7 +107,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:21:47.684265+00:00"
+   "created_at": "2026-12-11T20:21:47.684265+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-04.mp4",
@@ -125,7 +130,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Discute con Rusby mientras pide poner su nombre en pantalla y se le desconecta el directo.",
+   "line": "Se me corta la señal, así que me uno desde el chat.",
    "targets": [
     "tiktok",
     "youtube"
@@ -137,7 +142,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:24:50.340164+00:00"
+   "created_at": "2026-12-11T20:24:50.340164+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-05.mp4",
@@ -157,7 +164,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Se menciona a Thor y el streamer habla de esperar a que se cojan solas, pero la transcripción no deja claro qué pasa.",
+   "line": "",
    "targets": [
     "tiktok",
     "youtube"
@@ -169,7 +176,9 @@
    "cover_posts": true,
    "event": "muerte",
    "title_v": 2,
-   "created_at": "2026-12-11T20:31:06.888797+00:00"
+   "created_at": "2026-12-11T20:31:06.888797+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-06.mp4",
@@ -190,7 +199,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Discusión sobre si dos cosas son lo mismo, con algún insulto de por medio.",
+   "line": "Discutiendo en directo sobre GDDR6 y ya nos estamos insultando.",
    "targets": [
     "tiktok",
     "youtube"
@@ -202,7 +211,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:36:51.422277+00:00"
+   "created_at": "2026-12-11T20:36:51.422277+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-07.mp4",
@@ -223,7 +234,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Le dan un tiro, dos jugadores le matan y da la partida por perdida.",
+   "line": "Creo que esta partida está perdida.",
    "targets": [
     "tiktok",
     "youtube"
@@ -235,7 +246,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:43:40.350859+00:00"
+   "created_at": "2026-12-11T20:43:40.350859+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-08.mp4",
@@ -256,7 +269,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Se mete en la tormenta con Pablo, no puede moverse tumbado y al final reinicia.",
+   "line": "Me meto en la tormenta y corro para salir.",
    "targets": [
     "tiktok",
     "youtube"
@@ -268,7 +281,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:49:59.726331+00:00"
+   "created_at": "2026-12-11T20:49:59.726331+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-09.mp4",
@@ -289,7 +304,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Falla con la escopeta mientras huye de otro enemigo y dice que no son suficientes.",
+   "line": "Huyo de otro jugador y la escopeta me está fallando.",
    "targets": [
     "tiktok",
     "youtube"
@@ -301,7 +316,9 @@
    "cover_posts": true,
    "event": "muerte",
    "title_v": 2,
-   "created_at": "2026-12-11T20:55:04.695970+00:00"
+   "created_at": "2026-12-11T20:55:04.695970+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-10.mp4",
@@ -322,7 +339,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Jugando con Luna, el directo se ve en negro y no puede descargar 57 GB.",
+   "line": "Mi directo sale en negro y no puedo transmitir la partida.",
    "targets": [
     "tiktok",
     "youtube"
@@ -334,7 +351,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T20:57:58.043109+00:00"
+   "created_at": "2026-12-11T20:57:58.043109+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-11.mp4",
@@ -355,7 +374,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Acierta un tiro en la cabeza y después pasa algo con el cadáver.",
+   "line": "¡Le he dado en la cabeza!",
    "targets": [
     "tiktok",
     "youtube"
@@ -367,7 +386,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T21:05:21.337601+00:00"
+   "created_at": "2026-12-11T21:05:21.337601+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-12.mp4",
@@ -388,7 +409,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Se parte de risa comentando la miniatura de uno de sus vídeos, con la cara de calvo como protagonista.",
+   "line": "No puedo parar de reírme con la miniatura del vídeo.",
    "targets": [
     "tiktok",
     "youtube"
@@ -400,7 +421,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T21:12:19.029692+00:00"
+   "created_at": "2026-12-11T21:12:19.029692+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-11-2955654399-13.mp4",
@@ -421,7 +444,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Cuenta que le salieron 2400 pavos por 5 euros gracias al cashback de Epic Games.",
+   "line": "Ayer me llegaron 2400 pavos que compré por 5 euros.",
    "targets": [
     "tiktok",
     "youtube"
@@ -433,7 +456,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T21:15:24.803396+00:00"
+   "created_at": "2026-12-11T21:15:24.803396+00:00",
+   "line_v": 2,
+   "desc_v": 0
   }
  ],
  "queued": []

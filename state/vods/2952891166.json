@@ -31,11 +31,12 @@
    "due": {
     "tiktok": "2026-12-09T20:03:00.000Z"
    },
-   "desc_v": 5,
+   "desc_v": 0,
    "cover_v": 4,
-   "line": "Me disparan dos enemigos y no sé si queda alguien al que rematar.",
+   "line": "Me disparan dos, pero ya los veo.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-04.mp4",
@@ -63,16 +64,17 @@
    "created_at": "2026-12-09T10:19:45.977505+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Le mete un escopetazo en el aire a un enemigo, que queda muy tocado, y elimina a todo el escuadrón de infinitos.",
+   "line": "Con la escopeta le doy en el aire y elimino el escuadrón.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-15T06:57:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-05.mp4",
@@ -100,16 +102,17 @@
    "created_at": "2026-12-09T10:23:47.729051+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "En plena pelea, Juanlu le habla y el streamer le pide que no lo haga mientras intenta ayudar a Pablo.",
+   "line": "Juanlu, no me hables en combate, que solo intentaba ayudarte.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-15T10:08:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-07.mp4",
@@ -137,16 +140,17 @@
    "created_at": "2026-12-09T10:32:42.805964+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Se queda sin balas mientras remataba a un rival y se queja de que disparar no les quita nada, pero a él sí le hacen daño.",
+   "line": "Me quedé sin balas justo cuando estaba matando a uno.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-15T20:03:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-09.mp4",
@@ -174,16 +178,17 @@
    "created_at": "2026-12-09T10:39:28.219662+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Aparece Carlos y se retiran con poca vida, pidiendo cobertura a Juanlu, que no puede dársela.",
+   "line": "Estoy tocado, pido que me cubran y viene un enemigo.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-15T21:58:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-11.mp4",
@@ -211,16 +216,17 @@
    "created_at": "2026-12-09T10:48:03.020469+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Dice que han conseguido algo gracias a su cabeza, pero que están jodidos, y dice que se vayan.",
+   "line": "",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok"
    ],
    "due": {
     "tiktok": "2026-12-16T05:37:00.000Z"
-   }
+   },
+   "line_v": 2
   },
   {
    "file": "2026-12-08-2952891166-14.mp4",
@@ -249,10 +255,11 @@
    "created_at": "2026-12-09T10:56:35.744574+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Habla con otro jugador entre frases sueltas y se despide del directo.",
+   "line": "",
    "ai": true,
    "desc_v": 0,
-   "title_v": 2
+   "title_v": 2,
+   "line_v": 2
   }
  ],
  "queued": [

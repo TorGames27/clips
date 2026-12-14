@@ -63,9 +63,9 @@
    "created_at": "2026-12-09T10:20:12.863383+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Iba a por XPEC con 10.000 puntos y acaba eliminado.",
+   "line": "Me fui directo a por XPEC y me han eliminado.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -75,7 +75,8 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-14T05:48:00.000Z"
    },
-   "queued_at": "2026-12-11T02:38:52.292158+00:00"
+   "queued_at": "2026-12-11T02:38:52.292158+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-04.mp4",
@@ -101,9 +102,9 @@
    "created_at": "2026-12-09T10:26:03.668842+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Ve un reno encima de otro reno y dice que van a volar.",
+   "line": "Un reno encima de otro reno, y a volar.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -113,7 +114,8 @@
     "tiktok": "2026-12-11T20:03:00.000Z",
     "youtube": "2026-12-14T19:30:00.000Z"
    },
-   "queued_at": "2026-12-11T02:38:52.292186+00:00"
+   "queued_at": "2026-12-11T02:38:52.292186+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-06.mp4",
@@ -139,9 +141,9 @@
    "created_at": "2026-12-09T10:38:11.438201+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Mientras cierra la tormenta, comenta que a él no le ha tocado ninguna skin.",
+   "line": "A mí no me han dado ninguna skin aleatoria.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -151,7 +153,8 @@
     "tiktok": "2026-12-12T10:08:00.000Z",
     "youtube": "2026-12-15T05:19:00.000Z"
    },
-   "queued_at": "2026-12-11T02:38:52.292190+00:00"
+   "queued_at": "2026-12-11T02:38:52.292190+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-07.mp4",
@@ -177,11 +180,12 @@
    "created_at": "2026-12-09T10:43:51.334309+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Un infinito le abate, se levanta para ir a por él y comenta que matar infinitos da poca experiencia.",
+   "line": "Me ha abatido un infinito; me levanto y vuelvo a por él.",
    "ai": true,
    "desc_v": 0,
    "title_v": 2,
-   "queued_at": "2026-12-11T19:32:24.170220+00:00"
+   "queued_at": "2026-12-11T19:32:24.170220+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-08.mp4",
@@ -207,9 +211,9 @@
    "created_at": "2026-12-09T10:49:17.891504+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Lo eliminan, cambian de sala y se disponen a intentarlo de nuevo.",
+   "line": "Me han eliminado. Cambiamos a la sala para otra vuelta.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -219,7 +223,8 @@
     "tiktok": "2026-12-11T16:00:00.000Z",
     "youtube": "2026-12-14T19:30:00.000Z"
    },
-   "queued_at": "2026-12-11T19:32:24.170251+00:00"
+   "queued_at": "2026-12-11T19:32:24.170251+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-09.mp4",
@@ -245,9 +250,9 @@
    "created_at": "2026-12-09T10:55:05.043660+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Le llega gente con dos balas y consigue tumbar a uno.",
+   "line": "Con dos balas, disparo y dejo a uno en el suelo.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -257,7 +262,8 @@
     "tiktok": "2026-12-12T15:00:00.000Z",
     "youtube": "2026-12-15T05:19:00.000Z"
    },
-   "queued_at": "2026-12-11T19:32:24.170253+00:00"
+   "queued_at": "2026-12-11T19:32:24.170253+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-10.mp4",
@@ -283,9 +289,9 @@
    "created_at": "2026-12-09T11:00:59.813934+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Le mete un headshot a un rival, se mueren dos y la partida sigue.",
+   "line": "Metí un headshot, cayeron dos rivales y después gané la partida.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -295,7 +301,8 @@
     "tiktok": "2026-12-12T18:38:00.000Z",
     "youtube": "2026-12-16T05:54:00.000Z"
    },
-   "queued_at": "2026-12-11T19:32:24.170255+00:00"
+   "queued_at": "2026-12-11T19:32:24.170255+00:00",
+   "line_v": 2
   },
   {
    "file": "2026-12-06-2951461501-11.mp4",
@@ -321,9 +328,9 @@
    "created_at": "2026-12-09T11:06:38.567604+00:00",
    "cover_v": 4,
    "reviewed": true,
-   "line": "Nos disparan, la tormenta se divide y nos atacan por detrás, así que volvemos a levantarnos.",
+   "line": "Nos disparan por detrás. Corre, que la tormenta se ha dividido.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 0,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -333,7 +340,8 @@
     "tiktok": "2026-12-12T20:03:00.000Z",
     "youtube": "2026-12-16T20:37:00.000Z"
    },
-   "queued_at": "2026-12-13T04:25:48.062873+00:00"
+   "queued_at": "2026-12-13T04:25:48.062873+00:00",
+   "line_v": 2
   }
  ]
 }

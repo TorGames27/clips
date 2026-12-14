@@ -20,7 +20,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "El rival sigue vivo con 50 de vida tras recibir 219 de daño con el subfusil.",
+   "line": "Le he metido 219 de daño y aun así sigue vivo.",
    "targets": [
     "tiktok",
     "youtube"
@@ -32,7 +32,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:09:45.382215+00:00"
+   "created_at": "2026-12-11T03:09:45.382215+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-02.mp4",
@@ -53,7 +55,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Le meten 200 de daño y los eliminan; dice que el rival no puede tener más de 150 de vida.",
+   "line": "Macaulay Kurkin nos ha matado con 200 de vida.",
    "targets": [
     "tiktok",
     "youtube"
@@ -65,7 +67,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:15:42.611006+00:00"
+   "created_at": "2026-12-11T03:15:42.611006+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-03.mp4",
@@ -86,7 +90,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Juanlu sube al nivel 5, gana el rango parroquiano y la casa invita a la siguiente ronda.",
+   "line": "Juanlu sube al nivel 5 y le damos el rango parroquiano.",
    "targets": [
     "tiktok",
     "youtube"
@@ -98,7 +102,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:21:16.559254+00:00"
+   "created_at": "2026-12-11T03:21:16.559254+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-04.mp4",
@@ -119,7 +125,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Me matan de un tiro en la cabeza y Juanlu me reanima con 16 de vida.",
+   "line": "Con 16 de vida, me pegan un tiro en la cabeza.",
    "targets": [
     "tiktok",
     "youtube"
@@ -131,7 +137,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:27:17.771223+00:00"
+   "created_at": "2026-12-11T03:27:17.771223+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-05.mp4",
@@ -152,7 +160,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Encuentra una escopeta azul, intenta coger altura y acaba recibiendo disparos sin saber desde dónde.",
+   "line": "Me están disparando desde aquella dirección.",
    "targets": [
     "tiktok",
     "youtube"
@@ -164,7 +172,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:33:13.260887+00:00"
+   "created_at": "2026-12-11T03:33:13.260887+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-06.mp4",
@@ -185,7 +195,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Alguien le dispara y el grupo intenta localizar al que ha sido.",
+   "line": "Me han disparado; pregunto quién ha sido y señalo a uno.",
    "targets": [
     "tiktok",
     "youtube"
@@ -197,7 +207,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:38:45.213176+00:00"
+   "created_at": "2026-12-11T03:38:45.213176+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-07.mp4",
@@ -218,7 +230,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Revisan si vienen rivales por detrás, disparan a uno que se va y vuelven a subir.",
+   "line": "Revisaba la zona por si venían rivales; ya podemos subir de nuevo.",
    "targets": [
     "tiktok",
     "youtube"
@@ -230,7 +242,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:44:13.405536+00:00"
+   "created_at": "2026-12-11T03:44:13.405536+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-08.mp4",
@@ -251,7 +265,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "El Pepaino sigue vivo, hay una compra especial y las armas infinitas son la hostia.",
+   "line": "Creo que el Pepaino sigue vivo; las armas infinitas son la hostia.",
    "targets": [
     "tiktok",
     "youtube"
@@ -263,7 +277,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:50:14.324655+00:00"
+   "created_at": "2026-12-11T03:50:14.324655+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-09.mp4",
@@ -284,7 +300,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Van a por un chaval que está solo reanimando y la cosa se desmadra.",
+   "line": "Vamos a por ese chaval, que está solo, con la furgoneta.",
    "targets": [
     "tiktok",
     "youtube"
@@ -296,7 +312,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T03:56:01.344382+00:00"
+   "created_at": "2026-12-11T03:56:01.344382+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-10.mp4",
@@ -317,7 +335,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Busca dónde se muestran los FPS en Fortnite y no los encuentra, y cree que están en otra pantalla.",
+   "line": "No encuentro los FPS en Fortnite, creo que están en otra pantalla.",
    "targets": [
     "tiktok",
     "youtube"
@@ -329,7 +347,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T04:00:19.760762+00:00"
+   "created_at": "2026-12-11T04:00:19.760762+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-11.mp4",
@@ -350,7 +370,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Torre sin activar, piden un popper y les toca el revólver mientras esperan a los infinitos.",
+   "line": "Me toca el revólver infinito y se lo dejo al compañero.",
    "targets": [
     "tiktok",
     "youtube"
@@ -362,7 +382,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T04:06:11.287803+00:00"
+   "created_at": "2026-12-11T04:06:11.287803+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-12.mp4",
@@ -383,7 +405,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Le pide a Pablo que vaya a su posición mientras la partida se complica.",
+   "line": "Me voy a Salamanca y me llevo el PC.",
    "targets": [
     "tiktok",
     "youtube"
@@ -395,7 +417,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T04:12:01.632943+00:00"
+   "created_at": "2026-12-11T04:12:01.632943+00:00",
+   "line_v": 2,
+   "desc_v": 0
   },
   {
    "file": "2026-12-10-2955009261-13.mp4",
@@ -416,7 +440,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Ve a un enemigo, le pregunta cuál es su arma y le ofrece venderle una cámara.",
+   "line": "Veo a un tío enemigo y le suelto insultos mientras juego.",
    "targets": [
     "tiktok",
     "youtube"
@@ -428,7 +452,9 @@
    "cover_posts": true,
    "event": "",
    "title_v": 2,
-   "created_at": "2026-12-11T04:17:27.307384+00:00"
+   "created_at": "2026-12-11T04:17:27.307384+00:00",
+   "line_v": 2,
+   "desc_v": 0
   }
  ],
  "queued": []
