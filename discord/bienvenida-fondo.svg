@@ -109,7 +109,7 @@
   </g>
   <rect x="0" y="0" width="1100" height="500" fill="url(#fireglow)"/>
   <!-- shield above fireplace -->
-  <g transform="translate(965 95)" stroke="#3b2314" stroke-width="5">
+  <g transform="translate(750 215) scale(0.8)" stroke="#3b2314" stroke-width="5">
     <path d="M-38 -32 h76 v30 q0 36 -38 52 q-38 -16 -38 -52 z" fill="#c0392b"/>
     <path d="M0 -32 v84 M-38 -2 h76" stroke="#f4c04a" stroke-width="7"/>
     <path d="M-38 -32 h76 v30 q0 36 -38 52 q-38 -16 -38 -52 z" fill="none"/>
@@ -126,17 +126,15 @@
     <path d="M274 92 h52 M274 118 h52 M764 92 h52 M764 118 h52" />
   </g>
 
-  <!-- hanging sign -->
+  <!-- sign above fireplace -->
   <g stroke="#3b2314">
-    <line x1="400" y1="38" x2="410" y2="66" stroke-width="5" stroke-dasharray="8 5"/>
-    <line x1="700" y1="38" x2="690" y2="66" stroke-width="5" stroke-dasharray="8 5"/>
-    <rect x="345" y="62" width="410" height="96" rx="16" fill="#8a4b1f" stroke-width="7"/>
-    <rect x="357" y="74" width="386" height="72" rx="10" fill="#f2d49b" stroke-width="4"/>
-    <circle cx="366" cy="83" r="4" fill="#3b2314"/><circle cx="734" cy="83" r="4" fill="#3b2314"/>
-    <circle cx="366" cy="137" r="4" fill="#3b2314"/><circle cx="734" cy="137" r="4" fill="#3b2314"/>
+    <line x1="870" y1="38" x2="878" y2="52" stroke-width="5" stroke-dasharray="7 4"/>
+    <line x1="1050" y1="38" x2="1042" y2="52" stroke-width="5" stroke-dasharray="7 4"/>
+    <rect x="818" y="50" width="264" height="80" rx="14" fill="#8a4b1f" stroke-width="7"/>
+    <rect x="829" y="61" width="242" height="58" rx="9" fill="#f2d49b" stroke-width="4"/>
   </g>
-  <text x="550" y="118" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="36" fill="#5a2a0c" stroke="#3b2314" stroke-width="1">EL BAR DE TOR</text>
-  <text x="550" y="138" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="12" letter-spacing="3" fill="#7a4520">· DESDE 2024 ·</text>
+  <text x="950" y="94" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="22" fill="#5a2a0c" stroke="#3b2314" stroke-width="0.8">EL BAR DE TOR</text>
+  <text x="950" y="112" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="10" letter-spacing="3" fill="#7a4520">· DESDE 2024 ·</text>
 
   <rect width="1100" height="500" fill="url(#vig)"/>
 </svg>
