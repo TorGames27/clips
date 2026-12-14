@@ -20,7 +20,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Le he metido 219 de daño y aun así sigue vivo.",
+   "line": "Le meto 219 de daño y sigue vivo con 50.",
    "targets": [
     "tiktok",
     "youtube"
@@ -29,12 +29,13 @@
    "peak_rel": 12.0,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:09:45.382215+00:00",
    "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   },
   {
    "file": "2026-12-10-2955009261-02.mp4",
@@ -42,7 +43,7 @@
    "start": 6942.3,
    "end": 6991.8,
    "game": "Fortnite",
-   "title": "no me lo creo",
+   "title": "un tirito tontino",
    "caption": "Le meten 200 de daño y los eliminan; dice que el rival no puede tener más de 150 de vida. #Fortnite #FortniteClips #Directo #Twitch #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -55,7 +56,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Macaulay Kurkin nos ha matado con 200 de vida.",
+   "line": "Nos mata de un tirito y no me lo creo.",
    "targets": [
     "tiktok",
     "youtube"
@@ -64,222 +65,13 @@
    "peak_rel": 30.7,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:15:42.611006+00:00",
    "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-03.mp4",
-   "score": 0.0,
-   "start": 3104.7,
-   "end": 3158.7,
-   "game": "Fortnite",
-   "title": "el parroquiano",
-   "caption": "Juanlu sube al nivel 5, gana el rango parroquiano y la casa invita a la siguiente ronda. #Fortnite #Directo #Nivel5 #Parroquiano #Partidazos #TorGames27 #gaming #twitch",
-   "hashtags": [
-    "#Fortnite",
-    "#Directo",
-    "#Nivel5",
-    "#Parroquiano",
-    "#Partidazos",
-    "#TorGames27",
-    "#gaming",
-    "#twitch"
-   ],
-   "ai": true,
-   "line": "Juanlu sube al nivel 5 y le damos el rango parroquiano.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Viene un car, viene un car, viene un car. Qué locura. Ni más más ni más menos. Qué partidazos. Qué partidazos, tío. Esta mañana hemos empezado peor todavía y mira cómo hemos acabado, ¿eh? Hostia, Juanlu, has subido de nivel, tío, lo han dado el parroquiano, tío. ¿Cómo que el parroquiano? Ah, ¿y qué es el parroquiano? Pues... un nivel más. Salud, Juanluz, has conllegado al nivel 5 y te has ganado el rango parroquiano. La casa invita a la siguiente ronda.",
-   "peak_rel": 33.3,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:21:16.559254+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-04.mp4",
-   "score": 1.0,
-   "start": 4617.8,
-   "end": 4665.7,
-   "game": "Fortnite",
-   "title": "tiro en la cabeza",
-   "caption": "Me matan de un tiro en la cabeza y Juanlu me reanima con 16 de vida. #Fortnite #FortniteEspaña #Reanimado #Directo #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteEspaña",
-    "#Reanimado",
-    "#Directo",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Con 16 de vida, me pegan un tiro en la cabeza.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¡No muera! Juanlu, eres como retrasado, ¿no? No sé, no me he decidido. Lo peor es que has tenido unas pedazos de manos ahora mismo, como esta que me vas a reanimar porque me quedan 16 delidas. Ahora me meten con un tiro en la cabeza y a la... y pa' casa. Y Jopo, por lo que sea. El escudo le voy a quedar a paro de después, me voy a hacer una curación. Tíralo, tíralo, tíralo, tíralo mientras tanto, mientras se cura el cabezón",
-   "peak_rel": 28.2,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:27:17.771223+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-05.mp4",
-   "score": 0.0,
-   "start": 4759.0,
-   "end": 4803.3,
-   "game": "Fortnite",
-   "title": "esto es mi niño",
-   "caption": "Encuentra una escopeta azul, intenta coger altura y acaba recibiendo disparos sin saber desde dónde. #Fortnite #Directo #Escopeta #Tiroteo #FortniteEspaña #TorGames27 #gaming #twitch",
-   "hashtags": [
-    "#Fortnite",
-    "#Directo",
-    "#Escopeta",
-    "#Tiroteo",
-    "#FortniteEspaña",
-    "#TorGames27",
-    "#gaming",
-    "#twitch"
-   ],
-   "ai": true,
-   "line": "Me están disparando desde aquella dirección.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¿Eso es una escopeta azul? No, no, esto es mi niño. Esto es mi niño. ¿Aquí hay gente? ¿Cogemos altura o qué? Sí. Cuidado, no te tires por el texto. ¿Dónde están? Me saltan aquella dirección los disparos. Me están disparando.",
-   "peak_rel": 27.0,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:33:13.260887+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-06.mp4",
-   "score": 0.0,
-   "start": 4997.7,
-   "end": 5042.7,
-   "game": "Fortnite",
-   "title": "quién me ha disparado",
-   "caption": "Alguien le dispara y el grupo intenta localizar al que ha sido. #Fortnite #Clip #Directo #Twitch #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#Clip",
-    "#Directo",
-    "#Twitch",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Me han disparado; pregunto quién ha sido y señalo a uno.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "A ese se le ha caído. Cuidado, Valuk, que tiene más zonas por aquí. Valuk, a ese no le hace daño, cojones. Cuéntate de todo que decís. No, vale, yo no sé. Mucho estaba sentando y te han dicho bueno. Venga, hombre. ¡Quita, hombre! ¿Quién me ha disparado? El tío ese es... ¿Ese? No. Sí. Te lo juro, mira. Es ahí, es ahí. Vámonos, Jalo. ¿Vamos?",
-   "peak_rel": 28.3,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:38:45.213176+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-07.mp4",
-   "score": 0.0,
-   "start": 4938.6,
-   "end": 4979.8,
-   "game": "Fortnite",
-   "title": "revisando la zona",
-   "caption": "Revisan si vienen rivales por detrás, disparan a uno que se va y vuelven a subir. #Fortnite #FortniteEspaña #Directo #Partida #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteEspaña",
-    "#Directo",
-    "#Partida",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Revisaba la zona por si venían rivales; ya podemos subir de nuevo.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Estoy revisando que no nos vengan por aquí los pezos de putos también. Sí. Míralo. Si que el tío se va. Míralo, míralo, míralo. Creo que no el sea. Oye, le estoy metiendo. ¿No ves que hay un tío para allá? ¿Está atacado? ¿Pero que no le hago daño? Cuidado, Juanlu. ¿Eh? En la caja de la hoja. Míralo. Ya nos podemos subir arriba otra vez.",
-   "peak_rel": 22.4,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:44:13.405536+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-08.mp4",
-   "score": 0.0,
-   "start": 2888.1,
-   "end": 2932.5,
-   "game": "Fortnite",
-   "title": "el pepaino sigue vivo",
-   "caption": "El Pepaino sigue vivo, hay una compra especial y las armas infinitas son la hostia. #Fortnite #ArmasInfinitas #Directo #TorGames #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#ArmasInfinitas",
-    "#Directo",
-    "#TorGames",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Creo que el Pepaino sigue vivo; las armas infinitas son la hostia.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Nami Suat. El Pepaino sigue vivo, tío. ¿Se joda? Es mal. Tío, hay un comprespecial aquí. Oh no, mis ocho chachaleos. Ya, si las armas infinitas son la hostia, tío.",
-   "peak_rel": 27.9,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:50:14.324655+00:00",
-   "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   },
   {
    "file": "2026-12-10-2955009261-09.mp4",
@@ -287,7 +79,7 @@
    "start": 2640.5,
    "end": 2690.0,
    "game": "Fortnite",
-   "title": "la pitoneta",
+   "title": "qué locura",
    "caption": "Van a por un chaval que está solo reanimando y la cosa se desmadra. #Fortnite #FortniteClips #Furgoneta #Reanimar #Directo #TorGames27 #gaming #twitch",
    "hashtags": [
     "#Fortnite",
@@ -300,7 +92,7 @@
     "#twitch"
    ],
    "ai": true,
-   "line": "Vamos a por ese chaval, que está solo, con la furgoneta.",
+   "line": "",
    "targets": [
     "tiktok",
     "youtube"
@@ -309,152 +101,13 @@
    "peak_rel": 31.5,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T03:56:01.344382+00:00",
    "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-10.mp4",
-   "score": 0.0,
-   "start": 1538.1,
-   "end": 1590.4,
-   "game": "Fortnite",
-   "title": "buscando los fps",
-   "caption": "Busca dónde se muestran los FPS en Fortnite y no los encuentra, y cree que están en otra pantalla. #Fortnite #FPS #Directo #Streaming #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FPS",
-    "#Directo",
-    "#Streaming",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "No encuentro los FPS en Fortnite, creo que están en otra pantalla.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¿eh? Oye, no se podía poner aquí los FPS, ¿sí? Oye, este es el 10. ¿Dónde? Bajo. Se ponía a mostrar el FPS. ¿Dónde? No sé, no he visto. Está arriba. Primero que estás metido. La zona viene este mano. Estás como un pedazo de petardo, ¿eh? Que no he visto mostrar FPS, te lo juro. Pero que eso es en otra pantalla, no en el Fortnite.",
-   "peak_rel": 32.9,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T04:00:19.760762+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-11.mp4",
-   "score": 0.0,
-   "start": 6584.7,
-   "end": 6631.1,
-   "game": "Fortnite",
-   "title": "el revólver infinito",
-   "caption": "Torre sin activar, piden un popper y les toca el revólver mientras esperan a los infinitos. #Fortnite #Revólver #Infinitos #Misiones #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#Revólver",
-    "#Infinitos",
-    "#Misiones",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Me toca el revólver infinito y se lo dejo al compañero.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Por lo que sea. Tenemos una torre y la de detrás no está activada. Déjame un popper aunque sea, que me cae una por una puta misión. Y a mí también, que yo quiero misiones. Solo necesito uno, no más. Bueno, pues cógelo. Y encima nos toca la grande, ¿no? Qué locura. ¿Qué arma infinita hay? ¡Oh, el revolver! El revolver, entonces disfrútale. Me lo voy a meter en el culo. ¿Por qué? Porque teníamos que esperar a que los putos infinitos aterrizasen para que nos cortasen los cojones. ¿Pero se",
-   "peak_rel": 27.3,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T04:06:11.287803+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-12.mp4",
-   "score": 0.0,
-   "start": 6264.5,
-   "end": 6313.5,
-   "game": "Fortnite",
-   "title": "partida con pablo",
-   "caption": "Le pide a Pablo que vaya a su posición mientras la partida se complica. #Fortnite #FortniteDirecto #Partida #StreamerEspañol #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteDirecto",
-    "#Partida",
-    "#StreamerEspañol",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Me voy a Salamanca y me llevo el PC.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Yo ya la creo que viene en Salamanca, en el piso yo sí me llevaré el PC y dejaré la equipo aquí. Haz lo que te salga del pito. Ah, bueno, muy bien. Pablo, no hay campo, tío, tienes que venir a donde estoy yo, eh. Es que es una puta locura, tío. Que no he hecho botas, ilipollas. Hostia, antes. Ojalá te maten.",
-   "peak_rel": 32.5,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T04:12:01.632943+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-10-2955009261-13.mp4",
-   "score": 0.0,
-   "start": 4209.4,
-   "end": 4254.5,
-   "game": "Fortnite",
-   "title": "te vendo una cámara",
-   "caption": "Ve a un enemigo, le pregunta cuál es su arma y le ofrece venderle una cámara. #Fortnite #FortniteDirecto #Fortnitespain #Clip #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteDirecto",
-    "#Fortnitespain",
-    "#Clip",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Veo a un tío enemigo y le suelto insultos mientras juego.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Mira al hijo de puta. Eh, mira. ¡Mira! Un puto tío por tú. ¿Cuál es mi arma? Qué hijo de la grandísima puta. También te puedo vender una cámara si quieres, jodlo, que tengo aquí una.",
-   "peak_rel": 28.6,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T04:17:27.307384+00:00",
-   "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   }
  ],
  "queued": []

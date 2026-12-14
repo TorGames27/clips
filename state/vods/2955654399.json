@@ -60,7 +60,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Me eliminaron todo el escuadrón y luego me remataron.",
+   "line": "Elimino a un escuadrón entero y me rematan.",
    "targets": [
     "tiktok",
     "youtube"
@@ -69,12 +69,13 @@
    "peak_rel": 27.7,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T20:18:26.581445+00:00",
    "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   },
   {
    "file": "2026-12-11-2955654399-03.mp4",
@@ -95,7 +96,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "Pantalla en negro, hablo de hackers y tengo 465 espectadores.",
+   "line": "Fall Guys tiene 465 espectadores y 3 son míos.",
    "targets": [
     "tiktok",
     "youtube"
@@ -104,256 +105,13 @@
    "peak_rel": 29.1,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T20:21:47.684265+00:00",
    "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-04.mp4",
-   "score": 0.0,
-   "start": 7037.9,
-   "end": 7084.5,
-   "game": "Fall Guys",
-   "title": "problemas técnicos en directo",
-   "caption": "Discute con Rusby mientras pide poner su nombre en pantalla y se le desconecta el directo. #FallGuys #Directo #Desconexion #Stream #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#FallGuys",
-    "#Directo",
-    "#Desconexion",
-    "#Stream",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Se me corta la señal, así que me uno desde el chat.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Venga, venga. Que no. A ver, pon en pantalla tu nombre. Que no sé qué pelotas pasa. Pon en pantalla tu nombre, te mando solicitud. Cállate la puta boca, Rusby. A ver, yo te estoy ofreciendo soluciones. Me ha soltado una burrada. Pero esta es la pariente hacker aquí. Ah, perdona, perdona. Perdona, ahí está. y ahora no tiene gracia. Se me desconecta el puto guajano por la cara. Bueno, yo me uno a poner emoticones en el chat.",
-   "peak_rel": 30.1,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:24:50.340164+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-05.mp4",
-   "score": 7.45,
-   "start": 4671.1,
-   "end": 4723.6,
-   "game": "Fortnite",
-   "title": "partida en directo",
-   "caption": "Se menciona a Thor y el streamer habla de esperar a que se cojan solas, pero la transcripción no deja claro qué pasa. #fortnite #fortnitees #directo #twitch #TorGames27 #gaming #clips",
-   "hashtags": [
-    "#fortnite",
-    "#fortnitees",
-    "#directo",
-    "#twitch",
-    "#TorGames27",
-    "#gaming",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Quedó un pedazo, quedó un pedazo de... ¡Dios! Mira lo que he dicho. Qué bueno, ¿eh? ¿Qué cojones con el papa? ¿Se ven otros? A ver. Thor. No, es que me va a matar. Yo me alargaba de ahí, ¿eh? Sí, yo. ¿No hay alguna forma de que me pueda llevar? Es que no me pierda la jeta, voy a esperar a que se cojan solas. Os río a vosotros dos y que le den por culo a Tor. Gracias. Sí, es que déjale quieto.",
-   "peak_rel": 31.9,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "muerte",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:31:06.888797+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-06.mp4",
-   "score": 0.0,
-   "start": 7599.3,
-   "end": 7641.5,
-   "game": "Fall Guys",
-   "title": "discusión en directo",
-   "caption": "Discusión sobre si dos cosas son lo mismo, con algún insulto de por medio. #FallGuys #Directo #Discusión #Clip #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#FallGuys",
-    "#Directo",
-    "#Discusión",
-    "#Clip",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Discutiendo en directo sobre GDDR6 y ya nos estamos insultando.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "No, que no puede ser. Que no es lo mismo la Rank Club, no. Que no puede ser GDDR6, Rusli, que se lo está vendiendo a dos informáticos, tío. Vamos a ver, pero si yo también estoy informado de capayasas Ya, pero lo dejaste, subnormal No lo dejé, lo puse encima, gracias No lo has terminado, por eso no lo sabes Pero que es diferente, tío Si yo te meto un puñetazo y te meto una patada, también es diferente Pero la hostia te la llevas Ahora googleamos Como dirían los yayos El yayo",
-   "peak_rel": 25.7,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:36:51.422277+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-07.mp4",
-   "score": 0.0,
-   "start": 5354.1,
-   "end": 5402.2,
-   "game": "Fortnite",
-   "title": "partida perdida",
-   "caption": "Le dan un tiro, dos jugadores le matan y da la partida por perdida. #Fortnite #FortniteEspaña #Directo #Eliminado #Clip #TorGames27 #gaming #twitch",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteEspaña",
-    "#Directo",
-    "#Eliminado",
-    "#Clip",
-    "#TorGames27",
-    "#gaming",
-    "#twitch"
-   ],
-   "ai": true,
-   "line": "Creo que esta partida está perdida.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Me han metido un tirito curioso, eh. Me han metido un tirito bastante tirito. Me acaban de follar el culo. ¡Se acaba de venir a por mí! Pero dos han matado. Por lo que sea. Sí, sí, sí, sí. No sé... Sí, sí. ¡Ah, que ocio! Me la, me la, me la, me la, me la. Se están pegando, ¿no? ¡Escuadrón invador de reduced! Oye, chapá, largarte. Creo que esta partida está perdida, porque lo que sea.",
-   "peak_rel": 25.9,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:43:40.350859+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-08.mp4",
-   "score": 0.0,
-   "start": 2091.2,
-   "end": 2137.5,
-   "game": "Fortnite",
-   "title": "pablo en la tormenta",
-   "caption": "Se mete en la tormenta con Pablo, no puede moverse tumbado y al final reinicia. #Fortnite #Tormenta #Clip #Directo #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#Tormenta",
-    "#Clip",
-    "#Directo",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Me meto en la tormenta y corro para salir.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Qué ostento eso. Mermón de polla, hay unas... Eh, díjate. Pablo, que sepas que voy a hacer por ti una cosa que no ha hecho nada. ¿Qué vas a hacer por mí? Que va a evitar una paja. Se ha metido en la tormenta. ¡Ay, la boca! Ah, encima no se puede mover la puta proneta, venga corre. Dale, rápido. Ay, ay, ay, ay, ay, me suenan. Hostia, Pablo, me voy a morir. No, no. Vete rápido ahora con eso. Reinicio completado.",
-   "peak_rel": 29.8,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:49:59.726331+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-09.mp4",
-   "score": 0.0,
-   "start": 5787.0,
-   "end": 5832.1,
-   "game": "Fortnite",
-   "title": "no somos suficientes",
-   "caption": "Falla con la escopeta mientras huye de otro enemigo y dice que no son suficientes. #Fortnite #FortniteEspaña #Directo #Escopeta #Huida #TorGames27 #gaming #twitch",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteEspaña",
-    "#Directo",
-    "#Escopeta",
-    "#Huida",
-    "#TorGames27",
-    "#gaming",
-    "#twitch"
-   ],
-   "ai": true,
-   "line": "Huyo de otro jugador y la escopeta me está fallando.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¡No, permiso! ¡Ahí viene otro! ¡Nate! ¡Opa! Tremenda huida, tú. ¡Qué asco de escopeta, tío! Si fallas es que te harás cuatro años, tío. Me despido, tío. No me despiden. Adiós ya. Nos vamos unas carreras, tío. Ahí me renta, eh. Pero es que no somos suficientes.",
-   "peak_rel": 28.0,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "muerte",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:55:04.695970+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-10.mp4",
-   "score": 0.0,
-   "start": 6063.0,
-   "end": 6109.5,
-   "game": "Fortnite",
-   "title": "directo en negro",
-   "caption": "Jugando con Luna, el directo se ve en negro y no puede descargar 57 GB. #Fortnite #Directo #PantallaNegra #Streaming #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#Directo",
-    "#PantallaNegra",
-    "#Streaming",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Mi directo sale en negro y no puedo transmitir la partida.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Jugar con Luna. El puto mierda del counter no me deja transmitirlo, ¿por qué, tío? Yo como que ahora mismo no puedo descargar 57 GB. ¿Por qué? Por lo que sea. 200 puntos de sorbito de tolo loco. Introducción. Te digo pues 100 .000 puntos y cierras directo. Hay que ahorrar, hay que ahorrar. Todo el día que abra directo y me cierres, ¿no? ¿Por qué se ve negro, tío?",
-   "peak_rel": 30.0,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:57:58.043109+00:00",
-   "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   },
   {
    "file": "2026-12-11-2955654399-11.mp4",
@@ -361,7 +119,7 @@
    "start": 3900.2,
    "end": 3945.5,
    "game": "Fortnite",
-   "title": "tiro a la cabeza",
+   "title": "de cabeza",
    "caption": "Acierta un tiro en la cabeza y después pasa algo con el cadáver. #Fortnite #FortniteClips #Headshot #Directo #TorGames27 #gaming #twitch #clips",
    "hashtags": [
     "#Fortnite",
@@ -374,7 +132,7 @@
     "#clips"
    ],
    "ai": true,
-   "line": "¡Le he dado en la cabeza!",
+   "line": "Le he dado en la cabeza.",
    "targets": [
     "tiktok",
     "youtube"
@@ -383,82 +141,13 @@
    "peak_rel": 28.8,
    "cover": true,
    "cover_v": 4,
-   "cover_posts": true,
+   "cover_posts": false,
    "event": "",
    "title_v": 2,
    "created_at": "2026-12-11T21:05:21.337601+00:00",
    "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-12.mp4",
-   "score": 0.0,
-   "start": 5002.9,
-   "end": 5053.3,
-   "game": "Fortnite",
-   "title": "risa con la miniatura",
-   "caption": "Se parte de risa comentando la miniatura de uno de sus vídeos, con la cara de calvo como protagonista. #Fortnite #Directo #Risas #Clips #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#Directo",
-    "#Risas",
-    "#Clips",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "No puedo parar de reírme con la miniatura del vídeo.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "¿A quién se le ocurre sobre un vídeo poner me muero? es que encima con la miniatura que puso tío y toda la cara de calvo que tenía Hostia que estoy llorando, tío. Cuando cambieis en el esponjero sí eso me reiríes, eh. ¡Ah, que alguien está muerto! Sí, dígame rato. ¡Oh! No puedo más, eh. ¡Hostia! ¡Posadad, tío, me muero!",
-   "peak_rel": 33.1,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T21:12:19.029692+00:00",
-   "line_v": 2,
-   "desc_v": 0
-  },
-  {
-   "file": "2026-12-11-2955654399-13.mp4",
-   "score": 0.0,
-   "start": 6688.9,
-   "end": 6734.2,
-   "game": "Counter-Strike",
-   "title": "2400 pavos por 5 euros",
-   "caption": "Cuenta que le salieron 2400 pavos por 5 euros gracias al cashback de Epic Games. #Fortnite #EpicGames #Pavos #Cashback #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#EpicGames",
-    "#Pavos",
-    "#Cashback",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Ayer me llegaron 2400 pavos que compré por 5 euros.",
-   "targets": [
-    "tiktok",
-    "youtube"
-   ],
-   "transcript": "Ausentee Games para el GTA que me lo regalaron, y el Fortnite. Yo para entrar reclamar los juegos. Ya está. Claro, en verdad, los juegos gratis. ¿Habéis visto de cosas en que directamente no paso por el launcher de Epic? ¿Conoces a alguien que haya metido dinero en Epic Games? Yo para comprar pavos, sí. Yo metí... Está muy bien comprar en Epic Games porque te devuelven cashback, ¿eh? Ya, y en Eva también. Si no, nadie compraría en Epic Games. Literalmente me han salido ayer los pavos que compré, que fueron... 2400 me salieron a 5 euros.",
-   "peak_rel": 27.1,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T21:15:24.803396+00:00",
-   "line_v": 2,
-   "desc_v": 0
+   "desc_v": 0,
+   "reviewed": true
   }
  ],
  "queued": []
