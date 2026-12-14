@@ -436,7 +436,7 @@ def review():
     state = load_state()
     keep = []
     for c in state["pending"]:
-        if c.get("ai") or c.get("queued_on") or c.get("reviewed"):
+        if c.get("queued_on") or c.get("reviewed"):
             keep.append(c)
             continue
         v = meta.review(c.get("transcript", ""), c.get("game", ""))
@@ -451,7 +451,7 @@ def review():
                 os.remove(f)
         else:
             c.update({"title": v["title"], "line": v.get("line", ""), "ai": True, "title_v": meta.TITLE_V,
-                      "cover_v": 0, "desc_v": 0})
+                      "line_v": meta.LINE_V, "cover_v": 0, "desc_v": 0})
             print(f"  ✔ {c['file']}: {c['title']}")
             keep.append(c)
     state["pending"] = keep
