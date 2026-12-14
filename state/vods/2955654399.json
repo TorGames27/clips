@@ -62,7 +62,6 @@
    "ai": true,
    "line": "Elimino a un escuadrón entero y me rematan.",
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Escuadrón de infinitos eliminados eliminados. Todos los infinitos eliminados. 98S. A ver, tiro. Solo viendo el mapa es literalmente con piedad. Hay uno caer burto, tío, qué locura. Y me remata la pedazo de puta zorra, que es una zorra de mierda su puta madre, tío. ¿Se ha tragado? Que le esté entregando, venga a rematar, tío.",
@@ -74,8 +73,14 @@
    "title_v": 2,
    "created_at": "2026-12-11T20:18:26.581445+00:00",
    "line_v": 2,
-   "desc_v": 0,
-   "reviewed": true
+   "desc_v": 6,
+   "reviewed": true,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-16T20:03:00.000Z"
+   }
   },
   {
    "file": "2026-12-11-2955654399-03.mp4",
@@ -98,7 +103,6 @@
    "ai": true,
    "line": "Fall Guys tiene 465 espectadores y 3 son míos.",
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Me gusta que el directo sea una pantalla en negro. A ver, sí. Así vas a conseguir buena retención de público. Me encanta, tío. Hacker. ¿Qué? Desactivaste el micro. Porque tengo el chat de voz de grupo desactivado y te sigo escuchando. Madre, ¿sabes cuántos espectadores tienen Fall Guys ahora mismo? La gente hace directos. 465, tío. De los cuales 3 son tuyos. Exacto. 4, 5 espectadores.",
@@ -110,8 +114,14 @@
    "title_v": 2,
    "created_at": "2026-12-11T20:21:47.684265+00:00",
    "line_v": 2,
-   "desc_v": 0,
-   "reviewed": true
+   "desc_v": 6,
+   "reviewed": true,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-17T10:08:00.000Z"
+   }
   },
   {
    "file": "2026-12-11-2955654399-11.mp4",

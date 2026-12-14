@@ -36,7 +36,8 @@
    "line": "Me disparan dos, pero ya los veo.",
    "ai": true,
    "title_v": 2,
-   "line_v": 2
+   "line_v": 2,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-08-2952891166-04.mp4",
@@ -303,7 +304,8 @@
    "cover_v": 4,
    "line": "Le disparan en plena pelea, se queda sin saber qué ha pasado y el espíritu de agua acaba en el agua.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "discord": "omitido"
   }
  ]
 }

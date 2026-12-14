@@ -2,82 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952762644-13.mp4",
-   "score": 3.1,
-   "start": 3351.1,
-   "end": 3398.5,
-   "game": "Fortnite",
-   "title": "escuadrón de infinitos",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Vente pa' acá, vente pa' acá. Allí que tenemos la visión, ¿no? ¡Infinito eliminado! Hostia, me he quedado al infinito tú. Era el que se había quedado ahí en la zona. Escuadrón de infinitos eliminados. Todos los infinitos eliminados. Tenemos aquí a todos jugarlo, ¿eh? Uno ahí abajo. Tenemos como que ventajas. Ah no, si este es un bot. Bueno, me asudo el bot. Cuidado, cuidado, no te des claro de la piedra.",
-   "peak_rel": 30.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:56:29.523278+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Eliminé a todo el escuadrón de infinitos; uno era un bot.",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-14T10:08:00.000Z"
-   },
-   "line_v": 2
-  },
-  {
-   "file": "2026-12-08-2952762644-15.mp4",
-   "score": 7.64,
-   "start": 4995.2,
-   "end": 5047.0,
-   "game": "Fortnite",
-   "title": "caer por separado",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "a lo mejor no, a lo mejor ya. Tienes que hacer una pausa de Fortnite. ¿Cómo te has matado? Se me ha matado a uno y me ha venido el otro por detrás. Bueno, casi que me ha matado. ¿Lo dejamos un rato o qué? Es que no sé por qué has callado ahí. ¿Tienes una manía con caer en sitio separado? ¿Cómo me dices que no a esto? Hombre, si caemos en una fibra no caigas a la misma casa que yo, pero si caemos en un sitio evidentemente no te vayas a una torre que está a 4 kilómetros.",
-   "peak_rel": 26.8,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T11:05:55.760948+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Casi me matan por detrás y luego me preguntan por caer separados.",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-14T12:22:00.000Z"
-   },
-   "line_v": 2
-  },
-  {
    "file": "2026-12-08-2952762644-16.mp4",
    "score": 8.89,
    "start": 6044.1,
@@ -152,7 +76,8 @@
    "cover_v": 4,
    "line": "Mira la tienda y no ve a Pablo en la partida hasta que reinicia y por fin aparece.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-08-2952762644-02.mp4",
@@ -186,7 +111,8 @@
    },
    "desc_v": 6,
    "queued_at": "2026-12-09T10:04:20.551221+00:00",
-   "cover_v": 4
+   "cover_v": 4,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-08-2952762644-03.mp4",
@@ -223,7 +149,8 @@
    "cover_v": 4,
    "line": "Avisa de que sube un vídeo a Twitch a las 12 y otro a TikTok a las 2, y cuenta que tras una entrevista con una empresa británica le han dicho que cuentan con él.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-08-2952762644-05.mp4",
@@ -380,6 +307,84 @@
    },
    "line_v": 2,
    "queued_at": "2026-12-14T14:01:44.784552+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-13.mp4",
+   "score": 3.1,
+   "start": 3351.1,
+   "end": 3398.5,
+   "game": "Fortnite",
+   "title": "escuadrón de infinitos",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Vente pa' acá, vente pa' acá. Allí que tenemos la visión, ¿no? ¡Infinito eliminado! Hostia, me he quedado al infinito tú. Era el que se había quedado ahí en la zona. Escuadrón de infinitos eliminados. Todos los infinitos eliminados. Tenemos aquí a todos jugarlo, ¿eh? Uno ahí abajo. Tenemos como que ventajas. Ah no, si este es un bot. Bueno, me asudo el bot. Cuidado, cuidado, no te des claro de la piedra.",
+   "peak_rel": 30.9,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:56:29.523278+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Eliminé a todo el escuadrón de infinitos; uno era un bot.",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T10:08:00.000Z",
+    "youtube": "2026-12-15T05:19:00.000Z"
+   },
+   "line_v": 2,
+   "queued_at": "2026-12-14T23:21:32.174573+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-15.mp4",
+   "score": 7.64,
+   "start": 4995.2,
+   "end": 5047.0,
+   "game": "Fortnite",
+   "title": "caer por separado",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "a lo mejor no, a lo mejor ya. Tienes que hacer una pausa de Fortnite. ¿Cómo te has matado? Se me ha matado a uno y me ha venido el otro por detrás. Bueno, casi que me ha matado. ¿Lo dejamos un rato o qué? Es que no sé por qué has callado ahí. ¿Tienes una manía con caer en sitio separado? ¿Cómo me dices que no a esto? Hombre, si caemos en una fibra no caigas a la misma casa que yo, pero si caemos en un sitio evidentemente no te vayas a una torre que está a 4 kilómetros.",
+   "peak_rel": 26.8,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T11:05:55.760948+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Casi me matan por detrás y luego me preguntan por caer separados.",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T12:22:00.000Z",
+    "youtube": "2026-12-19T11:10:00.000Z"
+   },
+   "line_v": 2,
+   "queued_at": "2026-12-14T23:21:32.174598+00:00"
   }
  ]
 }

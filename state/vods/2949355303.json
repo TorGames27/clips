@@ -37,7 +37,8 @@
    "cover_v": 4,
    "line": "Le matan a Charlotte, la que tenía contratada, mientras pide a su equipo que vaya hacia él.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-04-2949355303-02.mp4",
@@ -74,7 +75,8 @@
    "queued_at": "2026-12-09T16:05:26.283740+00:00",
    "line": "Se queja de lo que acaba de pasar y se anima a seguir.",
    "ai": true,
-   "title_v": 2
+   "title_v": 2,
+   "discord": "omitido"
   },
   {
    "file": "2026-12-04-2949355303-03.mp4",
@@ -111,7 +113,8 @@
    "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
    "ai": true,
    "title_v": 2,
-   "queued_at": "2026-12-10T07:39:42.771705+00:00"
+   "queued_at": "2026-12-10T07:39:42.771705+00:00",
+   "discord": "omitido"
   },
   {
    "file": "2026-12-04-2949355303-04.mp4",
@@ -149,7 +152,8 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-13T19:44:00.000Z"
    },
-   "queued_at": "2026-12-10T07:39:42.771733+00:00"
+   "queued_at": "2026-12-10T07:39:42.771733+00:00",
+   "discord": "omitido"
   },
   {
    "file": "2026-12-04-2949355303-07.mp4",
@@ -188,7 +192,8 @@
     "youtube": "2026-12-14T05:48:00.000Z"
    },
    "queued_at": "2026-12-10T07:39:42.771736+00:00",
-   "line_v": 2
+   "line_v": 2,
+   "discord": "omitido"
   }
  ]
 }
