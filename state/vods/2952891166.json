@@ -31,7 +31,7 @@
    "due": {
     "tiktok": "2026-12-09T20:03:00.000Z"
    },
-   "desc_v": 0,
+   "desc_v": 6,
    "cover_v": 4,
    "line": "Me disparan dos, pero ya los veo.",
    "ai": true,
@@ -66,7 +66,7 @@
    "reviewed": true,
    "line": "Con la escopeta le doy en el aire y elimino el escuadrón.",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok"
@@ -104,7 +104,7 @@
    "reviewed": true,
    "line": "Juanlu, no me hables en combate, que solo intentaba ayudarte.",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok"
@@ -142,7 +142,7 @@
    "reviewed": true,
    "line": "Me quedé sin balas justo cuando estaba matando a uno.",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok"
@@ -180,7 +180,7 @@
    "reviewed": true,
    "line": "Estoy tocado, pido que me cubran y viene un enemigo.",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok"
@@ -218,7 +218,7 @@
    "reviewed": true,
    "line": "",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok"
@@ -293,7 +293,7 @@
     "tiktok": "2026-12-11T10:08:00.000Z",
     "youtube": "2026-12-13T08:39:00.000Z"
    },
-   "desc_v": 5,
+   "desc_v": 6,
    "queued_at": "2026-12-09T10:08:48.174212+00:00",
    "cover_v": 4,
    "line": "Le disparan en plena pelea, se queda sin saber qué ha pasado y el espíritu de agua acaba en el agua.",

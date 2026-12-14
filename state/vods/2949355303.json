@@ -32,7 +32,7 @@
     "tiktok": "2026-12-10T13:20:00.000Z",
     "youtube": "2026-12-11T17:59:00.000Z"
    },
-   "desc_v": 5,
+   "desc_v": 6,
    "queued_at": "2026-12-09T10:07:26.405872+00:00",
    "cover_v": 4,
    "line": "Le matan a Charlotte, la que tenía contratada, mientras pide a su equipo que vaya hacia él.",
@@ -69,7 +69,7 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-13T19:44:00.000Z"
    },
-   "desc_v": 5,
+   "desc_v": 6,
    "cover_v": 4,
    "queued_at": "2026-12-09T16:05:26.283740+00:00",
    "line": "Se queja de lo que acaba de pasar y se anima a seguir.",
@@ -107,7 +107,7 @@
     "tiktok": "2026-12-11T19:01:00.000Z",
     "youtube": "2026-12-13T08:39:00.000Z"
    },
-   "desc_v": 5,
+   "desc_v": 6,
    "line": "Se le ve pegando con las espadas mientras comenta algo que no queda del todo claro.",
    "ai": true,
    "title_v": 2,
@@ -139,7 +139,7 @@
    "reviewed": true,
    "line": "Polu me reta a una pelea en plena partida, con gente y cofres cerca.",
    "ai": true,
-   "desc_v": 5,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok",
@@ -177,7 +177,7 @@
    "reviewed": true,
    "line": "Me avisan de que hay gente cerca y voy hacia allí.",
    "ai": true,
-   "desc_v": 0,
+   "desc_v": 6,
    "title_v": 2,
    "queued_on": [
     "tiktok",
