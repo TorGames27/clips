@@ -41,7 +41,7 @@ def _published_links():
     import buffer
     org = buffer.organization_id()
     q = ("query($o: OrganizationId!, $a: String) { posts(first: 100, after: $a, input: {organizationId: $o, "
-         "filter: {status: [sent]}}) { edges { node { dueAt channelService externalLink } } "
+         "filter: {status: [sent]}}) { edges { node { dueAt channelService externalLink assets { thumbnail } } } "
          "pageInfo { hasNextPage endCursor } } }")
     links, after = {}, None
     for _ in range(5):
@@ -50,7 +50,8 @@ def _published_links():
             n = e["node"]
             k = _key(n.get("channelService"), n.get("dueAt"))
             if k and n.get("externalLink"):
-                links[k] = n["externalLink"]
+                thumb = next((a.get("thumbnail") for a in (n.get("assets") or []) if a.get("thumbnail")), None)
+                links[k] = (n["externalLink"], thumb)
         if not page["pageInfo"]["hasNextPage"]:
             break
         after = page["pageInfo"]["endCursor"]
@@ -92,14 +93,16 @@ def announce(state, repo, branch, twitch_login="TorGames27"):
             print(f"  … discord: {clip['file']} aún sin enlace publicado, espera")
             continue
         game = clip.get("game") or ""
-        lines = [f"🎬 **{clip.get('title', 'Nuevo clip')}**" + (f" · {game}" if game else "")]
-        for i, (service, link) in enumerate(found):
-            # el primero sin <> para que Discord muestre la vista previa del vídeo
-            lines.append(f"▶️ {NAMES.get(service, service)}: " + (link if i == 0 else f"<{link}>"))
-        lines.append(f"Recién salido del directo 🍻 ¿Te lo perdiste? → <https://twitch.tv/{twitch_login}>")
+        first_link, thumb = found[0][1]
+        watch = " · ".join(f"[{NAMES.get(sv, sv)}]({lk})" for sv, (lk, _) in found)
+        embed = {"title": f"🎬 {clip.get('title', 'Nuevo clip')}" + (f" · {game}" if game else ""),
+                 "url": first_link, "color": 0xF5A623,
+                 "description": f"▶️ Míralo en {watch}\nRecién salido del directo 🍻 ¿Te lo perdiste? → "
+                                f"[twitch.tv/{twitch_login}](https://twitch.tv/{twitch_login})"}
+        if thumb:
+            embed["image"] = {"url": thumb}
         try:
-            _post(url, {"username": "Clips del Bar", "content": "\n".join(lines)[:1900],
-                        "allowed_mentions": {"parse": []}})
+            _post(url, {"username": "Clips del Bar", "embeds": [embed], "allowed_mentions": {"parse": []}})
             clip["discord"] = now.isoformat()
             sent += 1
             print(f"  → discord: {clip['file']} ({', '.join(s for s, _ in found)})")
