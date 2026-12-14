@@ -66,6 +66,7 @@ jobs:
         run: |
           python tools/pipeline.py review
           python tools/pipeline.py retitle
+          python tools/pipeline.py reline
           python tools/pipeline.py covers
           git add -A clips state
           if ! git diff --cached --quiet; then

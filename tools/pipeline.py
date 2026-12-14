@@ -139,7 +139,7 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
                          "end": round(w0 + ce, 1), "game": g, **m, "targets": targets,
                          "transcript": " ".join(x[2] for x in clip_words)[:600], "peak_rel": round(peak - cs, 1),
                          "cover": True, "cover_v": cover.COVER_V, "cover_posts": True, "event": w.get("event", ""),
-                         "title_v": meta.TITLE_V, "created_at": now().isoformat()})
+                         "title_v": meta.TITLE_V, "line_v": meta.LINE_V, "created_at": now().isoformat()})
             if on_clip:
                 on_clip(made[-1])
             print(f"  ✔ {name}  [{w0 + cs:.0f}s-{w0 + ce:.0f}s, {ce - cs:.0f} s]  {'+'.join(targets)}  {m['title']}")
@@ -481,6 +481,29 @@ def retitle():
     print(f"{n} títulos reescritos.")
 
 
+def reline():
+    """Rewrite in first person the description line of clips not published yet."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    state = load_state()
+    n = 0
+    for c in state["pending"] + state["queued"]:
+        if not c.get("ai") or c.get("line_v") == meta.LINE_V:
+            continue
+        dues = [d for d in (c.get("due") or {}).values() if d]
+        if dues and not c.get("targets") and all(dt.datetime.fromisoformat(d.replace("Z", "+00:00")) <= now()
+                                                  for d in dues):
+            continue
+        new = meta.line(c.get("transcript", ""), c["title"], c.get("game", ""))
+        if new is None:
+            continue
+        c.update({"line": new, "line_v": meta.LINE_V, "desc_v": 0})
+        n += 1
+        print(f"  ✎ {c['file']}: {new or '(sin línea)'}")
+    save_state(state)
+    print(f"{n} descripciones reescritas.")
+
+
 def covers():
     """Add the cover to clips made before covers existed (files still in the repo)."""
     import subprocess
@@ -578,6 +601,8 @@ if __name__ == "__main__":
         queue()
     elif cmd == "redo_all":
         redo_all()
+    elif cmd == "reline":
+        reline()
     elif cmd == "retitle":
         retitle()
     elif cmd == "review":

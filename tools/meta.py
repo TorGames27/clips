@@ -3,6 +3,10 @@ import json, os, re, urllib.request
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
 TITLE_V = 2  # bump to rewrite the titles of clips not yet published
+LINE_V = 2  # bump to rewrite the description line of clips not yet published
+LINE_RULES = ("LÍNEA: una sola frase en primera persona, como si la escribiera TorGames27, máx 12 palabras, sobria, sin emojis, "
+              "que diga solo lo que pasa claramente en el clip. Nada de \"el streamer\", \"se le ve\", \"le matan\". "
+              "Si no queda claro qué pasa, deja la línea vacía.")
 TITLE_RULES = 'TÍTULO: corto y seco, de 2 a 5 palabras, en minúsculas, español de España, sin emojis, sin signos de exclamación, sin contar la historia ni narrar, sin el nombre del juego ni del streamer. Como lo pondría un streamer adulto que no se esfuerza. Buenos: "10.000 puntos tirados", "el bot", "sin balas", "la bombona", "desde el árbol". Malos: "Me mata un infinito y me levanto a por él", "¡Kill de manual!".'
 
 
@@ -39,7 +43,8 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
         + TITLE_RULES +
-        " Devuelve SOLO un JSON con: title (según esas reglas), line (1 frase corta y sobria que cuente qué pasa), "
+        + " " + LINE_RULES +
+        " Devuelve SOLO un JSON con: title (según esas reglas), line (ver LÍNEA), "
         "caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
         "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
     )
@@ -76,7 +81,7 @@ def _quote(transcript):
     return best
 
 
-DESC_V = 5  # bump when the description format changes: scheduled posts get rewritten
+DESC_V = 6  # bump when the description format changes: scheduled posts get rewritten
 
 CTAS = ["Directos en twitch.tv/TorGames27"]
 GAME_TAGS = {
@@ -108,11 +113,12 @@ def description(clip):
     base = [t for t in clip.get("hashtags", []) if t.lower() not in ("#clips",)]
     extra = sorted(EXTRA_TAGS + gt, key=lambda t: _h(seed + t))[:4]
     tags = list(dict.fromkeys(base[:3] + extra + ["#TorGames27"]))
-    if clip.get("ai") and clip.get("line"):
-        line = clip["line"]
+    if clip.get("ai"):
+        txt = clip.get("line", "")
     else:
-        line = f"Clip de mi directo de {game}." if game else "Clip de mi directo."
-    return "\n".join([clip["title"], "", line, "", CTAS[0], "", " ".join(tags)])
+        txt = f"Clip de mi directo de {game}." if game else "Clip de mi directo."
+    parts = [clip["title"], ""] + ([txt, ""] if txt else []) + [CTAS[0], "", " ".join(tags)]
+    return "\n".join(parts)
 
 
 def review(transcript, game):
@@ -125,8 +131,8 @@ def review(transcript, game):
         f"{game or 'videojuegos'}:\n<<<\n{transcript[:2500]}\n>>>\n"
         "¿Merece publicarse en TikTok/Shorts? Solo si hay una jugada (kill, muerte, victoria, susto) con su reacción, "
         "o algo dicho que tenga gracia. Charla de relleno, menús o hablar de otras cosas: no.\n"
-        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"...\", \"line\": \"1 frase sobria\"}. "
-        + TITLE_RULES
+        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"...\", \"line\": \"...\"}. "
+        + TITLE_RULES + " " + LINE_RULES
     )
     body = json.dumps({"model": MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
@@ -137,4 +143,23 @@ def review(transcript, game):
         return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
     except Exception as e:
         print("Claude no disponible para revisar:", e)
+        return None
+
+
+def line(transcript, title, game):
+    """A first-person description line for a clip, or '' if nothing clear happens. None if Claude is not available."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key or not transcript:
+        return None
+    prompt = (f"Clip del directo de {game or 'videojuegos'} de TorGames27, titulado «{title}». Lo que se dice:\n<<<\n"
+              f"{transcript[:2500]}\n>>>\n{LINE_RULES}\nResponde SOLO un JSON: {{\"line\": \"...\"}}")
+    body = json.dumps({"model": MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
+        return (json.loads(re.search(r"\{.*\}", text, re.S).group(0)).get("line") or "").strip()
+    except Exception as e:
+        print("Claude no disponible para la descripción:", e)
         return None
