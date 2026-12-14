@@ -2,44 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952762644-12.mp4",
-   "score": 2.75,
-   "start": 3075.5,
-   "end": 3123.3,
-   "game": "Fortnite",
-   "title": "la bombona de butami",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Te hostias, tú. ¿Qué coño se ha metido? Pero está ahí, yo creo. Infinito eliminado. ¡Eh! ¡Huálus, Huálus, en el árbol! ¿Dónde está? Aquí encima del árbol. Me ha reventado, ¿eh? Toma. La bombona de Butami. Tía, pero no tiene nada más. No, creo que se recupera solo con la bombona, antes no he recuperado yo, ah no,",
-   "peak_rel": 27.5,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:51:51.970228+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Infinito cae y a mí me revientan con la bombona de butami.",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-13T20:03:00.000Z"
-   },
-   "line_v": 2
-  },
-  {
    "file": "2026-12-08-2952762644-13.mp4",
    "score": 3.1,
    "start": 3351.1,
@@ -379,6 +341,45 @@
    },
    "queued_at": "2026-12-13T21:33:18.882076+00:00",
    "line_v": 2
+  },
+  {
+   "file": "2026-12-08-2952762644-12.mp4",
+   "score": 2.75,
+   "start": 3075.5,
+   "end": 3123.3,
+   "game": "Fortnite",
+   "title": "la bombona de butami",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Te hostias, tú. ¿Qué coño se ha metido? Pero está ahí, yo creo. Infinito eliminado. ¡Eh! ¡Huálus, Huálus, en el árbol! ¿Dónde está? Aquí encima del árbol. Me ha reventado, ¿eh? Toma. La bombona de Butami. Tía, pero no tiene nada más. No, creo que se recupera solo con la bombona, antes no he recuperado yo, ah no,",
+   "peak_rel": 27.5,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:51:51.970228+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Infinito cae y a mí me revientan con la bombona de butami.",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-13T20:03:00.000Z",
+    "youtube": "2026-12-18T17:59:00.000Z"
+   },
+   "line_v": 2,
+   "queued_at": "2026-12-14T14:01:44.784552+00:00"
   }
  ]
 }
