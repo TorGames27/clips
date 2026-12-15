@@ -1,45 +1,6 @@
 {
  "processed": true,
- "pending": [
-  {
-   "file": "2026-12-08-2952762644-16.mp4",
-   "score": 8.89,
-   "start": 6044.1,
-   "end": 6092.3,
-   "game": "Fortnite",
-   "title": "detrás del árbol",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "¿Te has escuchado como... no te has saltado como los pies o algo así? No sé. A ver si van a estar en esta mierda. ¿Tienes una bomba para tirar aquí? ¿Dónde? ¿Aquí? En ese arbusto. A ver si te van a estar coliendo. ¡Ay! ¡Está mutocado uno detrás del árbol! ¡Vamos, no me jodas! ¡Si he tirado la bomba! ¡Si he tirado la bomba! Y te han saltado. Paso, tío. ¿Paramos un rato? Sí, sí. Voy a ver cómo hacen los clips eso.",
-   "peak_rel": 29.9,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T11:10:11.123328+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Tiré la bomba, pero el rival detrás del árbol saltó.",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-14T20:03:00.000Z"
-   },
-   "line_v": 2
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-08-2952762644-01.mp4",
@@ -385,6 +346,45 @@
    },
    "line_v": 2,
    "queued_at": "2026-12-14T23:21:32.174598+00:00"
+  },
+  {
+   "file": "2026-12-08-2952762644-16.mp4",
+   "score": 8.89,
+   "start": 6044.1,
+   "end": 6092.3,
+   "game": "Fortnite",
+   "title": "detrás del árbol",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "¿Te has escuchado como... no te has saltado como los pies o algo así? No sé. A ver si van a estar en esta mierda. ¿Tienes una bomba para tirar aquí? ¿Dónde? ¿Aquí? En ese arbusto. A ver si te van a estar coliendo. ¡Ay! ¡Está mutocado uno detrás del árbol! ¡Vamos, no me jodas! ¡Si he tirado la bomba! ¡Si he tirado la bomba! Y te han saltado. Paso, tío. ¿Paramos un rato? Sí, sí. Voy a ver cómo hacen los clips eso.",
+   "peak_rel": 29.9,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T11:10:11.123328+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Tiré la bomba, pero el rival detrás del árbol saltó.",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-14T20:03:00.000Z",
+    "youtube": "2026-12-19T18:19:00.000Z"
+   },
+   "line_v": 2,
+   "queued_at": "2026-12-15T12:01:57.998093+00:00"
   }
  ]
 }

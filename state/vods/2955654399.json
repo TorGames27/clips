@@ -144,7 +144,6 @@
    "ai": true,
    "line": "Le he dado en la cabeza.",
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "¡Ahí está! La he hecho con un poco la en la cabeza, ¿no? ¡Gabbertú! La he prozuanado. se pira la cara para las si Y le ha penetrado el cadáver.",
@@ -156,8 +155,14 @@
    "title_v": 2,
    "created_at": "2026-12-11T21:05:21.337601+00:00",
    "line_v": 2,
-   "desc_v": 0,
-   "reviewed": true
+   "desc_v": 6,
+   "reviewed": true,
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2026-12-17T13:20:00.000Z"
+   }
   }
  ],
  "queued": []
