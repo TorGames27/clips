@@ -2,44 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-08-2952891166-05.mp4",
-   "score": 6.96,
-   "start": 2898.6,
-   "end": 2933.5,
-   "game": "Fortnite",
-   "title": "no me hables en combate",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Madre mía, batalla de inválidos, tío. Vamos. Hay otro, hay otro. Pablo, tengo sorbetes, tómate los tiros y que... Calla, calla, calla. Me cago en la puta, Juanlu. No me hables cuando estoy en combate, tío. Lo peor es que era todo para ayudarte.",
-   "peak_rel": 18.4,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:23:47.729051+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Juanlu, no me hables en combate, que solo intentaba ayudarte.",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-15T10:08:00.000Z"
-   },
-   "line_v": 2
-  },
-  {
    "file": "2026-12-08-2952891166-07.mp4",
    "score": 10.87,
    "start": 4361.2,
@@ -308,6 +270,45 @@
    },
    "line_v": 2,
    "queued_at": "2026-12-16T05:56:48.326476+00:00"
+  },
+  {
+   "file": "2026-12-08-2952891166-05.mp4",
+   "score": 6.96,
+   "start": 2898.6,
+   "end": 2933.5,
+   "game": "Fortnite",
+   "title": "no me hables en combate",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "Madre mía, batalla de inválidos, tío. Vamos. Hay otro, hay otro. Pablo, tengo sorbetes, tómate los tiros y que... Calla, calla, calla. Me cago en la puta, Juanlu. No me hables cuando estoy en combate, tío. Lo peor es que era todo para ayudarte.",
+   "peak_rel": 18.4,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:23:47.729051+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "Juanlu, no me hables en combate, que solo intentaba ayudarte.",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-15T10:08:00.000Z",
+    "youtube": "2026-12-21T05:48:00.000Z"
+   },
+   "line_v": 2,
+   "queued_at": "2026-12-17T00:04:36.366397+00:00"
   }
  ]
 }
