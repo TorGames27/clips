@@ -1,46 +1,6 @@
 {
  "processed": true,
- "pending": [
-  {
-   "file": "2026-12-08-2952891166-14.mp4",
-   "score": 7.23,
-   "start": 7668.3,
-   "end": 7715.5,
-   "game": "Fortnite",
-   "title": "momento raro de partida",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "¿Qué irá por esto de aquí? No se lo... ¡Vale por detrás! Joder. Abajo, abajo. ¿Qué pasa? ¡Piátame este! ¿Qué? ¿Quieres que te acerque a los culinados? No, no se va. ¿Vale? Vale, se ve. Mira, no revientale a un hermanito con puñetazo, tío. Os lo voy a dejar tú. Venga. Chao.",
-   "peak_rel": 30.7,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:56:35.744574+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "",
-   "ai": true,
-   "desc_v": 6,
-   "title_v": 2,
-   "line_v": 2,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-16T05:37:00.000Z"
-   },
-   "discord": "2026-12-17T13:02:40.847231+00:00"
-  }
- ],
+ "pending": [],
  "queued": [
   {
    "file": "2026-12-08-2952891166-01.mp4",
@@ -318,6 +278,46 @@
    "line_v": 2,
    "discord": "2026-12-17T13:02:40.847231+00:00",
    "queued_at": "2026-12-18T17:44:16.826228+00:00"
+  },
+  {
+   "file": "2026-12-08-2952891166-14.mp4",
+   "score": 7.23,
+   "start": 7668.3,
+   "end": 7715.5,
+   "game": "Fortnite",
+   "title": "momento raro de partida",
+   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "targets": [],
+   "transcript": "¿Qué irá por esto de aquí? No se lo... ¡Vale por detrás! Joder. Abajo, abajo. ¿Qué pasa? ¡Piátame este! ¿Qué? ¿Quieres que te acerque a los culinados? No, no se va. ¿Vale? Vale, se ve. Mira, no revientale a un hermanito con puñetazo, tío. Os lo voy a dejar tú. Venga. Chao.",
+   "peak_rel": 30.7,
+   "cover": true,
+   "cover_posts": true,
+   "event": "",
+   "created_at": "2026-12-09T10:56:35.744574+00:00",
+   "cover_v": 4,
+   "reviewed": true,
+   "line": "",
+   "ai": true,
+   "desc_v": 6,
+   "title_v": 2,
+   "line_v": 2,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-16T05:37:00.000Z",
+    "youtube": "2026-12-23T05:54:00.000Z"
+   },
+   "discord": "2026-12-17T13:02:40.847231+00:00",
+   "queued_at": "2026-12-18T21:59:09.682371+00:00"
   }
  ]
 }
