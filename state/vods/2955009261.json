@@ -2,48 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-10-2955009261-02.mp4",
-   "score": 0.0,
-   "start": 6942.3,
-   "end": 6991.8,
-   "game": "Fortnite",
-   "title": "un tirito tontino",
-   "caption": "Le meten 200 de daño y los eliminan; dice que el rival no puede tener más de 150 de vida. #Fortnite #FortniteClips #Directo #Twitch #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteClips",
-    "#Directo",
-    "#Twitch",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Nos mata de un tirito y no me lo creo.",
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "No me lo creo, tío, no me lo creo. Macaulay Kurkin, Macaulay Kurkin, Macaulay, Macaulay, Macaulay Kurkin, Macaulay, Macaulay, Macaulay Kurkin, Macaulay, Macaulay, Macaulay, Macaulay Kurkin. Eh, un tirito así tontino. La acaba de meter 200 y nos ha muerto? Pero, ¿estáis viendo la vida que tiene? Como máximo puede tener 150, tío.",
-   "peak_rel": 30.7,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T03:15:42.611006+00:00",
-   "line_v": 2,
-   "desc_v": 6,
-   "reviewed": true,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-16T20:03:00.000Z"
-   },
-   "discord": "2026-12-17T13:02:40.847231+00:00"
-  },
-  {
    "file": "2026-12-10-2955009261-09.mp4",
    "score": 0.0,
    "start": 2640.5,
@@ -129,6 +87,49 @@
    },
    "discord": "2026-12-17T13:02:40.847231+00:00",
    "queued_at": "2026-12-19T12:02:38.409711+00:00"
+  },
+  {
+   "file": "2026-12-10-2955009261-02.mp4",
+   "score": 0.0,
+   "start": 6942.3,
+   "end": 6991.8,
+   "game": "Fortnite",
+   "title": "un tirito tontino",
+   "caption": "Le meten 200 de daño y los eliminan; dice que el rival no puede tener más de 150 de vida. #Fortnite #FortniteClips #Directo #Twitch #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#FortniteClips",
+    "#Directo",
+    "#Twitch",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Nos mata de un tirito y no me lo creo.",
+   "targets": [],
+   "transcript": "No me lo creo, tío, no me lo creo. Macaulay Kurkin, Macaulay Kurkin, Macaulay, Macaulay, Macaulay Kurkin, Macaulay, Macaulay, Macaulay Kurkin, Macaulay, Macaulay, Macaulay, Macaulay Kurkin. Eh, un tirito así tontino. La acaba de meter 200 y nos ha muerto? Pero, ¿estáis viendo la vida que tiene? Como máximo puede tener 150, tío.",
+   "peak_rel": 30.7,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T03:15:42.611006+00:00",
+   "line_v": 2,
+   "desc_v": 6,
+   "reviewed": true,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-16T20:03:00.000Z",
+    "youtube": "2026-12-24T16:00:00.000Z"
+   },
+   "discord": "2026-12-17T13:02:40.847231+00:00",
+   "queued_at": "2026-12-19T21:17:35.123491+00:00"
   }
  ]
 }
