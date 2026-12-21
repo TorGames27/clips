@@ -2,48 +2,6 @@
  "processed": true,
  "pending": [
   {
-   "file": "2026-12-11-2955654399-02.mp4",
-   "score": 0.0,
-   "start": 1981.3,
-   "end": 2025.5,
-   "game": "Fortnite",
-   "title": "escuadrón entero",
-   "caption": "Elimina a un escuadrón entero, pero acaba rematado al final. #Fortnite #FortniteClips #Eliminaciones #Remate #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#FortniteClips",
-    "#Eliminaciones",
-    "#Remate",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "ai": true,
-   "line": "Elimino a un escuadrón entero y me rematan.",
-   "targets": [
-    "youtube"
-   ],
-   "transcript": "Escuadrón de infinitos eliminados eliminados. Todos los infinitos eliminados. 98S. A ver, tiro. Solo viendo el mapa es literalmente con piedad. Hay uno caer burto, tío, qué locura. Y me remata la pedazo de puta zorra, que es una zorra de mierda su puta madre, tío. ¿Se ha tragado? Que le esté entregando, venga a rematar, tío.",
-   "peak_rel": 27.7,
-   "cover": true,
-   "cover_v": 4,
-   "cover_posts": true,
-   "event": "",
-   "title_v": 2,
-   "created_at": "2026-12-11T20:18:26.581445+00:00",
-   "line_v": 2,
-   "desc_v": 6,
-   "reviewed": true,
-   "queued_on": [
-    "tiktok"
-   ],
-   "due": {
-    "tiktok": "2026-12-16T20:03:00.000Z"
-   },
-   "discord": "2026-12-17T19:46:38.206663+00:00"
-  },
-  {
    "file": "2026-12-11-2955654399-03.mp4",
    "score": 1.31,
    "start": 6929.9,
@@ -170,6 +128,49 @@
    "line_v": 2,
    "discord": "2026-12-16T17:15:21.017428+00:00",
    "queued_at": "2026-12-20T21:36:24.780018+00:00"
+  },
+  {
+   "file": "2026-12-11-2955654399-02.mp4",
+   "score": 0.0,
+   "start": 1981.3,
+   "end": 2025.5,
+   "game": "Fortnite",
+   "title": "escuadrón entero",
+   "caption": "Elimina a un escuadrón entero, pero acaba rematado al final. #Fortnite #FortniteClips #Eliminaciones #Remate #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#Fortnite",
+    "#FortniteClips",
+    "#Eliminaciones",
+    "#Remate",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Elimino a un escuadrón entero y me rematan.",
+   "targets": [],
+   "transcript": "Escuadrón de infinitos eliminados eliminados. Todos los infinitos eliminados. 98S. A ver, tiro. Solo viendo el mapa es literalmente con piedad. Hay uno caer burto, tío, qué locura. Y me remata la pedazo de puta zorra, que es una zorra de mierda su puta madre, tío. ¿Se ha tragado? Que le esté entregando, venga a rematar, tío.",
+   "peak_rel": 27.7,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "created_at": "2026-12-11T20:18:26.581445+00:00",
+   "line_v": 2,
+   "desc_v": 6,
+   "reviewed": true,
+   "queued_on": [
+    "tiktok",
+    "youtube"
+   ],
+   "due": {
+    "tiktok": "2026-12-16T20:03:00.000Z",
+    "youtube": "2026-12-25T17:59:00.000Z"
+   },
+   "discord": "2026-12-17T19:46:38.206663+00:00",
+   "queued_at": "2026-12-21T15:14:40.125011+00:00"
   }
  ]
 }
