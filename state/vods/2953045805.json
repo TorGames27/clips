@@ -38,7 +38,8 @@
    "line": "Se queda impresionado con una jugada de habilidad y dice que tendrán que aprender a jugar con mando.",
    "ai": true,
    "title_v": 2,
-   "discord": "omitido"
+   "discord": "omitido",
+   "deleted": true
   },
   {
    "file": "2026-12-08-2953045805-02.mp4",
@@ -76,7 +77,8 @@
    "line": "Tor no recuerda cuándo jugó sus últimas partidas de Rocket League y se pregunta si alguien usó su cuenta.",
    "ai": true,
    "title_v": 2,
-   "discord": "omitido"
+   "discord": "omitido",
+   "deleted": true
   },
   {
    "file": "2026-12-08-2953045805-03.mp4",
@@ -114,7 +116,8 @@
    "line": "Habla del trabajo y del dinero y luego se queja de un toque en la partida.",
    "ai": true,
    "title_v": 2,
-   "discord": "omitido"
+   "discord": "omitido",
+   "deleted": true
   }
  ]
 }
