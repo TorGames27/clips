@@ -1,9 +1,9 @@
 {
- "processed": true,
+ "processed": false,
  "pending": [],
  "queued": [
   {
-   "file": "2026-12-06-2951461501-01.mp4",
+   "file": "2026-12-06-2951461501-01.mp4#publicado",
    "score": 2.89,
    "start": 369.6,
    "end": 416.6,
@@ -42,7 +42,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-03.mp4",
+   "file": "2026-12-06-2951461501-03.mp4#publicado",
    "score": 7.49,
    "start": 628.8,
    "end": 675.5,
@@ -83,7 +83,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-04.mp4",
+   "file": "2026-12-06-2951461501-04.mp4#publicado",
    "score": 2.84,
    "start": 950.3,
    "end": 998.3,
@@ -124,7 +124,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-06.mp4",
+   "file": "2026-12-06-2951461501-06.mp4#publicado",
    "score": 2.75,
    "start": 1320.3,
    "end": 1365.8,
@@ -165,38 +165,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-07.mp4",
-   "score": 6.48,
-   "start": 1362,
-   "end": 1406.5,
-   "game": "Fortnite",
-   "title": "matar infinitos, poca xp",
-   "caption": "Clip del directo en Twitch (TorGames27) #Fortnite #TorGames27 #gaming #twitch #clips",
-   "hashtags": [
-    "#Fortnite",
-    "#TorGames27",
-    "#gaming",
-    "#twitch",
-    "#clips"
-   ],
-   "targets": [],
-   "transcript": "Va el otro también para allá. Te ha abatido un infinito. Un infinito era, tío. Este no será tu fin. Levante. Vuelve y deténlo. Eso hay que matarlo, tío, eso. Matando infinitos no dan mucha experiencia.",
-   "peak_rel": 28,
-   "cover": true,
-   "cover_posts": true,
-   "event": "",
-   "created_at": "2026-12-09T10:43:51.334309+00:00",
-   "cover_v": 4,
-   "reviewed": true,
-   "line": "Me ha abatido un infinito; me levanto y vuelvo a por él.",
-   "ai": true,
-   "desc_v": 0,
-   "title_v": 2,
-   "queued_at": "2026-12-11T19:32:24.170220+00:00",
-   "line_v": 2
-  },
-  {
-   "file": "2026-12-06-2951461501-08.mp4",
+   "file": "2026-12-06-2951461501-08.mp4#publicado",
    "score": 6.86,
    "start": 1880.7,
    "end": 1920.5,
@@ -233,10 +202,11 @@
    },
    "queued_at": "2026-12-11T19:32:24.170251+00:00",
    "line_v": 2,
-   "discord": "omitido"
+   "discord": "omitido",
+   "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-09.mp4",
+   "file": "2026-12-06-2951461501-09.mp4#publicado",
    "score": 2.04,
    "start": 2358.8,
    "end": 2403.5,
@@ -273,10 +243,11 @@
    },
    "queued_at": "2026-12-11T19:32:24.170253+00:00",
    "line_v": 2,
-   "discord": "2026-12-14T23:40:40.661519+00:00"
+   "discord": "2026-12-14T23:40:40.661519+00:00",
+   "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-10.mp4",
+   "file": "2026-12-06-2951461501-10.mp4#publicado",
    "score": 3.14,
    "start": 2890.4,
    "end": 2935.5,
@@ -313,10 +284,11 @@
    },
    "queued_at": "2026-12-11T19:32:24.170255+00:00",
    "line_v": 2,
-   "discord": "2026-12-14T23:40:40.661519+00:00"
+   "discord": "2026-12-14T23:40:40.661519+00:00",
+   "deleted": true
   },
   {
-   "file": "2026-12-06-2951461501-11.mp4",
+   "file": "2026-12-06-2951461501-11.mp4#publicado",
    "score": 7.29,
    "start": 3243.2,
    "end": 3289.5,
@@ -353,7 +325,8 @@
    },
    "queued_at": "2026-12-13T04:25:48.062873+00:00",
    "line_v": 2,
-   "discord": "2026-12-14T23:40:40.661519+00:00"
+   "discord": "2026-12-14T23:40:40.661519+00:00",
+   "deleted": true
   }
  ]
 }

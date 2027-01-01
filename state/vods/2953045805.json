@@ -1,9 +1,9 @@
 {
- "processed": true,
+ "processed": false,
  "pending": [],
  "queued": [
   {
-   "file": "2026-12-08-2953045805-01.mp4",
+   "file": "2026-12-08-2953045805-01.mp4#publicado",
    "score": 1.98,
    "start": 875.4,
    "end": 920.8,
@@ -42,7 +42,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-08-2953045805-02.mp4",
+   "file": "2026-12-08-2953045805-02.mp4#publicado",
    "score": 2.23,
    "start": 1233.1,
    "end": 1287.3,
@@ -81,7 +81,7 @@
    "deleted": true
   },
   {
-   "file": "2026-12-08-2953045805-03.mp4",
+   "file": "2026-12-08-2953045805-03.mp4#publicado",
    "score": 2.03,
    "start": 2333.4,
    "end": 2376.5,
