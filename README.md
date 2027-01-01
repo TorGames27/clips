@@ -6,10 +6,10 @@ Cada 3 horas GitHub Actions (cada directo pendiente se procesa en su propia máq
 
 1. Comprueba si hay un directo nuevo **terminado** (si estás en directo, espera).
 2. Busca unos 40 momentos candidatos por lo que dices, el audio y el chat, y **lee la pantalla del juego** alrededor de cada uno (OCR): detecta tus kills y derribos, las del equipo en el kill feed, tus muertes ("Has quedado en el puesto…", "Te ha eliminado…") y las victorias, y descarta lobby, tienda y menús. Además descarga el audio del VOD y el chat, transcribe rápido todo lo que dices y puntúa cada segundo: lo que dices (kills, muertes, victorias, risas, sustos: "le he matado", "me han matado", "jajaja", "madre mía"…), que haya conversación alrededor (para que el clip tenga sentido), picos de volumen, el chat y los clips de tus viewers. Con `ANTHROPIC_API_KEY`, Claude lee la transcripción de los mejores candidatos y elige los que se entienden solos.
-3. Descarga en 1080p unos 80 s alrededor de **cada momento destacado** (entre 6 y 24 por directo, según lo que haya dado de sí).
+3. Descarga en 1080p unos 80 s alrededor de **cada momento destacado** (máximo 16 por directo y sin mínimo: si no hay nada bueno, no sale nada).
 4. Separa tu voz del sonido del juego (Demucs) y lo vuelve a mezclar con el juego más bajo, que además se aparta cuando hablas.
 5. Elige dónde cortar para no partir una frase, una kill o una muerte: empieza en una pausa antes de una frase y acaba cuando la acción se ha calmado y has terminado de hablar (máx. 58 s).
-6. Hace **zoom** sobre el juego en el momento clave (la kill, la muerte…) y en tus reacciones más fuertes. Lo pasa a 1080×1920: el juego en el centro, fondo desenfocado, el nombre del juego y `twitch.tv/TorGames27` arriba, y subtítulos palabra a palabra (Whisper sobre tu voz ya separada).
+6. Hace **zoom** sobre el juego en el momento clave (la kill, la muerte…) y en tus reacciones más fuertes. Lo pasa a 1080×1920: el juego en el centro, fondo desenfocado, el nombre del juego y `twitch.tv/TorGames27` arriba, y subtítulos palabra a palabra (Whisper `large-v3-turbo` sobre tu voz ya separada). Antes de montar el vídeo, Claude lee el clip: descarta los que no se entienden o son relleno y corrige las palabras mal oídas.
 7. Título, descripción y hashtags: con Claude si pones `ANTHROPIC_API_KEY`; si no, con una plantilla.
 8. Sube el vídeo a `clips/` y lo pone en cola en Buffer, en **TikTok y en YouTube**. Mantiene como mucho 9 programados por canal (el plan gratis de Buffer permite 10) y el resto espera su turno en `state/state.json`. **Nunca repite un momento en la misma plataforma**: lleva la cuenta de qué se ha mandado a cada una.
 9. Borra del repo los vídeos que se pusieron en cola hace más de 21 días.
@@ -40,7 +40,7 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
 
 | Clave | Para qué |
 |---|---|
-| `max_clips_per_stream` / `min_clips_per_stream` | Saca todos los momentos destacados del directo, entre 6 y 24 |
+| `max_clips_per_stream` / `min_clips_per_stream` | Máximo por directo; el mínimo solo se usa si Claude no está disponible |
 | `min_score` | Listón para que un momento cuente como destacado (más alto = más exigente) |
 | `youtube_share` | Parte de los clips que va también a YouTube (1 = todos) |
 | `clip_before_s` / `clip_after_s` | Duración orientativa antes y después del pico; el corte real se ajusta a pausas y a la acción |
@@ -48,7 +48,8 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
 | `skip_start_s` | Ignora los primeros 2 min (pantalla de inicio) |
 | `max_queued` | Máximo de posts programados por canal en Buffer |
 | `base_hashtags` | Hashtags que van siempre |
-| `whisper_model` | `medium` (más preciso, por defecto) o `small` (más rápido) |
+| `whisper_model` | `large-v3-turbo` (subtítulos) |
+| `scan_model` | `small` (lectura rápida de todo el directo para elegir momentos) |
 
 Para probarlo en local con un vídeo tuyo, sin publicar nada:
 

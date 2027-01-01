@@ -5,7 +5,7 @@
 3. Moments without talking around them are worth less: a clip needs some story.
 4. If ANTHROPIC_API_KEY is set, Claude reads the transcript around the best candidates and picks the
    ones that make sense on their own (a kill with its reaction, a joke with its punchline...)."""
-import json, os, re, unicodedata, urllib.request
+import json, os, re, unicodedata
 import numpy as np
 
 KEYWORDS = {
@@ -78,39 +78,45 @@ def context(segments, t0, t1):
 
 
 def claude_pick(segments, candidates, k, game_at):
-    """Let Claude choose the k best self-contained moments among the candidates. Returns peaks or None."""
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not key or not segments:
+    """Claude chooses UP TO k self-contained moments among the candidates (dicts with peak and event).
+    Returns [(peak, candidate)], [] if nothing is worth it, or None if Claude is not available."""
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip() or not segments or not candidates:
         return None
+    import meta
     blocks = []
     for i, c in enumerate(candidates):
-        blocks.append(f"### Candidato {i} (pico en {c} s, juego: {game_at(c) or '?'})\n{context(segments, c - 45, c + 30)}")
+        p = c["peak"]
+        blocks.append(f"### Candidato {i} (pico en {p} s, juego: {game_at(p) or '?'}, en pantalla: "
+                      f"{c.get('event') or 'nada claro'})\n{context(segments, p - 45, p + 30)}")
     prompt = (
         "Eres editor de clips de TorGames27, streamer español de videojuegos. Abajo tienes candidatos de su directo "
-        "con la transcripción de lo que dice ([segundo] texto). Elige los " + str(k) + " mejores para TikTok/Shorts: "
-        "kills o jugadas buenas con su reacción, muertes o fails graciosos, momentos de risa, sustos, frases "
-        "con gracia. Cada clip tiene que entenderse solo, con algo de historia (qué pasa y su reacción). Descarta "
-        "momentos de menús, esperas, charla sin interés o cortes a mitad de una conversación.\n\n"
-        + "\n\n".join(blocks) +
-        "\n\nResponde SOLO con un JSON: lista de objetos {\"candidato\": n, \"pico\": segundo exacto del momento "
-        "clave según la transcripción, \"motivo\": frase corta}, del mejor al peor."
+        "con la transcripción automática de lo que se dice ([segundo] texto; puede tener fallos). Elige los que de "
+        f"verdad funcionarían en TikTok/Shorts, COMO MUCHO {k}. No hay mínimo: si solo valen 2, devuelve 2; si no "
+        "vale ninguno, devuelve []. Valen: kills o jugadas con su reacción, muertes o fallos graciosos, risas, "
+        "sustos, piques entre amigos y frases con remate. Tiene que entenderlo alguien que no conoce el canal. No "
+        "valen: menús, tienda, esperas, charla de trabajo o temas personales, frases sueltas sin relación, ni "
+        "momentos cuyo texto no se entiende.\n\n"
+        + "\n\n".join(blocks)[:180000] +
+        "\n\nResponde SOLO con un JSON: lista de objetos {\"candidato\": n, \"pico\": segundo exacto de la jugada o "
+        "del remate, \"motivo\": frase corta}, del mejor al peor."
     )
-    body = json.dumps({"model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"), "max_tokens": 6000,
-                       "messages": [{"role": "user", "content": prompt[:180000]}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
-        picks = json.loads(re.search(r"\[.*\]", text, re.S).group(0))
+        picks = json.loads(re.search(r"\[.*\]", meta.ask(prompt, 8000), re.S).group(0))
         out = []
-        for p in picks[:k]:
-            c = candidates[int(p["candidato"])]
-            peak = int(p.get("pico", c))
-            peak = peak if abs(peak - c) <= 45 else c
+        for p in picks:
+            i = int(p["candidato"])
+            if not 0 <= i < len(candidates):
+                continue
+            c = candidates[i]
+            peak = int(p.get("pico") or c["peak"])
+            peak = peak if abs(peak - c["peak"]) <= 45 else c["peak"]
+            if any(abs(peak - q) < 45 for q, _ in out):
+                continue  # same moment twice
             print(f"  Claude: {peak}s · {p.get('motivo', '')}")
-            out.append(peak)
-        return out or None
+            out.append((peak, c))
+            if len(out) >= k:
+                break
+        return out
     except Exception as e:
         print("Claude no disponible para elegir momentos:", e)
         return None

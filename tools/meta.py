@@ -2,6 +2,7 @@
 import json, os, re, urllib.request
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+EDITOR_MODEL = os.environ.get("CLAUDE_EDITOR_MODEL", "claude-sonnet-5-6")  # chooses and reviews the clips
 TITLE_V = 2  # bump to rewrite the titles of clips not yet published
 LINE_V = 2  # bump to rewrite the description line of clips not yet published
 LINE_RULES = ("LÍNEA: una sola frase en primera persona, como si la escribiera TorGames27, máx 12 palabras, sobria, sin emojis, "
@@ -42,8 +43,7 @@ def make(transcript, game, base_tags, n=1, seed="", event=""):
     prompt = (
         "Eres el community manager de TorGames27, streamer español de videojuegos. "
         f"Juego: {game or 'desconocido'}. Transcripción de un clip de su directo:\n<<<\n{transcript[:2500]}\n>>>\n"
-        + TITLE_RULES +
-        + " " + LINE_RULES +
+        + TITLE_RULES + " " + LINE_RULES +
         " Devuelve SOLO un JSON con: title (según esas reglas), line (ver LÍNEA), "
         "caption (igual que line) y hashtags (3 a 5 hashtags del juego y del momento, con #). "
         "No inventes nada que no esté en la transcripción. Si no pasa nada claro, título neutro."
@@ -144,6 +144,74 @@ def review(transcript, game):
     except Exception as e:
         print("Claude no disponible para revisar:", e)
         return None
+
+
+def edit(words, game, event="", before=""):
+    """Claude reads the exact words of a cut clip BEFORE it is rendered: decides if it is worth publishing, fixes
+    the words Whisper misheard (same number of words, so the timing stays) and writes title and line.
+    Returns (verdict, words); verdict is None if Claude is not available."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key or not words:
+        return None, words
+    numbered = " ".join(f"{i}:{w}" for i, (_, _, w) in enumerate(words))
+    prompt = (
+        f"Eres el editor de clips de TorGames27, streamer español. Juego: {game or 'desconocido'}. "
+        f"Leído en la pantalla del juego: {event or 'nada claro'}. Justo antes del clip se dice (transcripción "
+        f"rápida, puede tener fallos): {before[-500:] or '-'}\n"
+        f"Palabras del clip, numeradas (reconocimiento automático, hablan varios amigos a la vez y a veces se cuela "
+        f"la voz del propio juego):\n<<<\n{numbered}\n>>>\n"
+        "1) KEEP: sé exigente. true solo si alguien que no conoce el canal entiende qué pasa y le interesa: una jugada "
+        "con su reacción, una muerte o fallo gracioso, un susto, un pique o una frase con gracia que tenga remate "
+        "DENTRO del clip. false si es charla de relleno, menús, tienda, cosas personales (trabajo, dinero, "
+        "entrevistas), frases sueltas sin relación, texto que no se entiende, o si empieza o acaba a medias de "
+        "lo importante. Ante la duda, false.\n"
+        "2) FIXES: corrige solo las palabras claramente mal oídas, cuando el contexto deje claro cuál era "
+        "(ortografía, tildes, nombres, términos del juego). Una palabra por número, sin añadir, unir ni reordenar. "
+        "Usa \"\" solo para borrar una palabra que sea ruido repetido. No suavices los tacos ni inventes.\n"
+        "Responde SOLO un JSON: {\"keep\": true/false, \"motivo\": \"...\", \"title\": \"...\", \"line\": \"...\", "
+        "\"fixes\": {\"12\": \"palabra\"}}. " + TITLE_RULES + " " + LINE_RULES
+    )
+    try:
+        data = json.loads(re.search(r"\{.*\}", ask(prompt, 6000), re.S).group(0))
+        if not isinstance(data.get("keep"), bool) or (data["keep"] and not str(data.get("title") or "").strip()):
+            raise ValueError("respuesta incompleta")
+    except Exception as e:
+        print("    Claude no disponible para revisar el clip:", e)
+        return None, words
+    return data, apply_fixes(words, data.get("fixes"))
+
+
+def apply_fixes(words, fixes):
+    """Put the corrected words in place. If Claude wants to change too much, it is rewriting: keep the original."""
+    ok = {}
+    for k, v in (fixes.items() if isinstance(fixes, dict) else []):
+        if str(k).isdigit() and int(k) < len(words) and isinstance(v, str) and len(v.split()) <= 1:
+            ok[int(k)] = v.strip()
+    if len(ok) > max(3, 0.35 * len(words)):
+        print(f"    demasiadas correcciones ({len(ok)} de {len(words)}): se deja el texto original")
+        return words
+    return [(s, e, ok.get(i, w)) for i, (s, e, w) in enumerate(words) if ok.get(i, w)]
+
+
+def ask(prompt, max_tokens=6000, timeout=180):
+    """Text answer of Claude: the good model first, the cheap one if it fails."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    err = None
+    for model in dict.fromkeys([EDITOR_MODEL, MODEL]):
+        body = json.dumps({"model": model, "max_tokens": max_tokens,
+                           "messages": [{"role": "user", "content": prompt}]}).encode()
+        req = urllib.request.Request("https://api.anthropic.com/v1/messages", body, headers={
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                text = "".join(b.get("text", "") for b in json.load(r)["content"] if b.get("type") == "text")
+            if text.strip():
+                return text
+            err = ValueError("respuesta vacía")
+        except Exception as e:
+            err = e
+        print(f"    {model}: {err}")
+    raise err
 
 
 def line(transcript, title, game):

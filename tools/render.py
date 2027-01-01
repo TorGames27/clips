@@ -23,11 +23,11 @@ def normalize(src, out):
                     "-ar", "48000", out], check=True)
 
 
-GAMING_PROMPT = ("Directo de videojuegos en español de TorGames27 en Twitch. Fortnite, Minecraft, Rocket League, "
-                 "Pokémon, Resident Evil. Chat, GG, clip, bro, tío, madre mía, vamos.")
+GAMING_PROMPT = ("Directo de {game} en español de España, TorGames27 jugando con sus amigos Pablo y Juanlu. "
+                 "Hostia, tío, me han matado, le he dado, está tocado, vente, cúbreme.")
 
 
-def transcribe(media, language="es", model_name="medium", vad=True):
+def transcribe(media, language="es", model_name="medium", vad=True, game=""):
     """Word timestamps [(start, end, word)] with faster-whisper; [] if it is not available."""
     global _MODEL
     try:
@@ -36,13 +36,16 @@ def transcribe(media, language="es", model_name="medium", vad=True):
             _MODEL = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
         segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=vad,
                                     beam_size=5, condition_on_previous_text=False,
-                                    initial_prompt=GAMING_PROMPT,
+                                    initial_prompt=GAMING_PROMPT.format(game=game or "videojuegos"),
+                                    hallucination_silence_threshold=2.0,
                                     vad_parameters={"min_silence_duration_ms": 300})
         words = []
         for s in segs:
+            if s.compression_ratio > 2.6 or (s.no_speech_prob > 0.7 and s.avg_logprob < -0.8) or s.avg_logprob < -1.3:
+                continue  # noise or a loop: better no subtitle than an invented one
             for w in (s.words or []):
                 t = w.word.strip()
-                if t:
+                if t and w.probability >= 0.12:
                     words.append((float(w.start), float(w.end), t))
         return words
     except Exception as e:

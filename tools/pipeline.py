@@ -104,9 +104,9 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             audio.extract_wav(seg, wav)
             voice, game_audio = audio.separate(wav, os.path.join(tmp, f"sep{n}"))
             print("    voz separada del juego" if voice else "    sin separar: filtro de voz")
-            words = render.transcribe(voice or seg, CFG["language"], CFG["whisper_model"])
+            words = render.transcribe(voice or seg, CFG["language"], CFG["whisper_model"], game=g)
             if voice and len(words) < 4:  # quiet voice track: try the full audio
-                alt = render.transcribe(seg, CFG["language"], CFG["whisper_model"], vad=False)
+                alt = render.transcribe(seg, CFG["language"], CFG["whisper_model"], vad=False, game=g)
                 if len(alt) > len(words):
                     words = alt
             # 3. cut points that respect sentences and the action
@@ -114,7 +114,21 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             total = len(loud) / 10
             peak = w["peak"] - w0
             cs, ce = cuts.choose(words, loud, peak, total, CFG["clip_before_s"], CFG["clip_after_s"])
-            clip_words = [(s - cs, e - cs, t) for s, e, t in words if s >= cs - 0.05 and e <= ce + 0.3]
+            # a word that starts inside the clip is always shown, even if it ends right at the cut
+            clip_words = [(max(0.0, s - cs), min(e, ce) - cs, t) for s, e, t in words if cs - 0.05 <= s < ce - 0.1]
+            # 4. last filter, on the exact words of the clip and before spending time on the video
+            verdict = None
+            if os.environ.get("ANTHROPIC_API_KEY"):
+                if len(clip_words) < 6:
+                    print(f"  ✘ clip {n} descartado: casi no se habla")
+                    continue
+                verdict, clip_words = meta.edit(clip_words, g, w.get("event", ""), w.get("before", ""))
+                if verdict is None and w.get("event") not in ("kill", "derribo", "victoria", "muerte"):
+                    print(f"  ✘ clip {n} descartado: sin revisar y sin jugada en pantalla")
+                    continue
+                if verdict and not verdict["keep"]:
+                    print(f"  ✘ clip {n} descartado: {verdict.get('motivo', '')}")
+                    continue
             ass = os.path.join(tmp, f"seg{n}.ass")
             render.write_ass(clip_words, ass)
             name = f"{prefix}-{n:02d}.mp4"
@@ -131,7 +145,14 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             centers = render.zoom_centers(seg, cs, zooms)
             render.render_vertical(seg, os.path.join(CLIPS_DIR, name), g, ass, cs, ce, voice, game_audio, zooms,
                                    centers)
-            m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix, w.get("event", ""))
+            if verdict:
+                tags = list(dict.fromkeys(t for t in [meta._tag(g)] + CFG["base_hashtags"] if t))
+                line = str(verdict.get("line") or "").strip()
+                m = {"title": str(verdict["title"]).strip()[:95], "caption": f"{line} {' '.join(tags)}".strip(),
+                     "hashtags": tags, "ai": True, "line": line, "reviewed": True}
+            else:
+                m = meta.make(" ".join(x[2] for x in clip_words), g, CFG["base_hashtags"], n, prefix,
+                              w.get("event", ""))
             cover.add_cover(os.path.join(CLIPS_DIR, name), cover.cover_text(m["title"], w.get("event", ""), m.get("ai")),
                             g, peak - cs)
             targets = ["tiktok", "youtube"] if n <= yt_n else ["tiktok"]
@@ -205,6 +226,10 @@ def process(vod_id=None):
         score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))
         pool = highlights.pick(score, CFG.get("candidates", 40), CFG["clip_before_s"], CFG["clip_after_s"],
                                60, CFG["skip_start_s"], CFG.get("skip_end_s", 0))
+        # moments already published from this stream are not candidates again
+        old = [(c.get("start", 0), c.get("end", 0)) for c in load_state()["queued"]
+               if vod_of(c["file"]) == vod["id"] and c.get("queued_on")]
+        pool = [c for c in pool if not any(a - 5 <= c["peak"] <= b + 5 for a, b in old)]
         # 2. read the game screen only around those candidates: kills, deaths, wins, menus
         print(f"Revisando la pantalla en {len(pool)} momentos candidatos…")
         try:
@@ -241,15 +266,17 @@ def process(vod_id=None):
         print(f"Momentos destacados: {len(good)} por encima del listón -> {k} clips")
         cands = allc
         evs = [(c["peak"], c["event"]) for c in allc if c["event"]]
-        peaks = moments.claude_pick(segments, [c["peak"] for c in cands], k, lambda t: twitch.game_at(games, t))
-        if peaks:
-            by_peak = {c["peak"]: c for c in cands}
-            wins = [{**by_peak.get(p, {"score": 0.0, "event": ""}), "peak": p} for p in peaks]
+        picks = moments.claude_pick(segments, cands, min(len(cands), CFG["max_clips_per_stream"]),
+                                    lambda t: twitch.game_at(games, t))
+        if picks is not None:  # an empty list is a valid answer: nothing worth a clip
+            wins = [{**c, "peak": p} for p, c in picks
+                    if not any(a - 5 <= p <= b + 5 for a, b in old)]
         else:
             wins = sorted(cands[:k], key=lambda c: c["peak"])  # in stream order: the story of the stream
         for w in wins:
             near = [k for t, k in evs if abs(t - w["peak"]) <= 12]
             w["event"] = near[0] if near else ""
+            w["before"] = " ".join(x for s, e, x in segments if w["peak"] - 75 <= s < w["peak"] - 28)
             print(f"  momento {w['peak']}s [{w['event'] or 'voz'}] (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
@@ -345,6 +372,8 @@ def queue():
             except Exception as e:
                 print(f"  ✘ {c['service']}: {e}")
                 clip.setdefault("failed_on", []).append(c["service"])
+                if clip["failed_on"].count(c["service"]) < 4:
+                    break  # queue full or Buffer down: this clip waits for the next run instead of being lost
             targets.remove(c["service"])
     done = [c for c in state["pending"] if not c.get("targets")]
     for c in done:
