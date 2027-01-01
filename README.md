@@ -9,7 +9,7 @@ Cada 3 horas GitHub Actions (cada directo pendiente se procesa en su propia máq
 3. Descarga en 1080p unos 80 s alrededor de **cada momento destacado** (máximo 16 por directo y sin mínimo: si no hay nada bueno, no sale nada).
 4. Separa tu voz del sonido del juego (Demucs) y lo vuelve a mezclar con el juego más bajo, que además se aparta cuando hablas.
 5. Elige dónde cortar para no partir una frase, una kill o una muerte: empieza en una pausa antes de una frase y acaba cuando la acción se ha calmado y has terminado de hablar (máx. 58 s).
-6. Hace **zoom** sobre el juego en el momento clave (la kill, la muerte…) y en tus reacciones más fuertes. Lo pasa a 1080×1920: el juego en el centro, fondo desenfocado, el nombre del juego y `twitch.tv/TorGames27` arriba, y subtítulos palabra a palabra (Whisper `large-v3-turbo` sobre tu voz ya separada). Antes de montar el vídeo, Claude lee el clip: descarta los que no se entienden o son relleno y corrige las palabras mal oídas.
+6. Hace **zoom** sobre el juego en el momento clave (la kill, la muerte…) y en tus reacciones más fuertes. Lo pasa a 1080×1920: el juego en el centro, fondo desenfocado, el nombre del juego y `twitch.tv/TorGames27` arriba, y subtítulos palabra a palabra (Whisper `large-v3` sobre tu voz ya separada). Antes de montar el vídeo, Claude lee el clip: descarta los que no se entienden o son relleno y corrige las palabras mal oídas.
 7. Título, descripción y hashtags: con Claude si pones `ANTHROPIC_API_KEY`; si no, con una plantilla.
 8. Sube el vídeo a `clips/` y lo pone en cola en Buffer, en **TikTok y en YouTube**. Mantiene como mucho 9 programados por canal (el plan gratis de Buffer permite 10) y el resto espera su turno en `state/state.json`. **Nunca repite un momento en la misma plataforma**: lleva la cuenta de qué se ha mandado a cada una.
 9. Borra del repo los vídeos que se pusieron en cola hace más de 21 días.
@@ -48,7 +48,7 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
 | `skip_start_s` | Ignora los primeros 2 min (pantalla de inicio) |
 | `max_queued` | Máximo de posts programados por canal en Buffer |
 | `base_hashtags` | Hashtags que van siempre |
-| `whisper_model` | `large-v3-turbo` (subtítulos) |
+| `whisper_model` | `large-v3` (subtítulos) |
 | `scan_model` | `small` (lectura rápida de todo el directo para elegir momentos) |
 
 Para probarlo en local con un vídeo tuyo, sin publicar nada:

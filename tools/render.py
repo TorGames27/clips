@@ -38,7 +38,6 @@ def transcribe(media, language="es", model_name="medium", vad=True, game=""):
         segs, _ = _MODEL.transcribe(audio.decode_16k(media), language=language, word_timestamps=True, vad_filter=vad,
                                     beam_size=5, condition_on_previous_text=False,
                                     initial_prompt=GAMING_PROMPT.format(game=game or "videojuegos"),
-                                    hallucination_silence_threshold=2.0,
                                     vad_parameters={"min_silence_duration_ms": 300})
         words = []
         for s in segs:

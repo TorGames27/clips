@@ -23,7 +23,7 @@
     "#clips"
   ],
   "language": "es",
-  "whisper_model": "large-v3-turbo",
+  "whisper_model": "large-v3",
   "scan_model": "small",
   "keep_videos_days": 21
 }
