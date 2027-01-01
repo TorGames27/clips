@@ -221,6 +221,8 @@ def process(vod_id=None):
         print(f"Chat: {len(chat)} mensajes · clips de viewers: {len(offsets)}")
         segments = moments.transcribe_stream(audio, CFG["language"], CFG.get("scan_model", "base"))
         print(f"Transcripción rápida: {len(segments)} frases")
+        if not segments and secs > 600:  # never mark a stream as done without having understood it
+            raise SystemExit("No se ha podido transcribir el directo: no se marca como hecho y se reintentará.")
         voice_pts, talk = moments.voice_signal(segments, secs)
         # 1. candidates from what you say, the audio and the chat (fast, whole stream)
         score = highlights.score_timeline(secs, chat, loud, offsets, voice_pts, moments.story_factor(talk, secs))

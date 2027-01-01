@@ -103,6 +103,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ref: main  # lo último, no el commit que lanzó el workflow (si no, "rehacer" no hace nada)
 
       - uses: actions/setup-python@v5
         with:
@@ -155,6 +156,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ref: main  # lo último, no el commit que lanzó el workflow (si no, "rehacer" no hace nada)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

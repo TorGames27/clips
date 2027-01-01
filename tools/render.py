@@ -32,9 +32,10 @@ def transcribe(media, language="es", model_name="medium", vad=True, game=""):
     global _MODEL
     try:
         from faster_whisper import WhisperModel
+        import audio
         if _MODEL is None:
             _MODEL = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
-        segs, _ = _MODEL.transcribe(media, language=language, word_timestamps=True, vad_filter=vad,
+        segs, _ = _MODEL.transcribe(audio.decode_16k(media), language=language, word_timestamps=True, vad_filter=vad,
                                     beam_size=5, condition_on_previous_text=False,
                                     initial_prompt=GAMING_PROMPT.format(game=game or "videojuegos"),
                                     hallucination_silence_threshold=2.0,

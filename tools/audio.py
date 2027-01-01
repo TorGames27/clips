@@ -27,6 +27,13 @@ def separate(wav, out_dir):
     return None, None
 
 
+def decode_16k(path):
+    """Audio as 16 kHz mono float32, read with ffmpeg (faster-whisper's own reader breaks with new PyAV versions)."""
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def loudness_10hz(wav):
     """Loudness in dB every 0.1 s."""
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", wav, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
