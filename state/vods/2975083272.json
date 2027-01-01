@@ -20,7 +20,6 @@
    "line": "Voy a ver a los Ewoks y quiero exterminarlos.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "a ver a los Ewoks, ahora me busco a vosotros cuando toque. ¿Cuánto nos falta para pegarme con el Congalala? Ya está, ya viene pronto. ¿Tú te estás pegando? No. ¿No puedo asesinar a esta especie de invasora, hijo de puta? Dentro, dentro, me este. Dentro te mete la katana porque los ete, hijo de puta.",
@@ -31,7 +30,17 @@
    "event": "risa",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-01T23:57:44.216912+00:00"
+   "created_at": "2027-01-01T23:57:44.216912+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-02T10:08:00.000Z"
+   },
+   "desc_v": 6,
+   "failed_on": [
+    "youtube"
+   ]
   }
  ],
  "queued": []
