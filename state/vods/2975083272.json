@@ -210,7 +210,6 @@
    "line": "Disfrutamos mucho la cinemática del Congalala rascándose el culo.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Mira, se rasca el culo ahora, Pablo, estoy con Galala Qué rascada de ano, eh. Pablo, lo estoy disfrutando, tío. Sí, la polla. La cinemática es la polla. Que me da cagao, eh. Espera, tú.",
@@ -221,7 +220,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:37:37.559210+00:00"
+   "created_at": "2027-01-02T01:37:37.559210+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-03T08:40:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
