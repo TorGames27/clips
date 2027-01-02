@@ -134,7 +134,6 @@
    "line": "Ojo en casa de Isai, que me quiere meter el pitulín.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Ojo a la casa de Isai Me quiere meter el pitulín Isai Pablo, tienes la mirada perdida, eh A ver, estoy jugando",
@@ -145,7 +144,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:25:25.924905+00:00"
+   "created_at": "2027-01-02T01:25:25.924905+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-02T20:03:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
