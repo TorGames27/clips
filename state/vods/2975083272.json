@@ -476,6 +476,38 @@
    "title_v": 2,
    "line_v": 2,
    "created_at": "2027-01-02T02:15:46.757191+00:00"
+  },
+  {
+   "file": "2027-01-01-2975083272-14.mp4",
+   "score": 6.0,
+   "start": 10939.5,
+   "end": 10961.5,
+   "game": "Monster Hunter Wilds",
+   "title": "un puto colmillo",
+   "caption": "Iba a ir todo chetado y me falta un colmillo. #MonsterHunterWilds #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#MonsterHunterWilds",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Iba a ir todo chetado y me falta un colmillo.",
+   "reviewed": true,
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Ya puedo mejorar la de hueso. sale la del Doshaguma mierda, falta un colmillo para que me diste ya la esta aldosa iba a ir todo chetado falta un puto colmillo, no me jodas",
+   "peak_rel": 13.6,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "line_v": 2,
+   "created_at": "2027-01-02T02:19:33.124336+00:00"
   }
  ],
  "queued": []
