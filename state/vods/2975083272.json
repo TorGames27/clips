@@ -152,6 +152,38 @@
     "tiktok": "2027-01-02T20:03:00.000Z"
    },
    "desc_v": 6
+  },
+  {
+   "file": "2027-01-01-2975083272-05.mp4",
+   "score": 7.0,
+   "start": 10385.9,
+   "end": 10423.2,
+   "game": "Monster Hunter Wilds",
+   "title": "menuda hostia",
+   "caption": "Me está matando y encima me vacilan. #MonsterHunterWilds #TorGames27 #gaming #twitch #clips",
+   "hashtags": [
+    "#MonsterHunterWilds",
+    "#TorGames27",
+    "#gaming",
+    "#twitch",
+    "#clips"
+   ],
+   "ai": true,
+   "line": "Me está matando y encima me vacilan.",
+   "reviewed": true,
+   "targets": [
+    "tiktok",
+    "youtube"
+   ],
+   "transcript": "Un poco más arriba. Dios, chaval. Me mata, me mata, me mata, me mata, me mata. ¿Qué es esa hostia, que te ha dado al coño? Huye, huye. ¡Ay!",
+   "peak_rel": 20.1,
+   "cover": true,
+   "cover_v": 4,
+   "cover_posts": true,
+   "event": "",
+   "title_v": 2,
+   "line_v": 2,
+   "created_at": "2027-01-02T01:32:00.067553+00:00"
   }
  ],
  "queued": []
