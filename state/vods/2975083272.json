@@ -324,7 +324,6 @@
    "line": "El tío este me va lentísimo.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "¿Ya llegas la aldea otra vez a España? No, estoy en la otra aldea, en la de la gente con los cuernos. Sí, yo estoy esperando. Ah, ¿ya has llegado tú ahí? Sí. No, ¿en serio? ¿Que tú has hecho la misión de la miel? Sí ¿Tan rápido? ¿Es coger miel? Ya, pero es que el tío es que me va to' lento, el hijo de gran puta Yo estoy en la aldea esta, rara Pero no me dicen nada, tío, parado Ya, a mí me ha pasado lo mismo Ahora se me va a soltar cinemática telemática ...un encuentro con un sapo gigante De",
@@ -335,7 +334,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:54:52.905247+00:00"
+   "created_at": "2027-01-02T01:54:52.905247+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-03T20:03:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
