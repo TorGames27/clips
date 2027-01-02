@@ -96,7 +96,6 @@
    "line": "39 minutos y una misión, esto es una protesta.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Que respiren mis amigos. Sí, mató a tu esposa. Por eso es mi amigo. 39 minutos y nos hemos hecho una misión, perfecto. Esto es el buen gameplay. Esto es una protesta, Pablo, contra la aceleración del gameplay de Monster Hunter. Antes todo era más lento y metódico. Esto es para reclamar que en el DLC vuelvan a la raíz.",
@@ -107,7 +106,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:21:50.764301+00:00"
+   "created_at": "2027-01-02T01:21:50.764301+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-02T18:38:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
