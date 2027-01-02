@@ -172,7 +172,6 @@
    "line": "Me está matando y encima me vacilan.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Un poco más arriba. Dios, chaval. Me mata, me mata, me mata, me mata, me mata. ¿Qué es esa hostia, que te ha dado al coño? Huye, huye. ¡Ay!",
@@ -183,7 +182,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:32:00.067553+00:00"
+   "created_at": "2027-01-02T01:32:00.067553+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-03T08:40:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
