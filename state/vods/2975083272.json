@@ -400,7 +400,6 @@
    "line": "Hablamos de clips automáticos y acabamos en tetas culo.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Ya, ya lo sé. Hostia, pues de este directo vas a sacar clips automáticos en el blog. ¿Ah, sí? taca saca tetas culo no sé lo que sacará porque no había momentos destacados aquí",
@@ -411,7 +410,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T02:05:22.995641+00:00"
+   "created_at": "2027-01-02T02:05:22.995641+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-04T10:08:00.000Z"
+   },
+   "desc_v": 6
   },
   {
    "file": "2027-01-01-2975083272-12.mp4",
