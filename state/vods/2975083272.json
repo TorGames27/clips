@@ -362,7 +362,6 @@
    "line": "Yo preferiría atravesar al monstruo en vez de subirme.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Oye, que coja los huesos, que los quiero también. Cada vez. Aquí no lo atravieso, aquí me puedo subir. No, no han quitado, es una mierda. Te puedes subir, pero yo preferiría atravesarlo. Yo también. Lo hacías por todas sus tripas. Claro. Mira, Pablo, tienes aquí al rostro. ¿Cuál es tu clase de gente favorita?",
@@ -373,7 +372,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T02:00:29.940515+00:00"
+   "created_at": "2027-01-02T02:00:29.940515+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-04T08:34:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
