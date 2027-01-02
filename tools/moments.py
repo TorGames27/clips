@@ -78,6 +78,63 @@ def context(segments, t0, t1):
     return " ".join(f"[{int(s)}] {x}" for s, e, x in segments if e >= t0 and s <= t1)
 
 
+def claude_scan(segments, secs, k, game_at, screen=(), old=(), chunk=3000):
+    """Claude reads the WHOLE stream, in blocks of 50 min, and marks every moment that can be a clip, with where its
+    story starts and ends. screen: [(second, event)] read on the game screen. old: spans already published.
+    Returns up to k dicts (peak, before, after, score, event, why), best first; None if Claude is not available."""
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip() or not segments:
+        return None
+    import meta
+    lines = [(s, f"[{int(s)}] {x}") for s, _, x in segments] + [(t, f"[{int(t)}] (EN PANTALLA: {e})") for t, e in screen]
+    lines.sort(key=lambda x: x[0])
+    found, answered = [], 0
+    for t0 in range(0, max(1, int(secs)), chunk):
+        part = [x for s, x in lines if t0 - 60 <= s < t0 + chunk + 60]
+        if len(part) < 5:
+            continue
+        prompt = (
+            "Eres editor de clips de TorGames27, streamer español que juega con amigos. Juego: "
+            f"{game_at(t0 + chunk / 2) or 'videojuego'}. Esta es la transcripción automática de un tramo de su directo "
+            "([segundo] texto; hablan varios y hay palabras mal oídas: usa el contexto).\n\n" + "\n".join(part) +
+            "\n\nBusca TODOS los momentos que puedan ser un TikTok/Short: una jugada, caza, victoria o muerte con su "
+            "reacción, un fallo tonto, un susto, risas, un pique o vacile entre amigos, una queja graciosa, una "
+            "historia o una burrada con gracia. No hace falta que sea espectacular: basta con que tenga algo de gracia "
+            "o tensión y se pueda seguir. Lo normal es sacar entre 4 y 8 por tramo; menos si de verdad no hay. No "
+            "valen menús, esperas, problemas técnicos ni datos o temas personales (trabajo, dinero, salud).\n"
+            "Para cada uno: inicio (segundo donde empieza lo necesario para entenderlo), pico (segundo del golpe o "
+            "remate) y fin (cuando acaba la reacción). Entre inicio y fin, de 15 a 55 segundos, sin dejar fuera "
+            "el remate. nota de 1 a 10 (5 = publicable, 8 = muy bueno).\n"
+            "Responde SOLO con un JSON: [{\"inicio\": s, \"pico\": s, \"fin\": s, \"nota\": n, \"motivo\": \"qué pasa y "
+            "por qué tiene gracia, en una frase\"}]"
+        )
+        try:
+            picks = json.loads(re.search(r"\[\s*(\{.*\})?\s*\]", meta.ask(prompt, 8000), re.S).group(0))
+            answered += 1
+        except Exception as e:
+            print(f"  tramo {t0 // 60} min sin leer: {e}")
+            continue
+        print(f"  tramo {t0 // 60}-{min(secs, t0 + chunk) // 60} min: {len(picks)} momentos")
+        for p in picks:
+            try:
+                a, pk, b, n = (float(p[x]) for x in ("inicio", "pico", "fin", "nota"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not a <= pk <= b or not 0 <= pk < secs or n < 5:
+                continue
+            near = [e for t, e in screen if abs(t - pk) <= 12]
+            found.append({"peak": int(pk), "before": min(40, max(8, pk - a)), "after": min(30, max(7, b - pk + 1)),
+                          "score": n, "event": near[0] if near else "", "why": str(p.get("motivo", ""))})
+    if not answered:
+        return None
+    out = []
+    for c in sorted(found, key=lambda c: -c["score"]):
+        a, b = c["peak"] - c["before"], c["peak"] + c["after"]
+        if any(a < y and x < b for x, y in old) or any(a < o["peak"] + o["after"] and o["peak"] - o["before"] < b for o in out):
+            continue
+        out.append(c)
+    return out[:k]
+
+
 def claude_pick(segments, candidates, k, game_at):
     """Claude chooses UP TO k self-contained moments among the candidates (dicts with peak and event).
     Returns [(peak, candidate)], [] if nothing is worth it, or None if Claude is not available."""

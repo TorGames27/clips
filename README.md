@@ -49,7 +49,7 @@ Ritmo: **4 al día en TikTok** y **2 al día en YouTube** (son las horas del hor
 | `max_queued` | Máximo de posts programados por canal en Buffer |
 | `base_hashtags` | Hashtags que van siempre |
 | `whisper_model` | `large-v3` (subtítulos) |
-| `scan_model` | `small` (lectura rápida de todo el directo para elegir momentos) |
+| `scan_model` | `large-v3-turbo` (lectura rápida de todo el directo para elegir momentos) |
 
 Para probarlo en local con un vídeo tuyo, sin publicar nada:
 

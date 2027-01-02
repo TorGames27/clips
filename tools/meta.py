@@ -146,7 +146,7 @@ def review(transcript, game):
         return None
 
 
-def edit(words, game, event="", before=""):
+def edit(words, game, event="", before="", why=""):
     """Claude reads the exact words of a cut clip BEFORE it is rendered: decides if it is worth publishing, fixes
     the words Whisper misheard (same number of words, so the timing stays) and writes title and line.
     Returns (verdict, words); verdict is None if Claude is not available."""
@@ -158,13 +158,14 @@ def edit(words, game, event="", before=""):
         f"Eres el editor de clips de TorGames27, streamer español. Juego: {game or 'desconocido'}. "
         f"Leído en la pantalla del juego: {event or 'nada claro'}. Justo antes del clip se dice (transcripción "
         f"rápida, puede tener fallos): {before[-500:] or '-'}\n"
+        f"Por qué se eligió este momento: {why or '-'}\n"
         f"Palabras del clip, numeradas (reconocimiento automático, hablan varios amigos a la vez y a veces se cuela "
         f"la voz del propio juego):\n<<<\n{numbered}\n>>>\n"
-        "1) KEEP: sé exigente. true solo si alguien que no conoce el canal entiende qué pasa y le interesa: una jugada "
-        "con su reacción, una muerte o fallo gracioso, un susto, un pique o una frase con gracia que tenga remate "
-        "DENTRO del clip. false si es charla de relleno, menús, tienda, cosas personales (trabajo, dinero, "
-        "entrevistas), frases sueltas sin relación, texto que no se entiende, o si empieza o acaba a medias de "
-        "lo importante. Ante la duda, false.\n"
+        "1) KEEP: true si pasa algo que se pueda seguir y tenga algo de gracia, tensión o reacción (jugada, caza, "
+        "muerte, fallo, susto, risas, pique, vacile, queja graciosa), aunque hablen atropellado, se pierda alguna "
+        "frase o salgan palabras del juego: el espectador además ve la imagen. false solo si es relleno de verdad: "
+        "menús, tienda, esperas, logística sin reacción, cosas personales (trabajo, dinero, salud), casi todo "
+        "ininteligible, o si el momento por el que se eligió no está en el clip.\n"
         "2) FIXES: corrige solo las palabras claramente mal oídas, cuando el contexto deje claro cuál era "
         "(ortografía, tildes, nombres, términos del juego). Una palabra por número, sin añadir, unir ni reordenar. "
         "Usa \"\" solo para borrar una palabra que sea ruido repetido. No suavices los tacos ni inventes.\n"

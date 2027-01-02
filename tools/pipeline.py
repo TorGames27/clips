@@ -113,7 +113,8 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
             loud = audio.loudness_10hz(wav)
             total = len(loud) / 10
             peak = w["peak"] - w0
-            cs, ce = cuts.choose(words, loud, peak, total, CFG["clip_before_s"], CFG["clip_after_s"])
+            cs, ce = cuts.choose(words, loud, peak, total, w.get("before_s", CFG["clip_before_s"]),
+                                 w.get("after_s", CFG["clip_after_s"]))
             # a word that starts inside the clip is always shown, even if it ends right at the cut
             clip_words = [(max(0.0, s - cs), min(e, ce) - cs, t) for s, e, t in words if cs - 0.05 <= s < ce - 0.1]
             # 4. last filter, on the exact words of the clip and before spending time on the video
@@ -122,7 +123,8 @@ def make_clips(windows, get_segment, game, prefix, tmp, on_clip=None):
                 if len(clip_words) < 6:
                     print(f"  ✘ clip {n} descartado: casi no se habla")
                     continue
-                verdict, clip_words = meta.edit(clip_words, g, w.get("event", ""), w.get("before", ""))
+                verdict, clip_words = meta.edit(clip_words, g, w.get("event", ""), w.get("before", ""),
+                                                w.get("why", ""))
                 if verdict is None and w.get("event") not in ("kill", "derribo", "victoria", "muerte"):
                     print(f"  ✘ clip {n} descartado: sin revisar y sin jugada en pantalla")
                     continue
@@ -233,9 +235,11 @@ def process(vod_id=None):
                if vod_of(c["file"]) == vod["id"] and c.get("queued_on")]
         pool = [c for c in pool if not any(a - 5 <= c["peak"] <= b + 5 for a, b in old)]
         # 2. read the game screen only around those candidates: kills, deaths, wins, menus
-        print(f"Revisando la pantalla en {len(pool)} momentos candidatos…")
+        fortnite = any("fortnite" in x[2].lower() for x in games)  # the on-screen messages we can read are Fortnite's
         try:
-            chk = events.check_candidates(vod["url"], [c["peak"] for c in pool], tmp)
+            if fortnite:
+                print(f"Revisando la pantalla en {len(pool)} momentos candidatos…")
+            chk = events.check_candidates(vod["url"], [c["peak"] for c in pool], tmp) if fortnite else {}
         except Exception as e:
             print("Sin lectura de pantalla:", e)
             chk = {}
@@ -268,9 +272,15 @@ def process(vod_id=None):
         print(f"Momentos destacados: {len(good)} por encima del listón -> {k} clips")
         cands = allc
         evs = [(c["peak"], c["event"]) for c in allc if c["event"]]
-        picks = moments.claude_pick(segments, cands, min(len(cands), CFG["max_clips_per_stream"]),
+        # Claude reads the whole stream; the points above are only the plan B
+        scan = moments.claude_scan(segments, secs, CFG["max_clips_per_stream"], lambda t: twitch.game_at(games, t),
+                                   evs, old)
+        picks = None if scan is not None else moments.claude_pick(segments, cands, min(len(cands), CFG["max_clips_per_stream"]),
                                     lambda t: twitch.game_at(games, t))
-        if picks is not None:  # an empty list is a valid answer: nothing worth a clip
+        if scan is not None:
+            wins = [{**c, "before_s": c["before"], "after_s": c["after"]} for c in scan]
+            print(f"Claude ha leído el directo entero: {len(wins)} momentos elegidos")
+        elif picks is not None:  # an empty list is a valid answer: nothing worth a clip
             wins = [{**c, "peak": p} for p, c in picks
                     if not any(a - 5 <= p <= b + 5 for a, b in old)]
         else:
@@ -279,7 +289,7 @@ def process(vod_id=None):
             near = [k for t, k in evs if abs(t - w["peak"]) <= 12]
             w["event"] = near[0] if near else ""
             w["before"] = " ".join(x for s, e, x in segments if w["peak"] - 75 <= s < w["peak"] - 28)
-            print(f"  momento {w['peak']}s [{w['event'] or 'voz'}] (puntos {w['score']:.1f}): {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
+            print(f"  momento {w['peak']}s [{w['event'] or 'voz'}] (puntos {w['score']:.1f}) {w.get('why', '')} :: {moments.context(segments, w['peak'] - 8, w['peak'] + 6)[:220]}")
         made = make_clips(wins, lambda s, e, o: twitch.download_segment(vod["url"], s, e, o),
                           lambda t: twitch.game_at(games, t),
                           f"{start:%Y-%m-%d}-{vod['id']}", tmp, publish_now)
@@ -373,6 +383,9 @@ def queue():
                 room -= 1
             except Exception as e:
                 print(f"  ✘ {c['service']}: {e}")
+                if "Free plan" in str(e):  # Buffer's plan does not allow this channel: the clip waits, it is not lost
+                    print(f"  ! {c['service']}: el plan gratis de Buffer no deja publicar solo aquí; los clips esperan")
+                    break
                 clip.setdefault("failed_on", []).append(c["service"])
                 if clip["failed_on"].count(c["service"]) < 4:
                     break  # queue full or Buffer down: this clip waits for the next run instead of being lost

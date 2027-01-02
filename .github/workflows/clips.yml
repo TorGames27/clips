@@ -115,7 +115,7 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/torch
-          key: whisper-large3-small-demucs-v3
+          key: whisper-large3-turbo-demucs-v4
 
       - name: Dependencias
         env:
