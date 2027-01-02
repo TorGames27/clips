@@ -248,7 +248,6 @@
    "line": "La pierna de más del bicho era el pito.",
    "reviewed": true,
    "targets": [
-    "tiktok",
     "youtube"
    ],
    "transcript": "Hostia, se ha muerto encima con Conga. Defendiendo a su hijo. Tiene una pierna de más. Es el pito. El pito, el pito. Mira, Pablo, aquí hay un guito. Era por eso, Sergio.",
@@ -259,7 +258,14 @@
    "event": "",
    "title_v": 2,
    "line_v": 2,
-   "created_at": "2027-01-02T01:42:52.920442+00:00"
+   "created_at": "2027-01-02T01:42:52.920442+00:00",
+   "queued_on": [
+    "tiktok"
+   ],
+   "due": {
+    "tiktok": "2027-01-03T10:08:00.000Z"
+   },
+   "desc_v": 6
   }
  ],
  "queued": []
